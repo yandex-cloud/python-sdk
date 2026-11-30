@@ -157,7 +157,7 @@ class CreateClusterRequest(google.protobuf.message.Message):
 
     @property
     def logging(self) -> yandex.cloud.spark.v1.cluster_pb2.LoggingConfig:
-        """Cloud logging configuration."""
+        """Logging configuration."""
 
     @property
     def maintenance_window(self) -> yandex.cloud.spark.v1.maintenance_pb2.MaintenanceWindow:
@@ -268,7 +268,7 @@ class UpdateClusterRequest(google.protobuf.message.Message):
 
     @property
     def logging(self) -> yandex.cloud.spark.v1.cluster_pb2.LoggingConfig:
-        """Cloud logging configuration."""
+        """Logging configuration."""
 
     @property
     def maintenance_window(self) -> yandex.cloud.spark.v1.maintenance_pb2.MaintenanceWindow:

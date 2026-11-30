@@ -313,7 +313,7 @@ class Cluster(google.protobuf.message.Message):
 
     @property
     def logging(self) -> global___LoggingConfig:
-        """Cloud logging configuration."""
+        """Logging configuration."""
 
     @property
     def links(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___UILink]:
@@ -687,25 +687,47 @@ class LoggingConfig(google.protobuf.message.Message):
 
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
+    @typing.final
+    class MoniumLoggingConfig(google.protobuf.message.Message):
+        """Monium logging configuration."""
+
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+        def __init__(
+            self,
+        ) -> None: ...
+
     ENABLED_FIELD_NUMBER: builtins.int
     FOLDER_ID_FIELD_NUMBER: builtins.int
     LOG_GROUP_ID_FIELD_NUMBER: builtins.int
+    MONIUM_FIELD_NUMBER: builtins.int
     enabled: builtins.bool
-    """Logging is enabled."""
+    """Unsupported. Ignored. Configure monium to enable delivery.
+    To disable delivery on update, clear logging with the logging update mask.
+    """
     folder_id: builtins.str
-    """Folder ID."""
+    """Logs should be written to default log group for specified folder.
+    Unsupported. Requests specifying this destination are rejected. Use monium instead.
+    """
     log_group_id: builtins.str
-    """Logging Group ID."""
+    """Logging Group ID.
+    Unsupported. Requests specifying this destination are rejected. Use monium instead.
+    """
+    @property
+    def monium(self) -> global___LoggingConfig.MoniumLoggingConfig:
+        """Required to enable log delivery. An empty Monium configuration uses the default cluster."""
+
     def __init__(
         self,
         *,
         enabled: builtins.bool = ...,
         folder_id: builtins.str = ...,
         log_group_id: builtins.str = ...,
+        monium: global___LoggingConfig.MoniumLoggingConfig | None = ...,
     ) -> None: ...
-    def HasField(self, field_name: typing.Literal["destination", b"destination", "folder_id", b"folder_id", "log_group_id", b"log_group_id"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["destination", b"destination", "enabled", b"enabled", "folder_id", b"folder_id", "log_group_id", b"log_group_id"]) -> None: ...
-    def WhichOneof(self, oneof_group: typing.Literal["destination", b"destination"]) -> typing.Literal["folder_id", "log_group_id"] | None: ...
+    def HasField(self, field_name: typing.Literal["destination", b"destination", "folder_id", b"folder_id", "log_group_id", b"log_group_id", "monium", b"monium"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["destination", b"destination", "enabled", b"enabled", "folder_id", b"folder_id", "log_group_id", b"log_group_id", "monium", b"monium"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["destination", b"destination"]) -> typing.Literal["folder_id", "log_group_id", "monium"] | None: ...
 
 global___LoggingConfig = LoggingConfig
 
