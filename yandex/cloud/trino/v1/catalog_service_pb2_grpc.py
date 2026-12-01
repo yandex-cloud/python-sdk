@@ -57,6 +57,11 @@ class CatalogServiceStub(object):
                 request_serializer=yandex_dot_cloud_dot_trino_dot_v1_dot_catalog__service__pb2.UpdateCatalogRequest.SerializeToString,
                 response_deserializer=yandex_dot_cloud_dot_operation_dot_operation__pb2.Operation.FromString,
                 _registered_method=True)
+        self.Set = channel.unary_unary(
+                '/yandex.cloud.trino.v1.CatalogService/Set',
+                request_serializer=yandex_dot_cloud_dot_trino_dot_v1_dot_catalog__service__pb2.SetCatalogsRequest.SerializeToString,
+                response_deserializer=yandex_dot_cloud_dot_operation_dot_operation__pb2.Operation.FromString,
+                _registered_method=True)
         self.Delete = channel.unary_unary(
                 '/yandex.cloud.trino.v1.CatalogService/Delete',
                 request_serializer=yandex_dot_cloud_dot_trino_dot_v1_dot_catalog__service__pb2.DeleteCatalogRequest.SerializeToString,
@@ -96,6 +101,13 @@ class CatalogServiceServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def Set(self, request, context):
+        """Sets the complete list of catalogs in a Trino cluster.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def Delete(self, request, context):
         """Deletes the specified Trino Catalog.
         """
@@ -124,6 +136,11 @@ def add_CatalogServiceServicer_to_server(servicer, server):
             'Update': grpc.unary_unary_rpc_method_handler(
                     servicer.Update,
                     request_deserializer=yandex_dot_cloud_dot_trino_dot_v1_dot_catalog__service__pb2.UpdateCatalogRequest.FromString,
+                    response_serializer=yandex_dot_cloud_dot_operation_dot_operation__pb2.Operation.SerializeToString,
+            ),
+            'Set': grpc.unary_unary_rpc_method_handler(
+                    servicer.Set,
+                    request_deserializer=yandex_dot_cloud_dot_trino_dot_v1_dot_catalog__service__pb2.SetCatalogsRequest.FromString,
                     response_serializer=yandex_dot_cloud_dot_operation_dot_operation__pb2.Operation.SerializeToString,
             ),
             'Delete': grpc.unary_unary_rpc_method_handler(
@@ -240,6 +257,33 @@ class CatalogService(object):
             target,
             '/yandex.cloud.trino.v1.CatalogService/Update',
             yandex_dot_cloud_dot_trino_dot_v1_dot_catalog__service__pb2.UpdateCatalogRequest.SerializeToString,
+            yandex_dot_cloud_dot_operation_dot_operation__pb2.Operation.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Set(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/yandex.cloud.trino.v1.CatalogService/Set',
+            yandex_dot_cloud_dot_trino_dot_v1_dot_catalog__service__pb2.SetCatalogsRequest.SerializeToString,
             yandex_dot_cloud_dot_operation_dot_operation__pb2.Operation.FromString,
             options,
             channel_credentials,

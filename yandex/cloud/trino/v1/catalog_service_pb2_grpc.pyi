@@ -47,6 +47,12 @@ class CatalogServiceStub:
     ]
     """Updates the specified Trino Catalog."""
 
+    Set: grpc.UnaryUnaryMultiCallable[
+        yandex.cloud.trino.v1.catalog_service_pb2.SetCatalogsRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Sets the complete list of catalogs in a Trino cluster."""
+
     Delete: grpc.UnaryUnaryMultiCallable[
         yandex.cloud.trino.v1.catalog_service_pb2.DeleteCatalogRequest,
         yandex.cloud.operation.operation_pb2.Operation,
@@ -79,6 +85,12 @@ class CatalogServiceAsyncStub:
         yandex.cloud.operation.operation_pb2.Operation,
     ]
     """Updates the specified Trino Catalog."""
+
+    Set: grpc.aio.UnaryUnaryMultiCallable[
+        yandex.cloud.trino.v1.catalog_service_pb2.SetCatalogsRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Sets the complete list of catalogs in a Trino cluster."""
 
     Delete: grpc.aio.UnaryUnaryMultiCallable[
         yandex.cloud.trino.v1.catalog_service_pb2.DeleteCatalogRequest,
@@ -120,6 +132,14 @@ class CatalogServiceServicer(metaclass=abc.ABCMeta):
         context: _ServicerContext,
     ) -> typing.Union[yandex.cloud.operation.operation_pb2.Operation, collections.abc.Awaitable[yandex.cloud.operation.operation_pb2.Operation]]:
         """Updates the specified Trino Catalog."""
+
+    @abc.abstractmethod
+    def Set(
+        self,
+        request: yandex.cloud.trino.v1.catalog_service_pb2.SetCatalogsRequest,
+        context: _ServicerContext,
+    ) -> typing.Union[yandex.cloud.operation.operation_pb2.Operation, collections.abc.Awaitable[yandex.cloud.operation.operation_pb2.Operation]]:
+        """Sets the complete list of catalogs in a Trino cluster."""
 
     @abc.abstractmethod
     def Delete(

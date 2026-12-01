@@ -233,3 +233,85 @@ class DeleteCatalogMetadata(google.protobuf.message.Message):
     def ClearField(self, field_name: typing.Literal["catalog_id", b"catalog_id", "cluster_id", b"cluster_id"]) -> None: ...
 
 global___DeleteCatalogMetadata = DeleteCatalogMetadata
+
+@typing.final
+class SetCatalogsRequest(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    CLUSTER_ID_FIELD_NUMBER: builtins.int
+    CATALOGS_FIELD_NUMBER: builtins.int
+    cluster_id: builtins.str
+    """ID of the Trino cluster whose catalog list is updated."""
+    @property
+    def catalogs(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___CatalogEntry]:
+        """Complete desired catalog list. Existing catalogs omitted here are deleted.
+        Secret values, such as passwords, are preserved if set to the empty value.
+        Changing a JDBC connection URL requires an explicit password.
+        """
+
+    def __init__(
+        self,
+        *,
+        cluster_id: builtins.str = ...,
+        catalogs: collections.abc.Iterable[global___CatalogEntry] | None = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["catalogs", b"catalogs", "cluster_id", b"cluster_id"]) -> None: ...
+
+global___SetCatalogsRequest = SetCatalogsRequest
+
+@typing.final
+class CatalogEntry(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    CATALOG_ID_FIELD_NUMBER: builtins.int
+    CATALOG_FIELD_NUMBER: builtins.int
+    catalog_id: builtins.str
+    """ID of an existing catalog. Omit to create a new catalog."""
+    @property
+    def catalog(self) -> yandex.cloud.trino.v1.catalog_pb2.CatalogSpec:
+        """Complete desired catalog specification."""
+
+    def __init__(
+        self,
+        *,
+        catalog_id: builtins.str = ...,
+        catalog: yandex.cloud.trino.v1.catalog_pb2.CatalogSpec | None = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["catalog", b"catalog"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["catalog", b"catalog", "catalog_id", b"catalog_id"]) -> None: ...
+
+global___CatalogEntry = CatalogEntry
+
+@typing.final
+class SetCatalogsMetadata(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    CLUSTER_ID_FIELD_NUMBER: builtins.int
+    cluster_id: builtins.str
+    """ID of the Trino cluster whose catalogs are being updated."""
+    def __init__(
+        self,
+        *,
+        cluster_id: builtins.str = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["cluster_id", b"cluster_id"]) -> None: ...
+
+global___SetCatalogsMetadata = SetCatalogsMetadata
+
+@typing.final
+class SetCatalogsResponse(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    CATALOGS_FIELD_NUMBER: builtins.int
+    @property
+    def catalogs(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[yandex.cloud.trino.v1.catalog_pb2.Catalog]:
+        """Complete resulting catalog list."""
+
+    def __init__(
+        self,
+        *,
+        catalogs: collections.abc.Iterable[yandex.cloud.trino.v1.catalog_pb2.Catalog] | None = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["catalogs", b"catalogs"]) -> None: ...
+
+global___SetCatalogsResponse = SetCatalogsResponse
