@@ -26,13 +26,14 @@ from google.api import annotations_pb2 as google_dot_api_dot_annotations__pb2
 from google.api import client_pb2 as google_dot_api_dot_client__pb2
 from google.api import field_behavior_pb2 as google_dot_api_dot_field__behavior__pb2
 from google.protobuf import field_mask_pb2 as google_dot_protobuf_dot_field__mask__pb2
+from yandex.cloud.access import access_pb2 as yandex_dot_cloud_dot_access_dot_access__pb2
 from yandex.cloud.api import operation_pb2 as yandex_dot_cloud_dot_api_dot_operation__pb2
 from yandex.cloud.baremetal.v2 import vrf_pb2 as yandex_dot_cloud_dot_baremetal_dot_v2_dot_vrf__pb2
 from yandex.cloud.operation import operation_pb2 as yandex_dot_cloud_dot_operation_dot_operation__pb2
 from yandex.cloud import validation_pb2 as yandex_dot_cloud_dot_validation__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n+yandex/cloud/baremetal/v2/vrf_service.proto\x12\x19yandex.cloud.baremetal.v2\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a google/protobuf/field_mask.proto\x1a yandex/cloud/api/operation.proto\x1a#yandex/cloud/baremetal/v2/vrf.proto\x1a&yandex/cloud/operation/operation.proto\x1a\x1dyandex/cloud/validation.proto\"k\n\rGetVrfRequest\x12\x15\n\x08\x63loud_id\x18\x01 \x01(\tB\x03\xe0\x41\x02\x12\x16\n\tfolder_id\x18\x02 \x01(\tB\x03\xe0\x41\x02\x12+\n\x06vrf_id\x18\x03 \x01(\tB\x1b\xe0\x41\x02\xf2\xc7\x31\x0e[a-z][a-z0-9]*\x8a\xc8\x31\x02\x32\x30\"\xa7\x01\n\x0fListVrfsRequest\x12\x15\n\x08\x63loud_id\x18\x01 \x01(\tB\x03\xe0\x41\x02\x12\x16\n\tfolder_id\x18\x02 \x01(\tB\x03\xe0\x41\x02\x12 \n\tpage_size\x18\x03 \x01(\x03\x42\r\xe0\x41\x01\xfa\xc7\x31\x06<=1000\x12\x17\n\npage_token\x18\x04 \x01(\tB\x03\xe0\x41\x01\x12\x15\n\x08order_by\x18\x05 \x01(\tB\x03\xe0\x41\x01\x12\x13\n\x06\x66ilter\x18\x06 \x01(\tB\x03\xe0\x41\x01\"Y\n\x10ListVrfsResponse\x12,\n\x04vrfs\x18\x01 \x03(\x0b\x32\x1e.yandex.cloud.baremetal.v2.Vrf\x12\x17\n\x0fnext_page_token\x18\x02 \x01(\t\"s\n\x10\x43reateVrfRequest\x12\x15\n\x08\x63loud_id\x18\x01 \x01(\tB\x03\xe0\x41\x02\x12\x16\n\tfolder_id\x18\x02 \x01(\tB\x03\xe0\x41\x02\x12\x30\n\x03vrf\x18\x03 \x01(\x0b\x32\x1e.yandex.cloud.baremetal.v2.VrfB\x03\xe0\x41\x02\"#\n\x11\x43reateVrfMetadata\x12\x0e\n\x06vrf_id\x18\x01 \x01(\t\"z\n\x10UpdateVrfRequest\x12\x30\n\x03vrf\x18\x01 \x01(\x0b\x32\x1e.yandex.cloud.baremetal.v2.VrfB\x03\xe0\x41\x02\x12\x34\n\x0bupdate_mask\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.FieldMaskB\x03\xe0\x41\x01\"#\n\x11UpdateVrfMetadata\x12\x0e\n\x06vrf_id\x18\x01 \x01(\t\"n\n\x10\x44\x65leteVrfRequest\x12\x15\n\x08\x63loud_id\x18\x01 \x01(\tB\x03\xe0\x41\x02\x12\x16\n\tfolder_id\x18\x02 \x01(\tB\x03\xe0\x41\x02\x12+\n\x06vrf_id\x18\x03 \x01(\tB\x1b\xe0\x41\x02\xf2\xc7\x31\x0e[a-z][a-z0-9]*\x8a\xc8\x31\x02\x32\x30\"#\n\x11\x44\x65leteVrfMetadata\x12\x0e\n\x06vrf_id\x18\x01 \x01(\t\"\xae\x01\n\x18ListVrfOperationsRequest\x12\x15\n\x08\x63loud_id\x18\x01 \x01(\tB\x03\xe0\x41\x02\x12\x16\n\tfolder_id\x18\x02 \x01(\tB\x03\xe0\x41\x02\x12(\n\x06vrf_id\x18\x03 \x01(\tB\x18\xf2\xc7\x31\x0e[a-z][a-z0-9]*\x8a\xc8\x31\x02\x32\x30\x12 \n\tpage_size\x18\x04 \x01(\x03\x42\r\xe0\x41\x01\xfa\xc7\x31\x06<=1000\x12\x17\n\npage_token\x18\x05 \x01(\tB\x03\xe0\x41\x01\"k\n\x19ListVrfOperationsResponse\x12\x35\n\noperations\x18\x01 \x03(\x0b\x32!.yandex.cloud.operation.Operation\x12\x17\n\x0fnext_page_token\x18\x02 \x01(\t\"/\n\x1dMaterializeVrfPeeringMetadata\x12\x0e\n\x06vrf_id\x18\x01 \x01(\t\"1\n\x1f\x44\x65materializeVrfPeeringMetadata\x12\x0e\n\x06vrf_id\x18\x01 \x01(\t2\xae\n\n\nVrfService\x12\xb9\x01\n\x06GetVrf\x12(.yandex.cloud.baremetal.v2.GetVrfRequest\x1a\x1e.yandex.cloud.baremetal.v2.Vrf\"e\xda\x41\x19\x63loud_id,folder_id,vrf_id\x82\xd3\xe4\x93\x02\x43\x12\x41/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrfs/{vrf_id}\x12\xba\x01\n\x08ListVrfs\x12*.yandex.cloud.baremetal.v2.ListVrfsRequest\x1a+.yandex.cloud.baremetal.v2.ListVrfsResponse\"U\xda\x41\x12\x63loud_id,folder_id\x82\xd3\xe4\x93\x02:\x12\x38/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrfs\x12\xd7\x01\n\tCreateVrf\x12+.yandex.cloud.baremetal.v2.CreateVrfRequest\x1a!.yandex.cloud.operation.Operation\"z\xda\x41\x16\x63loud_id,folder_id,vrf\xb2\xd2*\x18\n\x11\x43reateVrfMetadata\x12\x03Vrf\x82\xd3\xe4\x93\x02?\"8/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrfs:\x03vrf\x12\xe6\x01\n\tUpdateVrf\x12+.yandex.cloud.baremetal.v2.UpdateVrfRequest\x1a!.yandex.cloud.operation.Operation\"\x88\x01\xda\x41\x0fvrf,update_mask\xb2\xd2*\x18\n\x11UpdateVrfMetadata\x12\x03Vrf\x82\xd3\xe4\x93\x02T2M/baremetal/v2/clouds/{vrf.cloud_id}/folders/{vrf.folder_id}/vrfs/{vrf.vrf_id}:\x03vrf\x12\xf1\x01\n\tDeleteVrf\x12+.yandex.cloud.baremetal.v2.DeleteVrfRequest\x1a!.yandex.cloud.operation.Operation\"\x93\x01\xda\x41\x19\x63loud_id,folder_id,vrf_id\xb2\xd2**\n\x11\x44\x65leteVrfMetadata\x12\x15google.protobuf.Empty\x82\xd3\xe4\x93\x02\x43*A/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrfs/{vrf_id}\x12\xef\x01\n\x11ListVrfOperations\x12\x33.yandex.cloud.baremetal.v2.ListVrfOperationsRequest\x1a\x34.yandex.cloud.baremetal.v2.ListVrfOperationsResponse\"o\xda\x41\x19\x63loud_id,folder_id,vrf_id\x82\xd3\xe4\x93\x02M\x12K/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrf/{vrf_id}/operationsBl\n!yandex.cloud.api.api.baremetal.v2ZGgithub.com/yandex-cloud/go-genproto/yandex/cloud/baremetal/v2;baremetalb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n+yandex/cloud/baremetal/v2/vrf_service.proto\x12\x19yandex.cloud.baremetal.v2\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a google/protobuf/field_mask.proto\x1a yandex/cloud/access/access.proto\x1a yandex/cloud/api/operation.proto\x1a#yandex/cloud/baremetal/v2/vrf.proto\x1a&yandex/cloud/operation/operation.proto\x1a\x1dyandex/cloud/validation.proto\"k\n\rGetVrfRequest\x12\x15\n\x08\x63loud_id\x18\x01 \x01(\tB\x03\xe0\x41\x02\x12\x16\n\tfolder_id\x18\x02 \x01(\tB\x03\xe0\x41\x02\x12+\n\x06vrf_id\x18\x03 \x01(\tB\x1b\xe0\x41\x02\xf2\xc7\x31\x0e[a-z][a-z0-9]*\x8a\xc8\x31\x02\x32\x30\"\xa7\x01\n\x0fListVrfsRequest\x12\x15\n\x08\x63loud_id\x18\x01 \x01(\tB\x03\xe0\x41\x02\x12\x16\n\tfolder_id\x18\x02 \x01(\tB\x03\xe0\x41\x02\x12 \n\tpage_size\x18\x03 \x01(\x03\x42\r\xe0\x41\x01\xfa\xc7\x31\x06<=1000\x12\x17\n\npage_token\x18\x04 \x01(\tB\x03\xe0\x41\x01\x12\x15\n\x08order_by\x18\x05 \x01(\tB\x03\xe0\x41\x01\x12\x13\n\x06\x66ilter\x18\x06 \x01(\tB\x03\xe0\x41\x01\"Y\n\x10ListVrfsResponse\x12,\n\x04vrfs\x18\x01 \x03(\x0b\x32\x1e.yandex.cloud.baremetal.v2.Vrf\x12\x17\n\x0fnext_page_token\x18\x02 \x01(\t\"s\n\x10\x43reateVrfRequest\x12\x15\n\x08\x63loud_id\x18\x01 \x01(\tB\x03\xe0\x41\x02\x12\x16\n\tfolder_id\x18\x02 \x01(\tB\x03\xe0\x41\x02\x12\x30\n\x03vrf\x18\x03 \x01(\x0b\x32\x1e.yandex.cloud.baremetal.v2.VrfB\x03\xe0\x41\x02\"#\n\x11\x43reateVrfMetadata\x12\x0e\n\x06vrf_id\x18\x01 \x01(\t\"z\n\x10UpdateVrfRequest\x12\x30\n\x03vrf\x18\x01 \x01(\x0b\x32\x1e.yandex.cloud.baremetal.v2.VrfB\x03\xe0\x41\x02\x12\x34\n\x0bupdate_mask\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.FieldMaskB\x03\xe0\x41\x01\"#\n\x11UpdateVrfMetadata\x12\x0e\n\x06vrf_id\x18\x01 \x01(\t\"n\n\x10\x44\x65leteVrfRequest\x12\x15\n\x08\x63loud_id\x18\x01 \x01(\tB\x03\xe0\x41\x02\x12\x16\n\tfolder_id\x18\x02 \x01(\tB\x03\xe0\x41\x02\x12+\n\x06vrf_id\x18\x03 \x01(\tB\x1b\xe0\x41\x02\xf2\xc7\x31\x0e[a-z][a-z0-9]*\x8a\xc8\x31\x02\x32\x30\"#\n\x11\x44\x65leteVrfMetadata\x12\x0e\n\x06vrf_id\x18\x01 \x01(\t\"\xae\x01\n\x18ListVrfOperationsRequest\x12\x15\n\x08\x63loud_id\x18\x01 \x01(\tB\x03\xe0\x41\x02\x12\x16\n\tfolder_id\x18\x02 \x01(\tB\x03\xe0\x41\x02\x12(\n\x06vrf_id\x18\x03 \x01(\tB\x18\xf2\xc7\x31\x0e[a-z][a-z0-9]*\x8a\xc8\x31\x02\x32\x30\x12 \n\tpage_size\x18\x04 \x01(\x03\x42\r\xe0\x41\x01\xfa\xc7\x31\x06<=1000\x12\x17\n\npage_token\x18\x05 \x01(\tB\x03\xe0\x41\x01\"k\n\x19ListVrfOperationsResponse\x12\x35\n\noperations\x18\x01 \x03(\x0b\x32!.yandex.cloud.operation.Operation\x12\x17\n\x0fnext_page_token\x18\x02 \x01(\t\"/\n\x1dMaterializeVrfPeeringMetadata\x12\x0e\n\x06vrf_id\x18\x01 \x01(\t\"1\n\x1f\x44\x65materializeVrfPeeringMetadata\x12\x0e\n\x06vrf_id\x18\x01 \x01(\t2\xd7\x0f\n\nVrfService\x12\xb9\x01\n\x06GetVrf\x12(.yandex.cloud.baremetal.v2.GetVrfRequest\x1a\x1e.yandex.cloud.baremetal.v2.Vrf\"e\xda\x41\x19\x63loud_id,folder_id,vrf_id\x82\xd3\xe4\x93\x02\x43\x12\x41/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrfs/{vrf_id}\x12\xba\x01\n\x08ListVrfs\x12*.yandex.cloud.baremetal.v2.ListVrfsRequest\x1a+.yandex.cloud.baremetal.v2.ListVrfsResponse\"U\xda\x41\x12\x63loud_id,folder_id\x82\xd3\xe4\x93\x02:\x12\x38/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrfs\x12\xd7\x01\n\tCreateVrf\x12+.yandex.cloud.baremetal.v2.CreateVrfRequest\x1a!.yandex.cloud.operation.Operation\"z\xda\x41\x16\x63loud_id,folder_id,vrf\xb2\xd2*\x18\n\x11\x43reateVrfMetadata\x12\x03Vrf\x82\xd3\xe4\x93\x02?\"8/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrfs:\x03vrf\x12\xe6\x01\n\tUpdateVrf\x12+.yandex.cloud.baremetal.v2.UpdateVrfRequest\x1a!.yandex.cloud.operation.Operation\"\x88\x01\xda\x41\x0fvrf,update_mask\xb2\xd2*\x18\n\x11UpdateVrfMetadata\x12\x03Vrf\x82\xd3\xe4\x93\x02T2M/baremetal/v2/clouds/{vrf.cloud_id}/folders/{vrf.folder_id}/vrfs/{vrf.vrf_id}:\x03vrf\x12\xf1\x01\n\tDeleteVrf\x12+.yandex.cloud.baremetal.v2.DeleteVrfRequest\x1a!.yandex.cloud.operation.Operation\"\x93\x01\xda\x41\x19\x63loud_id,folder_id,vrf_id\xb2\xd2**\n\x11\x44\x65leteVrfMetadata\x12\x15google.protobuf.Empty\x82\xd3\xe4\x93\x02\x43*A/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrfs/{vrf_id}\x12\xef\x01\n\x11ListVrfOperations\x12\x33.yandex.cloud.baremetal.v2.ListVrfOperationsRequest\x1a\x34.yandex.cloud.baremetal.v2.ListVrfOperationsResponse\"o\xda\x41\x19\x63loud_id,folder_id,vrf_id\x82\xd3\xe4\x93\x02M\x12K/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrf/{vrf_id}/operations\x12\xb2\x01\n\x12ListAccessBindings\x12..yandex.cloud.access.ListAccessBindingsRequest\x1a/.yandex.cloud.access.ListAccessBindingsResponse\";\x82\xd3\xe4\x93\x02\x35\x12\x33/baremetal/v2/vrfs/{resource_id}:listAccessBindings\x12\xf1\x01\n\x11SetAccessBindings\x12-.yandex.cloud.access.SetAccessBindingsRequest\x1a!.yandex.cloud.operation.Operation\"\x89\x01\xb2\xd2*H\n access.SetAccessBindingsMetadata\x12$access.AccessBindingsOperationResult\x82\xd3\xe4\x93\x02\x37\"2/baremetal/v2/vrfs/{resource_id}:setAccessBindings:\x01*\x12\xfd\x01\n\x14UpdateAccessBindings\x12\x30.yandex.cloud.access.UpdateAccessBindingsRequest\x1a!.yandex.cloud.operation.Operation\"\x8f\x01\xb2\xd2*K\n#access.UpdateAccessBindingsMetadata\x12$access.AccessBindingsOperationResult\x82\xd3\xe4\x93\x02:\"5/baremetal/v2/vrfs/{resource_id}:updateAccessBindings:\x01*Bl\n!yandex.cloud.api.api.baremetal.v2ZGgithub.com/yandex-cloud/go-genproto/yandex/cloud/baremetal/v2;baremetalb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -96,32 +97,38 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_VRFSERVICE'].methods_by_name['DeleteVrf']._serialized_options = b'\332A\031cloud_id,folder_id,vrf_id\262\322**\n\021DeleteVrfMetadata\022\025google.protobuf.Empty\202\323\344\223\002C*A/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrfs/{vrf_id}'
   _globals['_VRFSERVICE'].methods_by_name['ListVrfOperations']._loaded_options = None
   _globals['_VRFSERVICE'].methods_by_name['ListVrfOperations']._serialized_options = b'\332A\031cloud_id,folder_id,vrf_id\202\323\344\223\002M\022K/baremetal/v2/clouds/{cloud_id}/folders/{folder_id}/vrf/{vrf_id}/operations'
-  _globals['_GETVRFREQUEST']._serialized_start=338
-  _globals['_GETVRFREQUEST']._serialized_end=445
-  _globals['_LISTVRFSREQUEST']._serialized_start=448
-  _globals['_LISTVRFSREQUEST']._serialized_end=615
-  _globals['_LISTVRFSRESPONSE']._serialized_start=617
-  _globals['_LISTVRFSRESPONSE']._serialized_end=706
-  _globals['_CREATEVRFREQUEST']._serialized_start=708
-  _globals['_CREATEVRFREQUEST']._serialized_end=823
-  _globals['_CREATEVRFMETADATA']._serialized_start=825
-  _globals['_CREATEVRFMETADATA']._serialized_end=860
-  _globals['_UPDATEVRFREQUEST']._serialized_start=862
-  _globals['_UPDATEVRFREQUEST']._serialized_end=984
-  _globals['_UPDATEVRFMETADATA']._serialized_start=986
-  _globals['_UPDATEVRFMETADATA']._serialized_end=1021
-  _globals['_DELETEVRFREQUEST']._serialized_start=1023
-  _globals['_DELETEVRFREQUEST']._serialized_end=1133
-  _globals['_DELETEVRFMETADATA']._serialized_start=1135
-  _globals['_DELETEVRFMETADATA']._serialized_end=1170
-  _globals['_LISTVRFOPERATIONSREQUEST']._serialized_start=1173
-  _globals['_LISTVRFOPERATIONSREQUEST']._serialized_end=1347
-  _globals['_LISTVRFOPERATIONSRESPONSE']._serialized_start=1349
-  _globals['_LISTVRFOPERATIONSRESPONSE']._serialized_end=1456
-  _globals['_MATERIALIZEVRFPEERINGMETADATA']._serialized_start=1458
-  _globals['_MATERIALIZEVRFPEERINGMETADATA']._serialized_end=1505
-  _globals['_DEMATERIALIZEVRFPEERINGMETADATA']._serialized_start=1507
-  _globals['_DEMATERIALIZEVRFPEERINGMETADATA']._serialized_end=1556
-  _globals['_VRFSERVICE']._serialized_start=1559
-  _globals['_VRFSERVICE']._serialized_end=2885
+  _globals['_VRFSERVICE'].methods_by_name['ListAccessBindings']._loaded_options = None
+  _globals['_VRFSERVICE'].methods_by_name['ListAccessBindings']._serialized_options = b'\202\323\344\223\0025\0223/baremetal/v2/vrfs/{resource_id}:listAccessBindings'
+  _globals['_VRFSERVICE'].methods_by_name['SetAccessBindings']._loaded_options = None
+  _globals['_VRFSERVICE'].methods_by_name['SetAccessBindings']._serialized_options = b'\262\322*H\n access.SetAccessBindingsMetadata\022$access.AccessBindingsOperationResult\202\323\344\223\0027\"2/baremetal/v2/vrfs/{resource_id}:setAccessBindings:\001*'
+  _globals['_VRFSERVICE'].methods_by_name['UpdateAccessBindings']._loaded_options = None
+  _globals['_VRFSERVICE'].methods_by_name['UpdateAccessBindings']._serialized_options = b'\262\322*K\n#access.UpdateAccessBindingsMetadata\022$access.AccessBindingsOperationResult\202\323\344\223\002:\"5/baremetal/v2/vrfs/{resource_id}:updateAccessBindings:\001*'
+  _globals['_GETVRFREQUEST']._serialized_start=372
+  _globals['_GETVRFREQUEST']._serialized_end=479
+  _globals['_LISTVRFSREQUEST']._serialized_start=482
+  _globals['_LISTVRFSREQUEST']._serialized_end=649
+  _globals['_LISTVRFSRESPONSE']._serialized_start=651
+  _globals['_LISTVRFSRESPONSE']._serialized_end=740
+  _globals['_CREATEVRFREQUEST']._serialized_start=742
+  _globals['_CREATEVRFREQUEST']._serialized_end=857
+  _globals['_CREATEVRFMETADATA']._serialized_start=859
+  _globals['_CREATEVRFMETADATA']._serialized_end=894
+  _globals['_UPDATEVRFREQUEST']._serialized_start=896
+  _globals['_UPDATEVRFREQUEST']._serialized_end=1018
+  _globals['_UPDATEVRFMETADATA']._serialized_start=1020
+  _globals['_UPDATEVRFMETADATA']._serialized_end=1055
+  _globals['_DELETEVRFREQUEST']._serialized_start=1057
+  _globals['_DELETEVRFREQUEST']._serialized_end=1167
+  _globals['_DELETEVRFMETADATA']._serialized_start=1169
+  _globals['_DELETEVRFMETADATA']._serialized_end=1204
+  _globals['_LISTVRFOPERATIONSREQUEST']._serialized_start=1207
+  _globals['_LISTVRFOPERATIONSREQUEST']._serialized_end=1381
+  _globals['_LISTVRFOPERATIONSRESPONSE']._serialized_start=1383
+  _globals['_LISTVRFOPERATIONSRESPONSE']._serialized_end=1490
+  _globals['_MATERIALIZEVRFPEERINGMETADATA']._serialized_start=1492
+  _globals['_MATERIALIZEVRFPEERINGMETADATA']._serialized_end=1539
+  _globals['_DEMATERIALIZEVRFPEERINGMETADATA']._serialized_start=1541
+  _globals['_DEMATERIALIZEVRFPEERINGMETADATA']._serialized_end=1590
+  _globals['_VRFSERVICE']._serialized_start=1593
+  _globals['_VRFSERVICE']._serialized_end=3600
 # @@protoc_insertion_point(module_scope)

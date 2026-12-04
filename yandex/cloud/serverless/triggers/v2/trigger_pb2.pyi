@@ -206,6 +206,7 @@ class Source(google.protobuf.message.Message):
     YANDEX_MESSENGER_FIELD_NUMBER: builtins.int
     MAX_MESSAGE_FIELD_NUMBER: builtins.int
     YANDEX_FORMS_FIELD_NUMBER: builtins.int
+    VK_MESSENGER_FIELD_NUMBER: builtins.int
     @property
     def timer(self) -> global___Timer:
         """Timer source: fires on a cron schedule."""
@@ -262,6 +263,10 @@ class Source(google.protobuf.message.Message):
     def yandex_forms(self) -> global___YandexForms:
         """Yandex Forms source: fires when a response is submitted to a form."""
 
+    @property
+    def vk_messenger(self) -> global___VkMessenger:
+        """VK source: fires on VK community Callback API events."""
+
     def __init__(
         self,
         *,
@@ -279,10 +284,11 @@ class Source(google.protobuf.message.Message):
         yandex_messenger: global___YandexMessenger | None = ...,
         max_message: global___MaxMessage | None = ...,
         yandex_forms: global___YandexForms | None = ...,
+        vk_messenger: global___VkMessenger | None = ...,
     ) -> None: ...
-    def HasField(self, field_name: typing.Literal["billing_budget", b"billing_budget", "container_registry", b"container_registry", "iot_broker_message", b"iot_broker_message", "iot_message", b"iot_message", "logging", b"logging", "mail", b"mail", "max_message", b"max_message", "object_storage", b"object_storage", "source", b"source", "telegram_message", b"telegram_message", "timer", b"timer", "yandex_forms", b"yandex_forms", "yandex_messenger", b"yandex_messenger", "yds", b"yds", "ymq", b"ymq"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["billing_budget", b"billing_budget", "container_registry", b"container_registry", "iot_broker_message", b"iot_broker_message", "iot_message", b"iot_message", "logging", b"logging", "mail", b"mail", "max_message", b"max_message", "object_storage", b"object_storage", "source", b"source", "telegram_message", b"telegram_message", "timer", b"timer", "yandex_forms", b"yandex_forms", "yandex_messenger", b"yandex_messenger", "yds", b"yds", "ymq", b"ymq"]) -> None: ...
-    def WhichOneof(self, oneof_group: typing.Literal["source", b"source"]) -> typing.Literal["timer", "ymq", "yds", "mail", "billing_budget", "logging", "object_storage", "container_registry", "iot_message", "iot_broker_message", "telegram_message", "yandex_messenger", "max_message", "yandex_forms"] | None: ...
+    def HasField(self, field_name: typing.Literal["billing_budget", b"billing_budget", "container_registry", b"container_registry", "iot_broker_message", b"iot_broker_message", "iot_message", b"iot_message", "logging", b"logging", "mail", b"mail", "max_message", b"max_message", "object_storage", b"object_storage", "source", b"source", "telegram_message", b"telegram_message", "timer", b"timer", "vk_messenger", b"vk_messenger", "yandex_forms", b"yandex_forms", "yandex_messenger", b"yandex_messenger", "yds", b"yds", "ymq", b"ymq"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["billing_budget", b"billing_budget", "container_registry", b"container_registry", "iot_broker_message", b"iot_broker_message", "iot_message", b"iot_message", "logging", b"logging", "mail", b"mail", "max_message", b"max_message", "object_storage", b"object_storage", "source", b"source", "telegram_message", b"telegram_message", "timer", b"timer", "vk_messenger", b"vk_messenger", "yandex_forms", b"yandex_forms", "yandex_messenger", b"yandex_messenger", "yds", b"yds", "ymq", b"ymq"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["source", b"source"]) -> typing.Literal["timer", "ymq", "yds", "mail", "billing_budget", "logging", "object_storage", "container_registry", "iot_message", "iot_broker_message", "telegram_message", "yandex_messenger", "max_message", "yandex_forms", "vk_messenger"] | None: ...
 
 global___Source = Source
 
@@ -769,6 +775,37 @@ class YandexForms(google.protobuf.message.Message):
     def WhichOneof(self, oneof_group: typing.Literal["organization", b"organization"]) -> typing.Literal["organization_id", "cloud_organization_id"] | None: ...
 
 global___YandexForms = YandexForms
+
+@typing.final
+class VkMessenger(google.protobuf.message.Message):
+    """Triggers on VK community Callback API events.
+    When the trigger is created, a callback server is registered in the community automatically.
+    """
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    BOT_TOKEN_FIELD_NUMBER: builtins.int
+    EVENTS_FIELD_NUMBER: builtins.int
+    bot_token: builtins.str
+    """Access token of the VK community.
+    Input only, always empty in output. Required on Create.
+    On Update, a token for another community registers a new callback server.
+    """
+    @property
+    def events(self) -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[builtins.str]:
+        """Types of VK events to receive. Optional, default is ["message_new"].
+        Order is not significant. Updating this to an empty list restores the default.
+        """
+
+    def __init__(
+        self,
+        *,
+        bot_token: builtins.str = ...,
+        events: collections.abc.Iterable[builtins.str] | None = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["bot_token", b"bot_token", "events", b"events"]) -> None: ...
+
+global___VkMessenger = VkMessenger
 
 @typing.final
 class Action(google.protobuf.message.Message):

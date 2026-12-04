@@ -8,6 +8,7 @@ import collections.abc
 import grpc
 import grpc.aio
 import typing
+import yandex.cloud.access.access_pb2
 import yandex.cloud.baremetal.v2.private_subnet_pb2
 import yandex.cloud.baremetal.v2.private_subnet_service_pb2
 import yandex.cloud.operation.operation_pb2
@@ -75,6 +76,26 @@ class PrivateSubnetServiceStub:
     (-- api-linter: yc::1702::method-no-resource=disabled --)
     """
 
+    ListAccessBindings: grpc.UnaryUnaryMultiCallable[
+        yandex.cloud.access.access_pb2.ListAccessBindingsRequest,
+        yandex.cloud.access.access_pb2.ListAccessBindingsResponse,
+    ]
+    """Lists access bindings for the specified private subnet."""
+
+    SetAccessBindings: grpc.UnaryUnaryMultiCallable[
+        yandex.cloud.access.access_pb2.SetAccessBindingsRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Sets access bindings for the specified private subnet."""
+
+    UpdateAccessBindings: grpc.UnaryUnaryMultiCallable[
+        yandex.cloud.access.access_pb2.UpdateAccessBindingsRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Updates access bindings for the specified private subnet.
+    (-- api-linter: yc::1705::http-method-mapping=disabled --)
+    """
+
 class PrivateSubnetServiceAsyncStub:
     """A set of methods for managing PrivateSubnet resources."""
 
@@ -128,6 +149,26 @@ class PrivateSubnetServiceAsyncStub:
     ]
     """Lists operations for the specified private subnet.
     (-- api-linter: yc::1702::method-no-resource=disabled --)
+    """
+
+    ListAccessBindings: grpc.aio.UnaryUnaryMultiCallable[
+        yandex.cloud.access.access_pb2.ListAccessBindingsRequest,
+        yandex.cloud.access.access_pb2.ListAccessBindingsResponse,
+    ]
+    """Lists access bindings for the specified private subnet."""
+
+    SetAccessBindings: grpc.aio.UnaryUnaryMultiCallable[
+        yandex.cloud.access.access_pb2.SetAccessBindingsRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Sets access bindings for the specified private subnet."""
+
+    UpdateAccessBindings: grpc.aio.UnaryUnaryMultiCallable[
+        yandex.cloud.access.access_pb2.UpdateAccessBindingsRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Updates access bindings for the specified private subnet.
+    (-- api-linter: yc::1705::http-method-mapping=disabled --)
     """
 
 class PrivateSubnetServiceServicer(metaclass=abc.ABCMeta):
@@ -195,6 +236,32 @@ class PrivateSubnetServiceServicer(metaclass=abc.ABCMeta):
     ) -> typing.Union[yandex.cloud.baremetal.v2.private_subnet_service_pb2.ListPrivateSubnetOperationsResponse, collections.abc.Awaitable[yandex.cloud.baremetal.v2.private_subnet_service_pb2.ListPrivateSubnetOperationsResponse]]:
         """Lists operations for the specified private subnet.
         (-- api-linter: yc::1702::method-no-resource=disabled --)
+        """
+
+    @abc.abstractmethod
+    def ListAccessBindings(
+        self,
+        request: yandex.cloud.access.access_pb2.ListAccessBindingsRequest,
+        context: _ServicerContext,
+    ) -> typing.Union[yandex.cloud.access.access_pb2.ListAccessBindingsResponse, collections.abc.Awaitable[yandex.cloud.access.access_pb2.ListAccessBindingsResponse]]:
+        """Lists access bindings for the specified private subnet."""
+
+    @abc.abstractmethod
+    def SetAccessBindings(
+        self,
+        request: yandex.cloud.access.access_pb2.SetAccessBindingsRequest,
+        context: _ServicerContext,
+    ) -> typing.Union[yandex.cloud.operation.operation_pb2.Operation, collections.abc.Awaitable[yandex.cloud.operation.operation_pb2.Operation]]:
+        """Sets access bindings for the specified private subnet."""
+
+    @abc.abstractmethod
+    def UpdateAccessBindings(
+        self,
+        request: yandex.cloud.access.access_pb2.UpdateAccessBindingsRequest,
+        context: _ServicerContext,
+    ) -> typing.Union[yandex.cloud.operation.operation_pb2.Operation, collections.abc.Awaitable[yandex.cloud.operation.operation_pb2.Operation]]:
+        """Updates access bindings for the specified private subnet.
+        (-- api-linter: yc::1705::http-method-mapping=disabled --)
         """
 
 def add_PrivateSubnetServiceServicer_to_server(servicer: PrivateSubnetServiceServicer, server: typing.Union[grpc.Server, grpc.aio.Server]) -> None: ...

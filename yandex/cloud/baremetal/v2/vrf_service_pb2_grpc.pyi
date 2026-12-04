@@ -8,6 +8,7 @@ import collections.abc
 import grpc
 import grpc.aio
 import typing
+import yandex.cloud.access.access_pb2
 import yandex.cloud.baremetal.v2.vrf_pb2
 import yandex.cloud.baremetal.v2.vrf_service_pb2
 import yandex.cloud.operation.operation_pb2
@@ -78,6 +79,26 @@ class VrfServiceStub:
     (-- api-linter: yc::1702::method-no-resource=disabled --)
     """
 
+    ListAccessBindings: grpc.UnaryUnaryMultiCallable[
+        yandex.cloud.access.access_pb2.ListAccessBindingsRequest,
+        yandex.cloud.access.access_pb2.ListAccessBindingsResponse,
+    ]
+    """Lists access bindings for the specified VRF."""
+
+    SetAccessBindings: grpc.UnaryUnaryMultiCallable[
+        yandex.cloud.access.access_pb2.SetAccessBindingsRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Sets access bindings for the specified VRF."""
+
+    UpdateAccessBindings: grpc.UnaryUnaryMultiCallable[
+        yandex.cloud.access.access_pb2.UpdateAccessBindingsRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Updates access bindings for the specified VRF.
+    (-- api-linter: yc::1705::http-method-mapping=disabled --)
+    """
+
 class VrfServiceAsyncStub:
     """A set of methods for managing VRF resources."""
 
@@ -134,6 +155,26 @@ class VrfServiceAsyncStub:
     ]
     """Lists operations for the specified vrf.
     (-- api-linter: yc::1702::method-no-resource=disabled --)
+    """
+
+    ListAccessBindings: grpc.aio.UnaryUnaryMultiCallable[
+        yandex.cloud.access.access_pb2.ListAccessBindingsRequest,
+        yandex.cloud.access.access_pb2.ListAccessBindingsResponse,
+    ]
+    """Lists access bindings for the specified VRF."""
+
+    SetAccessBindings: grpc.aio.UnaryUnaryMultiCallable[
+        yandex.cloud.access.access_pb2.SetAccessBindingsRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Sets access bindings for the specified VRF."""
+
+    UpdateAccessBindings: grpc.aio.UnaryUnaryMultiCallable[
+        yandex.cloud.access.access_pb2.UpdateAccessBindingsRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Updates access bindings for the specified VRF.
+    (-- api-linter: yc::1705::http-method-mapping=disabled --)
     """
 
 class VrfServiceServicer(metaclass=abc.ABCMeta):
@@ -204,6 +245,32 @@ class VrfServiceServicer(metaclass=abc.ABCMeta):
     ) -> typing.Union[yandex.cloud.baremetal.v2.vrf_service_pb2.ListVrfOperationsResponse, collections.abc.Awaitable[yandex.cloud.baremetal.v2.vrf_service_pb2.ListVrfOperationsResponse]]:
         """Lists operations for the specified vrf.
         (-- api-linter: yc::1702::method-no-resource=disabled --)
+        """
+
+    @abc.abstractmethod
+    def ListAccessBindings(
+        self,
+        request: yandex.cloud.access.access_pb2.ListAccessBindingsRequest,
+        context: _ServicerContext,
+    ) -> typing.Union[yandex.cloud.access.access_pb2.ListAccessBindingsResponse, collections.abc.Awaitable[yandex.cloud.access.access_pb2.ListAccessBindingsResponse]]:
+        """Lists access bindings for the specified VRF."""
+
+    @abc.abstractmethod
+    def SetAccessBindings(
+        self,
+        request: yandex.cloud.access.access_pb2.SetAccessBindingsRequest,
+        context: _ServicerContext,
+    ) -> typing.Union[yandex.cloud.operation.operation_pb2.Operation, collections.abc.Awaitable[yandex.cloud.operation.operation_pb2.Operation]]:
+        """Sets access bindings for the specified VRF."""
+
+    @abc.abstractmethod
+    def UpdateAccessBindings(
+        self,
+        request: yandex.cloud.access.access_pb2.UpdateAccessBindingsRequest,
+        context: _ServicerContext,
+    ) -> typing.Union[yandex.cloud.operation.operation_pb2.Operation, collections.abc.Awaitable[yandex.cloud.operation.operation_pb2.Operation]]:
+        """Updates access bindings for the specified VRF.
+        (-- api-linter: yc::1705::http-method-mapping=disabled --)
         """
 
 def add_VrfServiceServicer_to_server(servicer: VrfServiceServicer, server: typing.Union[grpc.Server, grpc.aio.Server]) -> None: ...
