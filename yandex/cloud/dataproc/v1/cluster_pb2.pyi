@@ -72,12 +72,16 @@ class Cluster(google.protobuf.message.Message):
         DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
         ENVIRONMENT_UNSPECIFIED: Cluster._Environment.ValueType  # 0
         PRODUCTION: Cluster._Environment.ValueType  # 1
+        """Production environment."""
         PRESTABLE: Cluster._Environment.ValueType  # 2
+        """Prestable environment."""
 
     class Environment(_Environment, metaclass=_EnvironmentEnumTypeWrapper): ...
     ENVIRONMENT_UNSPECIFIED: Cluster.Environment.ValueType  # 0
     PRODUCTION: Cluster.Environment.ValueType  # 1
+    """Production environment."""
     PRESTABLE: Cluster.Environment.ValueType  # 2
+    """Prestable environment."""
 
     @typing.final
     class LabelsEntry(google.protobuf.message.Message):
@@ -138,9 +142,7 @@ class Cluster(google.protobuf.message.Message):
     deletion_protection: builtins.bool
     """Deletion Protection inhibits deletion of the cluster"""
     log_group_id: builtins.str
-    """ID of the cloud logging log group to write logs. If not set, default log group for the folder will be used.
-    To prevent logs from being sent to the cloud set cluster property dataproc:disable_cloud_logging = true
-    """
+    """Deprecated. Always empty."""
     environment: global___Cluster.Environment.ValueType
     """Environment of the cluster"""
     autoscaling_service_account_id: builtins.str
@@ -240,34 +242,60 @@ class HadoopConfig(google.protobuf.message.Message):
         DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
         SERVICE_UNSPECIFIED: HadoopConfig._Service.ValueType  # 0
         HDFS: HadoopConfig._Service.ValueType  # 1
+        """Apache Hadoop Distributed File System."""
         YARN: HadoopConfig._Service.ValueType  # 2
+        """Apache Hadoop YARN resource manager."""
         MAPREDUCE: HadoopConfig._Service.ValueType  # 3
+        """Apache Hadoop MapReduce processing framework."""
         HIVE: HadoopConfig._Service.ValueType  # 4
+        """Apache Hive data warehouse."""
         TEZ: HadoopConfig._Service.ValueType  # 5
+        """Apache Tez execution engine."""
         ZOOKEEPER: HadoopConfig._Service.ValueType  # 6
+        """Apache ZooKeeper coordination service."""
         HBASE: HadoopConfig._Service.ValueType  # 7
+        """Apache HBase distributed database."""
         SQOOP: HadoopConfig._Service.ValueType  # 8
+        """Apache Sqoop data transfer tool."""
         FLUME: HadoopConfig._Service.ValueType  # 9
+        """Apache Flume log collection service."""
         SPARK: HadoopConfig._Service.ValueType  # 10
+        """Apache Spark data processing engine."""
         ZEPPELIN: HadoopConfig._Service.ValueType  # 11
+        """Apache Zeppelin web notebook."""
         OOZIE: HadoopConfig._Service.ValueType  # 12
+        """Apache Oozie workflow scheduler."""
         LIVY: HadoopConfig._Service.ValueType  # 13
+        """Apache Livy REST service for Apache Spark."""
 
     class Service(_Service, metaclass=_ServiceEnumTypeWrapper): ...
     SERVICE_UNSPECIFIED: HadoopConfig.Service.ValueType  # 0
     HDFS: HadoopConfig.Service.ValueType  # 1
+    """Apache Hadoop Distributed File System."""
     YARN: HadoopConfig.Service.ValueType  # 2
+    """Apache Hadoop YARN resource manager."""
     MAPREDUCE: HadoopConfig.Service.ValueType  # 3
+    """Apache Hadoop MapReduce processing framework."""
     HIVE: HadoopConfig.Service.ValueType  # 4
+    """Apache Hive data warehouse."""
     TEZ: HadoopConfig.Service.ValueType  # 5
+    """Apache Tez execution engine."""
     ZOOKEEPER: HadoopConfig.Service.ValueType  # 6
+    """Apache ZooKeeper coordination service."""
     HBASE: HadoopConfig.Service.ValueType  # 7
+    """Apache HBase distributed database."""
     SQOOP: HadoopConfig.Service.ValueType  # 8
+    """Apache Sqoop data transfer tool."""
     FLUME: HadoopConfig.Service.ValueType  # 9
+    """Apache Flume log collection service."""
     SPARK: HadoopConfig.Service.ValueType  # 10
+    """Apache Spark data processing engine."""
     ZEPPELIN: HadoopConfig.Service.ValueType  # 11
+    """Apache Zeppelin web notebook."""
     OOZIE: HadoopConfig.Service.ValueType  # 12
+    """Apache Oozie workflow scheduler."""
     LIVY: HadoopConfig.Service.ValueType  # 13
+    """Apache Livy REST service for Apache Spark."""
 
     @typing.final
     class PropertiesEntry(google.protobuf.message.Message):
@@ -302,6 +330,11 @@ class HadoopConfig(google.protobuf.message.Message):
         the service and the property.
         For example, use the key 'hdfs:dfs.replication' to set the `dfs.replication` property
         in the file `/etc/hadoop/conf/hdfs-site.xml`.
+
+        Logs are delivered to Monium in the cluster folder.
+        Set `dataproc:disable_logging` to `true` to disable delivery.
+        Set `dataproc:logging_min_level` to `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR`, or `FATAL`
+        to choose the minimum severity to deliver. The default is `TRACE`.
         """
 
     @property

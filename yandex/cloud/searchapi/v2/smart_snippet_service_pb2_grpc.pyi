@@ -18,10 +18,7 @@ class _ServicerContext(grpc.ServicerContext, grpc.aio.ServicerContext):  # type:
     ...
 
 class SmartSnippetServiceStub:
-    """A set of methods for searching Smart Snippets.
-
-    This service is not implemented yet.
-    """
+    """A set of methods for searching Smart Snippets."""
 
     def __init__(self, channel: typing.Union[grpc.Channel, grpc.aio.Channel]) -> None: ...
     Search: grpc.UnaryUnaryMultiCallable[
@@ -31,10 +28,7 @@ class SmartSnippetServiceStub:
     """Returns Smart Snippets for documents matching the query."""
 
 class SmartSnippetServiceAsyncStub:
-    """A set of methods for searching Smart Snippets.
-
-    This service is not implemented yet.
-    """
+    """A set of methods for searching Smart Snippets."""
 
     Search: grpc.aio.UnaryUnaryMultiCallable[
         yandex.cloud.searchapi.v2.smart_snippet_service_pb2.SmartSnippetSearchRequest,
@@ -43,10 +37,7 @@ class SmartSnippetServiceAsyncStub:
     """Returns Smart Snippets for documents matching the query."""
 
 class SmartSnippetServiceServicer(metaclass=abc.ABCMeta):
-    """A set of methods for searching Smart Snippets.
-
-    This service is not implemented yet.
-    """
+    """A set of methods for searching Smart Snippets."""
 
     @abc.abstractmethod
     def Search(

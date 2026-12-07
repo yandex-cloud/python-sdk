@@ -23,10 +23,12 @@ class _ClientTLSMode:
 class _ClientTLSModeEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[_ClientTLSMode.ValueType], builtins.type):
     DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
     CLIENT_TLS_MODE_UNSPECIFIED: _ClientTLSMode.ValueType  # 0
-    """The mode is not set explicitly. The cluster uses the CLIENT_TLS_MODE_ALLOW rules."""
+    """Create uses CLIENT_TLS_MODE_REQUIRE when the mode is omitted or unspecified.
+    Existing clusters with no explicit mode use the CLIENT_TLS_MODE_ALLOW rules.
+    """
     CLIENT_TLS_MODE_ALLOW: _ClientTLSMode.ValueType  # 1
-    """Default TLS rules: connections to hosts with public access require TLS,
-    other client connections are accepted with or without TLS.
+    """Connections to hosts with public access require TLS.
+    Other client connections are accepted with or without TLS.
     """
     CLIENT_TLS_MODE_REQUIRE: _ClientTLSMode.ValueType  # 2
     """Require TLS for client connections."""
@@ -35,10 +37,12 @@ class ClientTLSMode(_ClientTLSMode, metaclass=_ClientTLSModeEnumTypeWrapper):
     """ClientTLSMode defines how TLS is used for client connections to Odyssey."""
 
 CLIENT_TLS_MODE_UNSPECIFIED: ClientTLSMode.ValueType  # 0
-"""The mode is not set explicitly. The cluster uses the CLIENT_TLS_MODE_ALLOW rules."""
+"""Create uses CLIENT_TLS_MODE_REQUIRE when the mode is omitted or unspecified.
+Existing clusters with no explicit mode use the CLIENT_TLS_MODE_ALLOW rules.
+"""
 CLIENT_TLS_MODE_ALLOW: ClientTLSMode.ValueType  # 1
-"""Default TLS rules: connections to hosts with public access require TLS,
-other client connections are accepted with or without TLS.
+"""Connections to hosts with public access require TLS.
+Other client connections are accepted with or without TLS.
 """
 CLIENT_TLS_MODE_REQUIRE: ClientTLSMode.ValueType  # 2
 """Require TLS for client connections."""

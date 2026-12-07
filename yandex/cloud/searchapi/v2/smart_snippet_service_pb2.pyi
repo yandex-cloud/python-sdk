@@ -92,6 +92,7 @@ class SmartSnippetSearchRequest(google.protobuf.message.Message):
     FOLDER_ID_FIELD_NUMBER: builtins.int
     QUERY_TEXT_FIELD_NUMBER: builtins.int
     SEARCH_OPTIONS_FIELD_NUMBER: builtins.int
+    ENRICHER_OPTIONS_FIELD_NUMBER: builtins.int
     folder_id: builtins.str
     """ID of the folder."""
     query_text: builtins.str
@@ -100,15 +101,20 @@ class SmartSnippetSearchRequest(google.protobuf.message.Message):
     def search_options(self) -> global___SmartSnippetSearchOptions:
         """Common search settings."""
 
+    @property
+    def enricher_options(self) -> global___SmartSnippetEnricherOptions:
+        """Settings for assembling the information context."""
+
     def __init__(
         self,
         *,
         folder_id: builtins.str = ...,
         query_text: builtins.str = ...,
         search_options: global___SmartSnippetSearchOptions | None = ...,
+        enricher_options: global___SmartSnippetEnricherOptions | None = ...,
     ) -> None: ...
-    def HasField(self, field_name: typing.Literal["search_options", b"search_options"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["folder_id", b"folder_id", "query_text", b"query_text", "search_options", b"search_options"]) -> None: ...
+    def HasField(self, field_name: typing.Literal["enricher_options", b"enricher_options", "search_options", b"search_options"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["enricher_options", b"enricher_options", "folder_id", b"folder_id", "query_text", b"query_text", "search_options", b"search_options"]) -> None: ...
 
 global___SmartSnippetSearchRequest = SmartSnippetSearchRequest
 
@@ -153,6 +159,37 @@ class SmartSnippetSearchOptions(google.protobuf.message.Message):
     def WhichOneof(self, oneof_group: typing.Literal["_results_count", b"_results_count"]) -> typing.Literal["results_count"] | None: ...
 
 global___SmartSnippetSearchOptions = SmartSnippetSearchOptions
+
+@typing.final
+class SmartSnippetEnricherOptions(google.protobuf.message.Message):
+    """Settings for assembling the information context."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    ADJACENT_FRAGMENT_SEPARATOR_FIELD_NUMBER: builtins.int
+    NON_ADJACENT_FRAGMENT_SEPARATOR_FIELD_NUMBER: builtins.int
+    adjacent_fragment_separator: builtins.str
+    """Separator between selected fragments that are adjacent in the source text.
+    An empty string joins them without a separator. Omitting the field uses the default separator.
+    """
+    non_adjacent_fragment_separator: builtins.str
+    """Separator between selected fragments separated by omitted text in the source.
+    An empty string joins them without a separator. Omitting the field uses the default separator.
+    """
+    def __init__(
+        self,
+        *,
+        adjacent_fragment_separator: builtins.str | None = ...,
+        non_adjacent_fragment_separator: builtins.str | None = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["_adjacent_fragment_separator", b"_adjacent_fragment_separator", "_non_adjacent_fragment_separator", b"_non_adjacent_fragment_separator", "adjacent_fragment_separator", b"adjacent_fragment_separator", "non_adjacent_fragment_separator", b"non_adjacent_fragment_separator"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["_adjacent_fragment_separator", b"_adjacent_fragment_separator", "_non_adjacent_fragment_separator", b"_non_adjacent_fragment_separator", "adjacent_fragment_separator", b"adjacent_fragment_separator", "non_adjacent_fragment_separator", b"non_adjacent_fragment_separator"]) -> None: ...
+    @typing.overload
+    def WhichOneof(self, oneof_group: typing.Literal["_adjacent_fragment_separator", b"_adjacent_fragment_separator"]) -> typing.Literal["adjacent_fragment_separator"] | None: ...
+    @typing.overload
+    def WhichOneof(self, oneof_group: typing.Literal["_non_adjacent_fragment_separator", b"_non_adjacent_fragment_separator"]) -> typing.Literal["non_adjacent_fragment_separator"] | None: ...
+
+global___SmartSnippetEnricherOptions = SmartSnippetEnricherOptions
 
 @typing.final
 class SmartSnippetSearchResponse(google.protobuf.message.Message):

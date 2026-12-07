@@ -26,7 +26,7 @@ from google.api import annotations_pb2 as google_dot_api_dot_annotations__pb2
 from yandex.cloud import validation_pb2 as yandex_dot_cloud_dot_validation__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n5yandex/cloud/searchapi/v2/smart_snippet_service.proto\x12\x19yandex.cloud.searchapi.v2\x1a\x1cgoogle/api/annotations.proto\x1a\x1dyandex/cloud/validation.proto\"\xad\x01\n\x19SmartSnippetSearchRequest\x12\x1f\n\tfolder_id\x18\x01 \x01(\tB\x0c\xe8\xc7\x31\x01\x8a\xc8\x31\x04<=50\x12!\n\nquery_text\x18\x02 \x01(\tB\r\xe8\xc7\x31\x01\x8a\xc8\x31\x05<=400\x12L\n\x0esearch_options\x18\x03 \x01(\x0b\x32\x34.yandex.cloud.searchapi.v2.SmartSnippetSearchOptions\"\x8e\x02\n\x19SmartSnippetSearchOptions\x12\x37\n\x03tld\x18\x01 \x01(\x0e\x32*.yandex.cloud.searchapi.v2.SmartSnippetTld\x12\x1c\n\tregion_id\x18\x02 \x01(\tB\t\x8a\xc8\x31\x05<=100\x12I\n\x0clocalization\x18\x03 \x03(\x0e\x32\x33.yandex.cloud.searchapi.v2.SmartSnippetLocalization\x12\x17\n\x0fnormalize_query\x18\x04 \x01(\x08\x12$\n\rresults_count\x18\x05 \x01(\x03\x42\x08\xfa\xc7\x31\x04\x31-20H\x00\x88\x01\x01\x42\x10\n\x0e_results_count\"y\n\x1aSmartSnippetSearchResponse\x12>\n\x07results\x18\x01 \x03(\x0b\x32-.yandex.cloud.searchapi.v2.SmartSnippetResult\x12\x1b\n\x13response_message_id\x18\x02 \x01(\t\"\xae\x02\n\x12SmartSnippetResult\x12\x0b\n\x03url\x18\x01 \x01(\t\x12\r\n\x05title\x18\x02 \x01(\t\x12\x13\n\x0b\x64\x65scription\x18\x03 \x01(\t\x12\x13\n\x0b\x64isplay_url\x18\x04 \x01(\t\x12\x14\n\x0cinfo_context\x18\x05 \x01(\t\x12\x15\n\rrich_data_url\x18\x06 \x01(\t\x12\x10\n\x08position\x18\x07 \x01(\x03\x12\x44\n\x08url_menu\x18\x08 \x03(\x0b\x32\x32.yandex.cloud.searchapi.v2.SmartSnippetUrlMenuItem\x12\'\n\x1f\x64ocument_mtime_datetime_seconds\x18\t \x01(\x03\x12$\n\x1clast_access_datetime_seconds\x18\n \x01(\x03\"5\n\x17SmartSnippetUrlMenuItem\x12\r\n\x05title\x18\x01 \x01(\t\x12\x0b\n\x03url\x18\x02 \x01(\t*i\n\x0fSmartSnippetTld\x12!\n\x1dSMART_SNIPPET_TLD_UNSPECIFIED\x10\x00\x12\x18\n\x14SMART_SNIPPET_TLD_RU\x10\x01\x12\x19\n\x15SMART_SNIPPET_TLD_COM\x10\x02*\x98\x02\n\x18SmartSnippetLocalization\x12*\n&SMART_SNIPPET_LOCALIZATION_UNSPECIFIED\x10\x00\x12!\n\x1dSMART_SNIPPET_LOCALIZATION_RU\x10\x01\x12!\n\x1dSMART_SNIPPET_LOCALIZATION_UK\x10\x02\x12!\n\x1dSMART_SNIPPET_LOCALIZATION_BE\x10\x03\x12!\n\x1dSMART_SNIPPET_LOCALIZATION_KK\x10\x04\x12!\n\x1dSMART_SNIPPET_LOCALIZATION_TR\x10\x05\x12!\n\x1dSMART_SNIPPET_LOCALIZATION_EN\x10\x06\x32\xb2\x01\n\x13SmartSnippetService\x12\x9a\x01\n\x06Search\x12\x34.yandex.cloud.searchapi.v2.SmartSnippetSearchRequest\x1a\x35.yandex.cloud.searchapi.v2.SmartSnippetSearchResponse\"#\x82\xd3\xe4\x93\x02\x1d\"\x18/v2/smartSnippets:search:\x01*Be\n\x1ayandex.cloud.api.search.v2ZGgithub.com/yandex-cloud/go-genproto/yandex/cloud/searchapi/v2;searchapib\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n5yandex/cloud/searchapi/v2/smart_snippet_service.proto\x12\x19yandex.cloud.searchapi.v2\x1a\x1cgoogle/api/annotations.proto\x1a\x1dyandex/cloud/validation.proto\"\xff\x01\n\x19SmartSnippetSearchRequest\x12\x1f\n\tfolder_id\x18\x01 \x01(\tB\x0c\xe8\xc7\x31\x01\x8a\xc8\x31\x04<=50\x12!\n\nquery_text\x18\x02 \x01(\tB\r\xe8\xc7\x31\x01\x8a\xc8\x31\x05<=400\x12L\n\x0esearch_options\x18\x03 \x01(\x0b\x32\x34.yandex.cloud.searchapi.v2.SmartSnippetSearchOptions\x12P\n\x10\x65nricher_options\x18\x04 \x01(\x0b\x32\x36.yandex.cloud.searchapi.v2.SmartSnippetEnricherOptions\"\x8e\x02\n\x19SmartSnippetSearchOptions\x12\x37\n\x03tld\x18\x01 \x01(\x0e\x32*.yandex.cloud.searchapi.v2.SmartSnippetTld\x12\x1c\n\tregion_id\x18\x02 \x01(\tB\t\x8a\xc8\x31\x05<=100\x12I\n\x0clocalization\x18\x03 \x03(\x0e\x32\x33.yandex.cloud.searchapi.v2.SmartSnippetLocalization\x12\x17\n\x0fnormalize_query\x18\x04 \x01(\x08\x12$\n\rresults_count\x18\x05 \x01(\x03\x42\x08\xfa\xc7\x31\x04\x31-20H\x00\x88\x01\x01\x42\x10\n\x0e_results_count\"\xd3\x01\n\x1bSmartSnippetEnricherOptions\x12\x32\n\x1b\x61\x64jacent_fragment_separator\x18\x03 \x01(\tB\x08\x8a\xc8\x31\x04<=64H\x00\x88\x01\x01\x12\x36\n\x1fnon_adjacent_fragment_separator\x18\x04 \x01(\tB\x08\x8a\xc8\x31\x04<=64H\x01\x88\x01\x01\x42\x1e\n\x1c_adjacent_fragment_separatorB\"\n _non_adjacent_fragment_separatorJ\x04\x08\x01\x10\x03\"y\n\x1aSmartSnippetSearchResponse\x12>\n\x07results\x18\x01 \x03(\x0b\x32-.yandex.cloud.searchapi.v2.SmartSnippetResult\x12\x1b\n\x13response_message_id\x18\x02 \x01(\t\"\xae\x02\n\x12SmartSnippetResult\x12\x0b\n\x03url\x18\x01 \x01(\t\x12\r\n\x05title\x18\x02 \x01(\t\x12\x13\n\x0b\x64\x65scription\x18\x03 \x01(\t\x12\x13\n\x0b\x64isplay_url\x18\x04 \x01(\t\x12\x14\n\x0cinfo_context\x18\x05 \x01(\t\x12\x15\n\rrich_data_url\x18\x06 \x01(\t\x12\x10\n\x08position\x18\x07 \x01(\x03\x12\x44\n\x08url_menu\x18\x08 \x03(\x0b\x32\x32.yandex.cloud.searchapi.v2.SmartSnippetUrlMenuItem\x12\'\n\x1f\x64ocument_mtime_datetime_seconds\x18\t \x01(\x03\x12$\n\x1clast_access_datetime_seconds\x18\n \x01(\x03\"5\n\x17SmartSnippetUrlMenuItem\x12\r\n\x05title\x18\x01 \x01(\t\x12\x0b\n\x03url\x18\x02 \x01(\t*i\n\x0fSmartSnippetTld\x12!\n\x1dSMART_SNIPPET_TLD_UNSPECIFIED\x10\x00\x12\x18\n\x14SMART_SNIPPET_TLD_RU\x10\x01\x12\x19\n\x15SMART_SNIPPET_TLD_COM\x10\x02*\x98\x02\n\x18SmartSnippetLocalization\x12*\n&SMART_SNIPPET_LOCALIZATION_UNSPECIFIED\x10\x00\x12!\n\x1dSMART_SNIPPET_LOCALIZATION_RU\x10\x01\x12!\n\x1dSMART_SNIPPET_LOCALIZATION_UK\x10\x02\x12!\n\x1dSMART_SNIPPET_LOCALIZATION_BE\x10\x03\x12!\n\x1dSMART_SNIPPET_LOCALIZATION_KK\x10\x04\x12!\n\x1dSMART_SNIPPET_LOCALIZATION_TR\x10\x05\x12!\n\x1dSMART_SNIPPET_LOCALIZATION_EN\x10\x06\x32\xb2\x01\n\x13SmartSnippetService\x12\x9a\x01\n\x06Search\x12\x34.yandex.cloud.searchapi.v2.SmartSnippetSearchRequest\x1a\x35.yandex.cloud.searchapi.v2.SmartSnippetSearchResponse\"#\x82\xd3\xe4\x93\x02\x1d\"\x18/v2/smartSnippets:search:\x01*Be\n\x1ayandex.cloud.api.search.v2ZGgithub.com/yandex-cloud/go-genproto/yandex/cloud/searchapi/v2;searchapib\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -42,22 +42,28 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_SMARTSNIPPETSEARCHOPTIONS'].fields_by_name['region_id']._serialized_options = b'\212\3101\005<=100'
   _globals['_SMARTSNIPPETSEARCHOPTIONS'].fields_by_name['results_count']._loaded_options = None
   _globals['_SMARTSNIPPETSEARCHOPTIONS'].fields_by_name['results_count']._serialized_options = b'\372\3071\0041-20'
+  _globals['_SMARTSNIPPETENRICHEROPTIONS'].fields_by_name['adjacent_fragment_separator']._loaded_options = None
+  _globals['_SMARTSNIPPETENRICHEROPTIONS'].fields_by_name['adjacent_fragment_separator']._serialized_options = b'\212\3101\004<=64'
+  _globals['_SMARTSNIPPETENRICHEROPTIONS'].fields_by_name['non_adjacent_fragment_separator']._loaded_options = None
+  _globals['_SMARTSNIPPETENRICHEROPTIONS'].fields_by_name['non_adjacent_fragment_separator']._serialized_options = b'\212\3101\004<=64'
   _globals['_SMARTSNIPPETSERVICE'].methods_by_name['Search']._loaded_options = None
   _globals['_SMARTSNIPPETSERVICE'].methods_by_name['Search']._serialized_options = b'\202\323\344\223\002\035\"\030/v2/smartSnippets:search:\001*'
-  _globals['_SMARTSNIPPETTLD']._serialized_start=1077
-  _globals['_SMARTSNIPPETTLD']._serialized_end=1182
-  _globals['_SMARTSNIPPETLOCALIZATION']._serialized_start=1185
-  _globals['_SMARTSNIPPETLOCALIZATION']._serialized_end=1465
+  _globals['_SMARTSNIPPETTLD']._serialized_start=1373
+  _globals['_SMARTSNIPPETTLD']._serialized_end=1478
+  _globals['_SMARTSNIPPETLOCALIZATION']._serialized_start=1481
+  _globals['_SMARTSNIPPETLOCALIZATION']._serialized_end=1761
   _globals['_SMARTSNIPPETSEARCHREQUEST']._serialized_start=146
-  _globals['_SMARTSNIPPETSEARCHREQUEST']._serialized_end=319
-  _globals['_SMARTSNIPPETSEARCHOPTIONS']._serialized_start=322
-  _globals['_SMARTSNIPPETSEARCHOPTIONS']._serialized_end=592
-  _globals['_SMARTSNIPPETSEARCHRESPONSE']._serialized_start=594
-  _globals['_SMARTSNIPPETSEARCHRESPONSE']._serialized_end=715
-  _globals['_SMARTSNIPPETRESULT']._serialized_start=718
-  _globals['_SMARTSNIPPETRESULT']._serialized_end=1020
-  _globals['_SMARTSNIPPETURLMENUITEM']._serialized_start=1022
-  _globals['_SMARTSNIPPETURLMENUITEM']._serialized_end=1075
-  _globals['_SMARTSNIPPETSERVICE']._serialized_start=1468
-  _globals['_SMARTSNIPPETSERVICE']._serialized_end=1646
+  _globals['_SMARTSNIPPETSEARCHREQUEST']._serialized_end=401
+  _globals['_SMARTSNIPPETSEARCHOPTIONS']._serialized_start=404
+  _globals['_SMARTSNIPPETSEARCHOPTIONS']._serialized_end=674
+  _globals['_SMARTSNIPPETENRICHEROPTIONS']._serialized_start=677
+  _globals['_SMARTSNIPPETENRICHEROPTIONS']._serialized_end=888
+  _globals['_SMARTSNIPPETSEARCHRESPONSE']._serialized_start=890
+  _globals['_SMARTSNIPPETSEARCHRESPONSE']._serialized_end=1011
+  _globals['_SMARTSNIPPETRESULT']._serialized_start=1014
+  _globals['_SMARTSNIPPETRESULT']._serialized_end=1316
+  _globals['_SMARTSNIPPETURLMENUITEM']._serialized_start=1318
+  _globals['_SMARTSNIPPETURLMENUITEM']._serialized_end=1371
+  _globals['_SMARTSNIPPETSERVICE']._serialized_start=1764
+  _globals['_SMARTSNIPPETSERVICE']._serialized_end=1942
 # @@protoc_insertion_point(module_scope)

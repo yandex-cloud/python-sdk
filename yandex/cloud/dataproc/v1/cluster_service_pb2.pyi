@@ -181,6 +181,10 @@ global___CreateClusterConfigSpec = CreateClusterConfigSpec
 
 @typing.final
 class UpdateSubclusterConfigSpec(google.protobuf.message.Message):
+    """Configuration changes for an existing subcluster.
+    (-- api-linter: yc::1704::file-separation=disabled --)
+    """
+
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
     ID_FIELD_NUMBER: builtins.int
@@ -301,7 +305,7 @@ class CreateClusterRequest(google.protobuf.message.Message):
     deletion_protection: builtins.bool
     """Deletion Protection inhibits deletion of the cluster"""
     log_group_id: builtins.str
-    """ID of the cloud logging log group to write logs. If not set, logs will not be sent to logging service"""
+    """Deprecated. Accepted for compatibility with existing clients and ignored."""
     environment: yandex.cloud.dataproc.v1.cluster_pb2.Cluster.Environment.ValueType
     """Environment of the cluster"""
     autoscaling_service_account_id: builtins.str
@@ -415,7 +419,7 @@ class UpdateClusterRequest(google.protobuf.message.Message):
     deletion_protection: builtins.bool
     """Deletion Protection inhibits deletion of the cluster"""
     log_group_id: builtins.str
-    """ID of the cloud logging log group to write logs. If not set, logs will not be sent to logging service"""
+    """Deprecated. Accepted for compatibility with existing clients and ignored."""
     autoscaling_service_account_id: builtins.str
     """ID of the new service account to be used by the Instance Groups service."""
     @property
@@ -730,7 +734,9 @@ class UILink(google.protobuf.message.Message):
     NAME_FIELD_NUMBER: builtins.int
     URL_FIELD_NUMBER: builtins.int
     name: builtins.str
+    """Name of the web interface."""
     url: builtins.str
+    """URL of the web interface."""
     def __init__(
         self,
         *,

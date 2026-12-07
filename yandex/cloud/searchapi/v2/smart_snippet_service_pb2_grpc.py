@@ -27,8 +27,6 @@ if _version_not_supported:
 
 class SmartSnippetServiceStub(object):
     """A set of methods for searching Smart Snippets.
-
-    This service is not implemented yet.
     """
 
     def __init__(self, channel):
@@ -46,8 +44,6 @@ class SmartSnippetServiceStub(object):
 
 class SmartSnippetServiceServicer(object):
     """A set of methods for searching Smart Snippets.
-
-    This service is not implemented yet.
     """
 
     def Search(self, request, context):
@@ -75,8 +71,6 @@ def add_SmartSnippetServiceServicer_to_server(servicer, server):
  # This class is part of an EXPERIMENTAL API.
 class SmartSnippetService(object):
     """A set of methods for searching Smart Snippets.
-
-    This service is not implemented yet.
     """
 
     @staticmethod
