@@ -61,13 +61,19 @@ class SparkClusterParameters:
     :param executor_pool_max_size: Maximum node count for Executor pool
         with autoscaling.
     :type executor_pool_max_size: int, optional
-    :param logging_enabled: Enable sending logs to Cloud Logging.
+    :param logging_enabled: Enable sending logs to Monium.
     :type logging_enabled: bool, optional
     :param log_group_id: Log Group ID in Cloud Logging to store cluster
         logs.
+
+        .. deprecated:: 0.420.0
+           Doesn't do anything since logging backend moved to Monium.
     :type log_group_id: str, optional
     :param log_folder_id: Folder ID to store cluster logs in default log
         group.
+
+        .. deprecated:: 0.420.0
+           Doesn't do anything since logging backend moved to Monium.
     :type log_folder_id: str, optional
     :param history_server_enabled: Enable Spark History Server.
     :type history_server_enabled: bool, optional
@@ -302,25 +308,10 @@ class Spark:
         else:
             raise RuntimeError("Executor pool size is not specified.")
 
-        if spec.log_group_id is not None:
-            logging_config = cluster_pb.LoggingConfig(
-                enabled=True,
-                log_group_id=spec.log_group_id,
-            )
-        elif spec.log_folder_id is not None:
-            logging_config = cluster_pb.LoggingConfig(
-                enabled=True,
-                folder_id=spec.log_folder_id,
-            )
-        elif spec.logging_enabled:
-            logging_config = cluster_pb.LoggingConfig(
-                enabled=True,
-                folder_id=spec.folder_id,
-            )
+        if spec.logging_enabled:
+            logging_config = cluster_pb.LoggingConfig(monium=cluster_pb.LoggingConfig.MoniumLoggingConfig())
         else:
-            logging_config = cluster_pb.LoggingConfig(
-                enabled=False,
-            )
+            logging_config = cluster_pb.LoggingConfig(enabled=False)
 
         if spec.maintenance_hour is not None and spec.maintenance_weekday is not None:
             if not 1 <= spec.maintenance_hour <= 24:
