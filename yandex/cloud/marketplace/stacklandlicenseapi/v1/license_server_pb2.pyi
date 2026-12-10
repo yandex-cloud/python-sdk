@@ -92,7 +92,7 @@ class LicenseServer(google.protobuf.message.Message):
     ls_ca_certificate: builtins.str
     """License server CA certificate"""
     ls_private_key: builtins.str
-    """Private key for the license server. Populated only in Create and Register
+    """Private key for the license server. Populated only in Create, ImportServer and Register
     operation responses; GetLicenseServer and ListLicenseServers omit it.
     """
     ls_signing_public_key: builtins.str

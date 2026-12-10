@@ -200,8 +200,6 @@ class Source(google.protobuf.message.Message):
     LOGGING_FIELD_NUMBER: builtins.int
     OBJECT_STORAGE_FIELD_NUMBER: builtins.int
     CONTAINER_REGISTRY_FIELD_NUMBER: builtins.int
-    IOT_MESSAGE_FIELD_NUMBER: builtins.int
-    IOT_BROKER_MESSAGE_FIELD_NUMBER: builtins.int
     TELEGRAM_MESSAGE_FIELD_NUMBER: builtins.int
     YANDEX_MESSENGER_FIELD_NUMBER: builtins.int
     MAX_MESSAGE_FIELD_NUMBER: builtins.int
@@ -240,14 +238,6 @@ class Source(google.protobuf.message.Message):
         """Container Registry source: fires on image and tag events."""
 
     @property
-    def iot_message(self) -> global___IoTMessage:
-        """IoT Core source: fires on matching IoT Core messages."""
-
-    @property
-    def iot_broker_message(self) -> global___IoTBrokerMessage:
-        """IoT Core Broker source: fires on matching IoT Core Broker messages."""
-
-    @property
     def telegram_message(self) -> global___TelegramMessage:
         """Telegram source: fires on Telegram bot updates."""
 
@@ -278,17 +268,15 @@ class Source(google.protobuf.message.Message):
         logging: global___Logging | None = ...,
         object_storage: global___ObjectStorage | None = ...,
         container_registry: global___ContainerRegistry | None = ...,
-        iot_message: global___IoTMessage | None = ...,
-        iot_broker_message: global___IoTBrokerMessage | None = ...,
         telegram_message: global___TelegramMessage | None = ...,
         yandex_messenger: global___YandexMessenger | None = ...,
         max_message: global___MaxMessage | None = ...,
         yandex_forms: global___YandexForms | None = ...,
         vk_messenger: global___VkMessenger | None = ...,
     ) -> None: ...
-    def HasField(self, field_name: typing.Literal["billing_budget", b"billing_budget", "container_registry", b"container_registry", "iot_broker_message", b"iot_broker_message", "iot_message", b"iot_message", "logging", b"logging", "mail", b"mail", "max_message", b"max_message", "object_storage", b"object_storage", "source", b"source", "telegram_message", b"telegram_message", "timer", b"timer", "vk_messenger", b"vk_messenger", "yandex_forms", b"yandex_forms", "yandex_messenger", b"yandex_messenger", "yds", b"yds", "ymq", b"ymq"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["billing_budget", b"billing_budget", "container_registry", b"container_registry", "iot_broker_message", b"iot_broker_message", "iot_message", b"iot_message", "logging", b"logging", "mail", b"mail", "max_message", b"max_message", "object_storage", b"object_storage", "source", b"source", "telegram_message", b"telegram_message", "timer", b"timer", "vk_messenger", b"vk_messenger", "yandex_forms", b"yandex_forms", "yandex_messenger", b"yandex_messenger", "yds", b"yds", "ymq", b"ymq"]) -> None: ...
-    def WhichOneof(self, oneof_group: typing.Literal["source", b"source"]) -> typing.Literal["timer", "ymq", "yds", "mail", "billing_budget", "logging", "object_storage", "container_registry", "iot_message", "iot_broker_message", "telegram_message", "yandex_messenger", "max_message", "yandex_forms", "vk_messenger"] | None: ...
+    def HasField(self, field_name: typing.Literal["billing_budget", b"billing_budget", "container_registry", b"container_registry", "logging", b"logging", "mail", b"mail", "max_message", b"max_message", "object_storage", b"object_storage", "source", b"source", "telegram_message", b"telegram_message", "timer", b"timer", "vk_messenger", b"vk_messenger", "yandex_forms", b"yandex_forms", "yandex_messenger", b"yandex_messenger", "yds", b"yds", "ymq", b"ymq"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["billing_budget", b"billing_budget", "container_registry", b"container_registry", "logging", b"logging", "mail", b"mail", "max_message", b"max_message", "object_storage", b"object_storage", "source", b"source", "telegram_message", b"telegram_message", "timer", b"timer", "vk_messenger", b"vk_messenger", "yandex_forms", b"yandex_forms", "yandex_messenger", b"yandex_messenger", "yds", b"yds", "ymq", b"ymq"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["source", b"source"]) -> typing.Literal["timer", "ymq", "yds", "mail", "billing_budget", "logging", "object_storage", "container_registry", "telegram_message", "yandex_messenger", "max_message", "yandex_forms", "vk_messenger"] | None: ...
 
 global___Source = Source
 
@@ -575,70 +563,6 @@ class Logging(google.protobuf.message.Message):
     def ClearField(self, field_name: typing.Literal["batch_settings", b"batch_settings", "levels", b"levels", "log_group_id", b"log_group_id", "resource_id", b"resource_id", "resource_type", b"resource_type", "stream_name", b"stream_name"]) -> None: ...
 
 global___Logging = Logging
-
-@typing.final
-class IoTMessage(google.protobuf.message.Message):
-    """Triggers on IoT Core events matching the specified filters."""
-
-    DESCRIPTOR: google.protobuf.descriptor.Descriptor
-
-    REGISTRY_ID_FIELD_NUMBER: builtins.int
-    DEVICE_ID_FIELD_NUMBER: builtins.int
-    MQTT_TOPIC_FIELD_NUMBER: builtins.int
-    BATCH_SETTINGS_FIELD_NUMBER: builtins.int
-    registry_id: builtins.str
-    """ID of the IoT Core registry."""
-    device_id: builtins.str
-    """ID of the IoT Core device in the registry."""
-    mqtt_topic: builtins.str
-    """MQTT topic whose messages activate the trigger."""
-    @property
-    def batch_settings(self) -> global___BatchSettings:
-        """Batch settings for processing events."""
-
-    def __init__(
-        self,
-        *,
-        registry_id: builtins.str = ...,
-        device_id: builtins.str = ...,
-        mqtt_topic: builtins.str = ...,
-        batch_settings: global___BatchSettings | None = ...,
-    ) -> None: ...
-    def HasField(self, field_name: typing.Literal["batch_settings", b"batch_settings"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["batch_settings", b"batch_settings", "device_id", b"device_id", "mqtt_topic", b"mqtt_topic", "registry_id", b"registry_id"]) -> None: ...
-
-global___IoTMessage = IoTMessage
-
-@typing.final
-class IoTBrokerMessage(google.protobuf.message.Message):
-    """Triggers on IoT Core Broker events matching the specified filters."""
-
-    DESCRIPTOR: google.protobuf.descriptor.Descriptor
-
-    BROKER_ID_FIELD_NUMBER: builtins.int
-    MQTT_TOPIC_FIELD_NUMBER: builtins.int
-    BATCH_SETTINGS_FIELD_NUMBER: builtins.int
-    broker_id: builtins.str
-    """ID of the IoT Core broker."""
-    mqtt_topic: builtins.str
-    """MQTT topic whose messages activate the trigger.
-    MQTT wildcards with '#' and '+'
-    """
-    @property
-    def batch_settings(self) -> global___BatchSettings:
-        """Batch settings for processing events."""
-
-    def __init__(
-        self,
-        *,
-        broker_id: builtins.str = ...,
-        mqtt_topic: builtins.str = ...,
-        batch_settings: global___BatchSettings | None = ...,
-    ) -> None: ...
-    def HasField(self, field_name: typing.Literal["batch_settings", b"batch_settings"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["batch_settings", b"batch_settings", "broker_id", b"broker_id", "mqtt_topic", b"mqtt_topic"]) -> None: ...
-
-global___IoTBrokerMessage = IoTBrokerMessage
 
 @typing.final
 class TelegramMessage(google.protobuf.message.Message):

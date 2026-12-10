@@ -29,7 +29,7 @@ from yandex.cloud.metastore.v1 import maintenance_pb2 as yandex_dot_cloud_dot_me
 from yandex.cloud import validation_pb2 as yandex_dot_cloud_dot_validation__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\'yandex/cloud/metastore/v1/cluster.proto\x12\x19yandex.cloud.metastore.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\'yandex/cloud/logging/v1/log_entry.proto\x1a%yandex/cloud/mdb/v1/maintenance.proto\x1a+yandex/cloud/metastore/v1/maintenance.proto\x1a\x1dyandex/cloud/validation.proto\"\xa1\x02\n\x13\x44\x65tailedHealthCheck\x12\x0c\n\x04slug\x18\x01 \x01(\t\x12\x45\n\x06status\x18\x02 \x01(\x0e\x32\x35.yandex.cloud.metastore.v1.DetailedHealthCheck.Status\x12L\n\x07\x64\x65tails\x18\x03 \x03(\x0b\x32;.yandex.cloud.metastore.v1.DetailedHealthCheck.DetailsEntry\x1a.\n\x0c\x44\x65tailsEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\r\n\x05value\x18\x02 \x01(\t:\x02\x38\x01\"7\n\x06Status\x12\x16\n\x12STATUS_UNSPECIFIED\x10\x00\x12\x0b\n\x07SUCCESS\x10\x01\x12\x08\n\x04\x46\x41IL\x10\x02\"\xf3\x02\n\x0cHealthDetail\x12\x0c\n\x04slug\x18\x01 \x01(\t\x12>\n\x06status\x18\x02 \x01(\x0e\x32..yandex.cloud.metastore.v1.HealthDetail.Status\x12\x45\n\ncause_type\x18\x03 \x01(\x0e\x32\x31.yandex.cloud.metastore.v1.HealthDetail.CauseType\x12>\n\x06\x63hecks\x18\x04 \x03(\x0b\x32..yandex.cloud.metastore.v1.DetailedHealthCheck\"C\n\x06Status\x12\x16\n\x12STATUS_UNSPECIFIED\x10\x00\x12\t\n\x05\x41LIVE\x10\x01\x12\x0c\n\x08\x44\x45GRADED\x10\x02\x12\x08\n\x04\x44\x45\x41\x44\x10\x03\"I\n\tCauseType\x12\x1a\n\x16\x43\x41USE_TYPE_UNSPECIFIED\x10\x00\x12\x08\n\x04USER\x10\x01\x12\x0b\n\x07SERVICE\x10\x02\x12\t\n\x05INFRA\x10\x03\"\xfd\x08\n\x07\x43luster\x12\n\n\x02id\x18\x01 \x01(\t\x12\x11\n\tfolder_id\x18\x02 \x01(\t\x12.\n\ncreated_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x0c\n\x04name\x18\x04 \x01(\t\x12\x13\n\x0b\x64\x65scription\x18\x05 \x01(\t\x12>\n\x06labels\x18\x06 \x03(\x0b\x32..yandex.cloud.metastore.v1.Cluster.LabelsEntry\x12\x39\n\nmonitoring\x18\x07 \x03(\x0b\x32%.yandex.cloud.metastore.v1.Monitoring\x12\x39\n\x06health\x18\x08 \x01(\x0e\x32).yandex.cloud.metastore.v1.Cluster.Health\x12\x39\n\x06status\x18\t \x01(\x0e\x32).yandex.cloud.metastore.v1.Cluster.Status\x12\x1b\n\x13\x64\x65letion_protection\x18\x10 \x01(\x08\x12\x0f\n\x07version\x18\x11 \x01(\t\x12\x12\n\nnetwork_id\x18\x12 \x01(\t\x12\x13\n\x0b\x65ndpoint_ip\x18\x13 \x01(\t\x12@\n\x0e\x63luster_config\x18\x14 \x01(\x0b\x32(.yandex.cloud.metastore.v1.ClusterConfig\x12\x1a\n\x12service_account_id\x18\x15 \x01(\t\x12\x39\n\x07logging\x18\x16 \x01(\x0b\x32(.yandex.cloud.metastore.v1.LoggingConfig\x12\x39\n\x07network\x18\x17 \x01(\x0b\x32(.yandex.cloud.metastore.v1.NetworkConfig\x12L\n\x12maintenance_window\x18\x18 \x01(\x0b\x32,.yandex.cloud.metastore.v1.MaintenanceWindowB\x02\x18\x01\x12J\n\x11planned_operation\x18\x19 \x01(\x0b\x32/.yandex.cloud.metastore.v1.MaintenanceOperation\x12\r\n\x05is_ha\x18\x1a \x01(\x08\x12\x44\n\x13maintenance_windows\x18\x1d \x01(\x0b\x32\'.yandex.cloud.mdb.v1.MaintenanceWindows\x1a-\n\x0bLabelsEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\r\n\x05value\x18\x02 \x01(\t:\x02\x38\x01\"?\n\x06Health\x12\x12\n\x0eHEALTH_UNKNOWN\x10\x00\x12\t\n\x05\x41LIVE\x10\x01\x12\x08\n\x04\x44\x45\x41\x44\x10\x02\x12\x0c\n\x08\x44\x45GRADED\x10\x03\"y\n\x06Status\x12\x12\n\x0eSTATUS_UNKNOWN\x10\x00\x12\x0c\n\x08\x43REATING\x10\x01\x12\x0b\n\x07RUNNING\x10\x02\x12\t\n\x05\x45RROR\x10\x03\x12\x0c\n\x08UPDATING\x10\x04\x12\x0c\n\x08STOPPING\x10\x05\x12\x0b\n\x07STOPPED\x10\x06\x12\x0c\n\x08STARTING\x10\x07J\x04\x08\n\x10\x10J\x04\x08\x1b\x10\x1d\"=\n\nMonitoring\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x13\n\x0b\x64\x65scription\x18\x02 \x01(\t\x12\x0c\n\x04link\x18\x03 \x01(\t\"\x8d\x01\n\rClusterConfig\x12\x37\n\tresources\x18\x02 \x01(\x0b\x32$.yandex.cloud.metastore.v1.Resources\x12=\n\twarehouse\x18\x03 \x01(\x0b\x32*.yandex.cloud.metastore.v1.WarehouseConfigJ\x04\x08\x01\x10\x02\"?\n\rNetworkConfig\x12\x12\n\nsubnet_ids\x18\x01 \x03(\t\x12\x1a\n\x12security_group_ids\x18\x02 \x03(\t\"5\n\tResources\x12(\n\x12resource_preset_id\x18\x01 \x01(\tB\x0c\xe8\xc7\x31\x01\x8a\xc8\x31\x04<=50\"\xe2\x01\n\rLoggingConfig\x12\x38\n\tfolder_id\x18\x02 \x01(\tB#\xf2\xc7\x31\x1f([a-zA-Z][-a-zA-Z0-9_.]{0,63})?H\x00\x12;\n\x0clog_group_id\x18\x03 \x01(\tB#\xf2\xc7\x31\x1f([a-zA-Z][-a-zA-Z0-9_.]{0,63})?H\x00\x12\x0f\n\x07\x65nabled\x18\x01 \x01(\x08\x12:\n\tmin_level\x18\x04 \x01(\x0e\x32\'.yandex.cloud.logging.v1.LogLevel.LevelB\r\n\x0b\x64\x65stination\"\xc8\x01\n\x0fWarehouseConfig\x12\x44\n\x02s3\x18\x01 \x01(\x0b\x32\x36.yandex.cloud.metastore.v1.WarehouseConfig.S3WarehouseH\x00\x1a\\\n\x0bS3Warehouse\x12\x14\n\x06\x62ucket\x18\x01 \x01(\tB\x04\xe8\xc7\x31\x01\x12\x37\n\x04path\x18\x02 \x01(\tB)\xf2\xc7\x31%([a-zA-Z0-9/][-a-zA-Z0-9_./]{0,512})?B\x11\n\twarehouse\x12\x04\xc0\xc1\x31\x01\x42h\n\x1dyandex.cloud.api.metastore.v1ZGgithub.com/yandex-cloud/go-genproto/yandex/cloud/metastore/v1;metastoreb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\'yandex/cloud/metastore/v1/cluster.proto\x12\x19yandex.cloud.metastore.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\'yandex/cloud/logging/v1/log_entry.proto\x1a%yandex/cloud/mdb/v1/maintenance.proto\x1a+yandex/cloud/metastore/v1/maintenance.proto\x1a\x1dyandex/cloud/validation.proto\"\xa1\x02\n\x13\x44\x65tailedHealthCheck\x12\x0c\n\x04slug\x18\x01 \x01(\t\x12\x45\n\x06status\x18\x02 \x01(\x0e\x32\x35.yandex.cloud.metastore.v1.DetailedHealthCheck.Status\x12L\n\x07\x64\x65tails\x18\x03 \x03(\x0b\x32;.yandex.cloud.metastore.v1.DetailedHealthCheck.DetailsEntry\x1a.\n\x0c\x44\x65tailsEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\r\n\x05value\x18\x02 \x01(\t:\x02\x38\x01\"7\n\x06Status\x12\x16\n\x12STATUS_UNSPECIFIED\x10\x00\x12\x0b\n\x07SUCCESS\x10\x01\x12\x08\n\x04\x46\x41IL\x10\x02\"\xf3\x02\n\x0cHealthDetail\x12\x0c\n\x04slug\x18\x01 \x01(\t\x12>\n\x06status\x18\x02 \x01(\x0e\x32..yandex.cloud.metastore.v1.HealthDetail.Status\x12\x45\n\ncause_type\x18\x03 \x01(\x0e\x32\x31.yandex.cloud.metastore.v1.HealthDetail.CauseType\x12>\n\x06\x63hecks\x18\x04 \x03(\x0b\x32..yandex.cloud.metastore.v1.DetailedHealthCheck\"C\n\x06Status\x12\x16\n\x12STATUS_UNSPECIFIED\x10\x00\x12\t\n\x05\x41LIVE\x10\x01\x12\x0c\n\x08\x44\x45GRADED\x10\x02\x12\x08\n\x04\x44\x45\x41\x44\x10\x03\"I\n\tCauseType\x12\x1a\n\x16\x43\x41USE_TYPE_UNSPECIFIED\x10\x00\x12\x08\n\x04USER\x10\x01\x12\x0b\n\x07SERVICE\x10\x02\x12\t\n\x05INFRA\x10\x03\"\xf9\x08\n\x07\x43luster\x12\n\n\x02id\x18\x01 \x01(\t\x12\x11\n\tfolder_id\x18\x02 \x01(\t\x12.\n\ncreated_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x0c\n\x04name\x18\x04 \x01(\t\x12\x13\n\x0b\x64\x65scription\x18\x05 \x01(\t\x12>\n\x06labels\x18\x06 \x03(\x0b\x32..yandex.cloud.metastore.v1.Cluster.LabelsEntry\x12\x39\n\nmonitoring\x18\x07 \x03(\x0b\x32%.yandex.cloud.metastore.v1.Monitoring\x12\x39\n\x06health\x18\x08 \x01(\x0e\x32).yandex.cloud.metastore.v1.Cluster.Health\x12\x39\n\x06status\x18\t \x01(\x0e\x32).yandex.cloud.metastore.v1.Cluster.Status\x12\x1b\n\x13\x64\x65letion_protection\x18\x10 \x01(\x08\x12\x0f\n\x07version\x18\x11 \x01(\t\x12\x12\n\nnetwork_id\x18\x12 \x01(\t\x12\x13\n\x0b\x65ndpoint_ip\x18\x13 \x01(\t\x12@\n\x0e\x63luster_config\x18\x14 \x01(\x0b\x32(.yandex.cloud.metastore.v1.ClusterConfig\x12\x1a\n\x12service_account_id\x18\x15 \x01(\t\x12\x39\n\x07logging\x18\x16 \x01(\x0b\x32(.yandex.cloud.metastore.v1.LoggingConfig\x12\x39\n\x07network\x18\x17 \x01(\x0b\x32(.yandex.cloud.metastore.v1.NetworkConfig\x12H\n\x12maintenance_window\x18\x18 \x01(\x0b\x32,.yandex.cloud.metastore.v1.MaintenanceWindow\x12J\n\x11planned_operation\x18\x19 \x01(\x0b\x32/.yandex.cloud.metastore.v1.MaintenanceOperation\x12\r\n\x05is_ha\x18\x1a \x01(\x08\x12\x44\n\x13maintenance_windows\x18\x1d \x01(\x0b\x32\'.yandex.cloud.mdb.v1.MaintenanceWindows\x1a-\n\x0bLabelsEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\r\n\x05value\x18\x02 \x01(\t:\x02\x38\x01\"?\n\x06Health\x12\x12\n\x0eHEALTH_UNKNOWN\x10\x00\x12\t\n\x05\x41LIVE\x10\x01\x12\x08\n\x04\x44\x45\x41\x44\x10\x02\x12\x0c\n\x08\x44\x45GRADED\x10\x03\"y\n\x06Status\x12\x12\n\x0eSTATUS_UNKNOWN\x10\x00\x12\x0c\n\x08\x43REATING\x10\x01\x12\x0b\n\x07RUNNING\x10\x02\x12\t\n\x05\x45RROR\x10\x03\x12\x0c\n\x08UPDATING\x10\x04\x12\x0c\n\x08STOPPING\x10\x05\x12\x0b\n\x07STOPPED\x10\x06\x12\x0c\n\x08STARTING\x10\x07J\x04\x08\n\x10\x10J\x04\x08\x1b\x10\x1d\"=\n\nMonitoring\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x13\n\x0b\x64\x65scription\x18\x02 \x01(\t\x12\x0c\n\x04link\x18\x03 \x01(\t\"\x8d\x01\n\rClusterConfig\x12\x37\n\tresources\x18\x02 \x01(\x0b\x32$.yandex.cloud.metastore.v1.Resources\x12=\n\twarehouse\x18\x03 \x01(\x0b\x32*.yandex.cloud.metastore.v1.WarehouseConfigJ\x04\x08\x01\x10\x02\"?\n\rNetworkConfig\x12\x12\n\nsubnet_ids\x18\x01 \x03(\t\x12\x1a\n\x12security_group_ids\x18\x02 \x03(\t\"5\n\tResources\x12(\n\x12resource_preset_id\x18\x01 \x01(\tB\x0c\xe8\xc7\x31\x01\x8a\xc8\x31\x04<=50\"\xd1\x02\n\rLoggingConfig\x12:\n\tfolder_id\x18\x02 \x01(\tB%\x18\x01\xf2\xc7\x31\x1f([a-zA-Z][-a-zA-Z0-9_.]{0,63})?H\x00\x12=\n\x0clog_group_id\x18\x03 \x01(\tB%\x18\x01\xf2\xc7\x31\x1f([a-zA-Z][-a-zA-Z0-9_.]{0,63})?H\x00\x12N\n\x06monium\x18\x05 \x01(\x0b\x32<.yandex.cloud.metastore.v1.LoggingConfig.MoniumLoggingConfigH\x00\x12\x13\n\x07\x65nabled\x18\x01 \x01(\x08\x42\x02\x18\x01\x12:\n\tmin_level\x18\x04 \x01(\x0e\x32\'.yandex.cloud.logging.v1.LogLevel.Level\x1a\x15\n\x13MoniumLoggingConfigB\r\n\x0b\x64\x65stination\"\xc8\x01\n\x0fWarehouseConfig\x12\x44\n\x02s3\x18\x01 \x01(\x0b\x32\x36.yandex.cloud.metastore.v1.WarehouseConfig.S3WarehouseH\x00\x1a\\\n\x0bS3Warehouse\x12\x14\n\x06\x62ucket\x18\x01 \x01(\tB\x04\xe8\xc7\x31\x01\x12\x37\n\x04path\x18\x02 \x01(\tB)\xf2\xc7\x31%([a-zA-Z0-9/][-a-zA-Z0-9_./]{0,512})?B\x11\n\twarehouse\x12\x04\xc0\xc1\x31\x01\x42h\n\x1dyandex.cloud.api.metastore.v1ZGgithub.com/yandex-cloud/go-genproto/yandex/cloud/metastore/v1;metastoreb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -41,14 +41,14 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_DETAILEDHEALTHCHECK_DETAILSENTRY']._serialized_options = b'8\001'
   _globals['_CLUSTER_LABELSENTRY']._loaded_options = None
   _globals['_CLUSTER_LABELSENTRY']._serialized_options = b'8\001'
-  _globals['_CLUSTER'].fields_by_name['maintenance_window']._loaded_options = None
-  _globals['_CLUSTER'].fields_by_name['maintenance_window']._serialized_options = b'\030\001'
   _globals['_RESOURCES'].fields_by_name['resource_preset_id']._loaded_options = None
   _globals['_RESOURCES'].fields_by_name['resource_preset_id']._serialized_options = b'\350\3071\001\212\3101\004<=50'
   _globals['_LOGGINGCONFIG'].fields_by_name['folder_id']._loaded_options = None
-  _globals['_LOGGINGCONFIG'].fields_by_name['folder_id']._serialized_options = b'\362\3071\037([a-zA-Z][-a-zA-Z0-9_.]{0,63})?'
+  _globals['_LOGGINGCONFIG'].fields_by_name['folder_id']._serialized_options = b'\030\001\362\3071\037([a-zA-Z][-a-zA-Z0-9_.]{0,63})?'
   _globals['_LOGGINGCONFIG'].fields_by_name['log_group_id']._loaded_options = None
-  _globals['_LOGGINGCONFIG'].fields_by_name['log_group_id']._serialized_options = b'\362\3071\037([a-zA-Z][-a-zA-Z0-9_.]{0,63})?'
+  _globals['_LOGGINGCONFIG'].fields_by_name['log_group_id']._serialized_options = b'\030\001\362\3071\037([a-zA-Z][-a-zA-Z0-9_.]{0,63})?'
+  _globals['_LOGGINGCONFIG'].fields_by_name['enabled']._loaded_options = None
+  _globals['_LOGGINGCONFIG'].fields_by_name['enabled']._serialized_options = b'\030\001'
   _globals['_WAREHOUSECONFIG_S3WAREHOUSE'].fields_by_name['bucket']._loaded_options = None
   _globals['_WAREHOUSECONFIG_S3WAREHOUSE'].fields_by_name['bucket']._serialized_options = b'\350\3071\001'
   _globals['_WAREHOUSECONFIG_S3WAREHOUSE'].fields_by_name['path']._loaded_options = None
@@ -68,25 +68,27 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_HEALTHDETAIL_CAUSETYPE']._serialized_start=850
   _globals['_HEALTHDETAIL_CAUSETYPE']._serialized_end=923
   _globals['_CLUSTER']._serialized_start=926
-  _globals['_CLUSTER']._serialized_end=2075
-  _globals['_CLUSTER_LABELSENTRY']._serialized_start=1830
-  _globals['_CLUSTER_LABELSENTRY']._serialized_end=1875
-  _globals['_CLUSTER_HEALTH']._serialized_start=1877
-  _globals['_CLUSTER_HEALTH']._serialized_end=1940
-  _globals['_CLUSTER_STATUS']._serialized_start=1942
-  _globals['_CLUSTER_STATUS']._serialized_end=2063
-  _globals['_MONITORING']._serialized_start=2077
-  _globals['_MONITORING']._serialized_end=2138
-  _globals['_CLUSTERCONFIG']._serialized_start=2141
-  _globals['_CLUSTERCONFIG']._serialized_end=2282
-  _globals['_NETWORKCONFIG']._serialized_start=2284
-  _globals['_NETWORKCONFIG']._serialized_end=2347
-  _globals['_RESOURCES']._serialized_start=2349
-  _globals['_RESOURCES']._serialized_end=2402
-  _globals['_LOGGINGCONFIG']._serialized_start=2405
-  _globals['_LOGGINGCONFIG']._serialized_end=2631
-  _globals['_WAREHOUSECONFIG']._serialized_start=2634
-  _globals['_WAREHOUSECONFIG']._serialized_end=2834
-  _globals['_WAREHOUSECONFIG_S3WAREHOUSE']._serialized_start=2723
-  _globals['_WAREHOUSECONFIG_S3WAREHOUSE']._serialized_end=2815
+  _globals['_CLUSTER']._serialized_end=2071
+  _globals['_CLUSTER_LABELSENTRY']._serialized_start=1826
+  _globals['_CLUSTER_LABELSENTRY']._serialized_end=1871
+  _globals['_CLUSTER_HEALTH']._serialized_start=1873
+  _globals['_CLUSTER_HEALTH']._serialized_end=1936
+  _globals['_CLUSTER_STATUS']._serialized_start=1938
+  _globals['_CLUSTER_STATUS']._serialized_end=2059
+  _globals['_MONITORING']._serialized_start=2073
+  _globals['_MONITORING']._serialized_end=2134
+  _globals['_CLUSTERCONFIG']._serialized_start=2137
+  _globals['_CLUSTERCONFIG']._serialized_end=2278
+  _globals['_NETWORKCONFIG']._serialized_start=2280
+  _globals['_NETWORKCONFIG']._serialized_end=2343
+  _globals['_RESOURCES']._serialized_start=2345
+  _globals['_RESOURCES']._serialized_end=2398
+  _globals['_LOGGINGCONFIG']._serialized_start=2401
+  _globals['_LOGGINGCONFIG']._serialized_end=2738
+  _globals['_LOGGINGCONFIG_MONIUMLOGGINGCONFIG']._serialized_start=2702
+  _globals['_LOGGINGCONFIG_MONIUMLOGGINGCONFIG']._serialized_end=2723
+  _globals['_WAREHOUSECONFIG']._serialized_start=2741
+  _globals['_WAREHOUSECONFIG']._serialized_end=2941
+  _globals['_WAREHOUSECONFIG_S3WAREHOUSE']._serialized_start=2830
+  _globals['_WAREHOUSECONFIG_S3WAREHOUSE']._serialized_end=2922
 # @@protoc_insertion_point(module_scope)

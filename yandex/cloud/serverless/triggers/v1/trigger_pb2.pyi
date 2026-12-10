@@ -35,10 +35,6 @@ class _TriggerTypeEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._En
     """The trigger is activated by messages from a message queue.
     Only Message Queue is currently supported.
     """
-    IOT_MESSAGE: _TriggerType.ValueType  # 4
-    """The trigger is activated by messages from IoT Core."""
-    IOT_BROKER_MESSAGE: _TriggerType.ValueType  # 12
-    """The trigger is activated by messages from IoT Core broker."""
     OBJECT_STORAGE: _TriggerType.ValueType  # 5
     """The trigger is activated by Object Storage events."""
     CONTAINER_REGISTRY: _TriggerType.ValueType  # 6
@@ -63,10 +59,6 @@ MESSAGE_QUEUE: TriggerType.ValueType  # 3
 """The trigger is activated by messages from a message queue.
 Only Message Queue is currently supported.
 """
-IOT_MESSAGE: TriggerType.ValueType  # 4
-"""The trigger is activated by messages from IoT Core."""
-IOT_BROKER_MESSAGE: TriggerType.ValueType  # 12
-"""The trigger is activated by messages from IoT Core broker."""
 OBJECT_STORAGE: TriggerType.ValueType  # 5
 """The trigger is activated by Object Storage events."""
 CONTAINER_REGISTRY: TriggerType.ValueType  # 6
@@ -182,8 +174,6 @@ class Trigger(google.protobuf.message.Message):
 
         TIMER_FIELD_NUMBER: builtins.int
         MESSAGE_QUEUE_FIELD_NUMBER: builtins.int
-        IOT_MESSAGE_FIELD_NUMBER: builtins.int
-        IOT_BROKER_MESSAGE_FIELD_NUMBER: builtins.int
         OBJECT_STORAGE_FIELD_NUMBER: builtins.int
         CONTAINER_REGISTRY_FIELD_NUMBER: builtins.int
         CLOUD_LOGS_FIELD_NUMBER: builtins.int
@@ -198,14 +188,6 @@ class Trigger(google.protobuf.message.Message):
         @property
         def message_queue(self) -> global___Trigger.MessageQueue:
             """Rule for a message queue trigger."""
-
-        @property
-        def iot_message(self) -> global___Trigger.IoTMessage:
-            """Rule for a IoT Core trigger."""
-
-        @property
-        def iot_broker_message(self) -> global___Trigger.IoTBrokerMessage:
-            """Rule for a IoT Core Broker trigger."""
 
         @property
         def object_storage(self) -> global___Trigger.ObjectStorage:
@@ -240,8 +222,6 @@ class Trigger(google.protobuf.message.Message):
             *,
             timer: global___Trigger.Timer | None = ...,
             message_queue: global___Trigger.MessageQueue | None = ...,
-            iot_message: global___Trigger.IoTMessage | None = ...,
-            iot_broker_message: global___Trigger.IoTBrokerMessage | None = ...,
             object_storage: global___Trigger.ObjectStorage | None = ...,
             container_registry: global___Trigger.ContainerRegistry | None = ...,
             cloud_logs: global___Trigger.CloudLogs | None = ...,
@@ -250,9 +230,9 @@ class Trigger(google.protobuf.message.Message):
             data_stream: global___DataStream | None = ...,
             mail: global___Mail | None = ...,
         ) -> None: ...
-        def HasField(self, field_name: typing.Literal["billing_budget", b"billing_budget", "cloud_logs", b"cloud_logs", "container_registry", b"container_registry", "data_stream", b"data_stream", "iot_broker_message", b"iot_broker_message", "iot_message", b"iot_message", "logging", b"logging", "mail", b"mail", "message_queue", b"message_queue", "object_storage", b"object_storage", "rule", b"rule", "timer", b"timer"]) -> builtins.bool: ...
-        def ClearField(self, field_name: typing.Literal["billing_budget", b"billing_budget", "cloud_logs", b"cloud_logs", "container_registry", b"container_registry", "data_stream", b"data_stream", "iot_broker_message", b"iot_broker_message", "iot_message", b"iot_message", "logging", b"logging", "mail", b"mail", "message_queue", b"message_queue", "object_storage", b"object_storage", "rule", b"rule", "timer", b"timer"]) -> None: ...
-        def WhichOneof(self, oneof_group: typing.Literal["rule", b"rule"]) -> typing.Literal["timer", "message_queue", "iot_message", "iot_broker_message", "object_storage", "container_registry", "cloud_logs", "logging", "billing_budget", "data_stream", "mail"] | None: ...
+        def HasField(self, field_name: typing.Literal["billing_budget", b"billing_budget", "cloud_logs", b"cloud_logs", "container_registry", b"container_registry", "data_stream", b"data_stream", "logging", b"logging", "mail", b"mail", "message_queue", b"message_queue", "object_storage", b"object_storage", "rule", b"rule", "timer", b"timer"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["billing_budget", b"billing_budget", "cloud_logs", b"cloud_logs", "container_registry", b"container_registry", "data_stream", b"data_stream", "logging", b"logging", "mail", b"mail", "message_queue", b"message_queue", "object_storage", b"object_storage", "rule", b"rule", "timer", b"timer"]) -> None: ...
+        def WhichOneof(self, oneof_group: typing.Literal["rule", b"rule"]) -> typing.Literal["timer", "message_queue", "object_storage", "container_registry", "cloud_logs", "logging", "billing_budget", "data_stream", "mail"] | None: ...
 
     @typing.final
     class ObjectStorage(google.protobuf.message.Message):
@@ -591,102 +571,6 @@ class Trigger(google.protobuf.message.Message):
         def HasField(self, field_name: typing.Literal["action", b"action", "batch_settings", b"batch_settings", "gateway_websocket_broadcast", b"gateway_websocket_broadcast", "invoke_container", b"invoke_container", "invoke_function", b"invoke_function", "start_workflow", b"start_workflow", "visibility_timeout", b"visibility_timeout"]) -> builtins.bool: ...
         def ClearField(self, field_name: typing.Literal["action", b"action", "batch_settings", b"batch_settings", "gateway_websocket_broadcast", b"gateway_websocket_broadcast", "invoke_container", b"invoke_container", "invoke_function", b"invoke_function", "queue_id", b"queue_id", "service_account_id", b"service_account_id", "start_workflow", b"start_workflow", "visibility_timeout", b"visibility_timeout"]) -> None: ...
         def WhichOneof(self, oneof_group: typing.Literal["action", b"action"]) -> typing.Literal["invoke_function", "invoke_container", "gateway_websocket_broadcast", "start_workflow"] | None: ...
-
-    @typing.final
-    class IoTMessage(google.protobuf.message.Message):
-        """Rule for activating a IoT Core trigger."""
-
-        DESCRIPTOR: google.protobuf.descriptor.Descriptor
-
-        REGISTRY_ID_FIELD_NUMBER: builtins.int
-        DEVICE_ID_FIELD_NUMBER: builtins.int
-        MQTT_TOPIC_FIELD_NUMBER: builtins.int
-        BATCH_SETTINGS_FIELD_NUMBER: builtins.int
-        INVOKE_FUNCTION_FIELD_NUMBER: builtins.int
-        INVOKE_CONTAINER_FIELD_NUMBER: builtins.int
-        GATEWAY_WEBSOCKET_BROADCAST_FIELD_NUMBER: builtins.int
-        registry_id: builtins.str
-        """ID of the IoT Core registry."""
-        device_id: builtins.str
-        """ID of the IoT Core device in the registry."""
-        mqtt_topic: builtins.str
-        """MQTT topic whose messages activate the trigger."""
-        @property
-        def batch_settings(self) -> global___BatchSettings:
-            """Batch settings for processing events."""
-
-        @property
-        def invoke_function(self) -> global___InvokeFunctionWithRetry:
-            """Instructions for invoking a function with retries as needed."""
-
-        @property
-        def invoke_container(self) -> global___InvokeContainerWithRetry:
-            """Instructions for invoking a container with retries as needed."""
-
-        @property
-        def gateway_websocket_broadcast(self) -> global___GatewayWebsocketBroadcast:
-            """Instructions for broadcasting to API gateway websocket once."""
-
-        def __init__(
-            self,
-            *,
-            registry_id: builtins.str = ...,
-            device_id: builtins.str = ...,
-            mqtt_topic: builtins.str = ...,
-            batch_settings: global___BatchSettings | None = ...,
-            invoke_function: global___InvokeFunctionWithRetry | None = ...,
-            invoke_container: global___InvokeContainerWithRetry | None = ...,
-            gateway_websocket_broadcast: global___GatewayWebsocketBroadcast | None = ...,
-        ) -> None: ...
-        def HasField(self, field_name: typing.Literal["action", b"action", "batch_settings", b"batch_settings", "gateway_websocket_broadcast", b"gateway_websocket_broadcast", "invoke_container", b"invoke_container", "invoke_function", b"invoke_function"]) -> builtins.bool: ...
-        def ClearField(self, field_name: typing.Literal["action", b"action", "batch_settings", b"batch_settings", "device_id", b"device_id", "gateway_websocket_broadcast", b"gateway_websocket_broadcast", "invoke_container", b"invoke_container", "invoke_function", b"invoke_function", "mqtt_topic", b"mqtt_topic", "registry_id", b"registry_id"]) -> None: ...
-        def WhichOneof(self, oneof_group: typing.Literal["action", b"action"]) -> typing.Literal["invoke_function", "invoke_container", "gateway_websocket_broadcast"] | None: ...
-
-    @typing.final
-    class IoTBrokerMessage(google.protobuf.message.Message):
-        """Rule for activating a IoT Core Broker trigger."""
-
-        DESCRIPTOR: google.protobuf.descriptor.Descriptor
-
-        BROKER_ID_FIELD_NUMBER: builtins.int
-        MQTT_TOPIC_FIELD_NUMBER: builtins.int
-        BATCH_SETTINGS_FIELD_NUMBER: builtins.int
-        INVOKE_FUNCTION_FIELD_NUMBER: builtins.int
-        INVOKE_CONTAINER_FIELD_NUMBER: builtins.int
-        GATEWAY_WEBSOCKET_BROADCAST_FIELD_NUMBER: builtins.int
-        broker_id: builtins.str
-        """ID of the IoT Core broker."""
-        mqtt_topic: builtins.str
-        """MQTT topic whose messages activate the trigger."""
-        @property
-        def batch_settings(self) -> global___BatchSettings:
-            """Batch settings for processing events."""
-
-        @property
-        def invoke_function(self) -> global___InvokeFunctionWithRetry:
-            """Instructions for invoking a function with retries as needed."""
-
-        @property
-        def invoke_container(self) -> global___InvokeContainerWithRetry:
-            """Instructions for invoking a container with retries as needed."""
-
-        @property
-        def gateway_websocket_broadcast(self) -> global___GatewayWebsocketBroadcast:
-            """Instructions for broadcasting to API gateway websocket once."""
-
-        def __init__(
-            self,
-            *,
-            broker_id: builtins.str = ...,
-            mqtt_topic: builtins.str = ...,
-            batch_settings: global___BatchSettings | None = ...,
-            invoke_function: global___InvokeFunctionWithRetry | None = ...,
-            invoke_container: global___InvokeContainerWithRetry | None = ...,
-            gateway_websocket_broadcast: global___GatewayWebsocketBroadcast | None = ...,
-        ) -> None: ...
-        def HasField(self, field_name: typing.Literal["action", b"action", "batch_settings", b"batch_settings", "gateway_websocket_broadcast", b"gateway_websocket_broadcast", "invoke_container", b"invoke_container", "invoke_function", b"invoke_function"]) -> builtins.bool: ...
-        def ClearField(self, field_name: typing.Literal["action", b"action", "batch_settings", b"batch_settings", "broker_id", b"broker_id", "gateway_websocket_broadcast", b"gateway_websocket_broadcast", "invoke_container", b"invoke_container", "invoke_function", b"invoke_function", "mqtt_topic", b"mqtt_topic"]) -> None: ...
-        def WhichOneof(self, oneof_group: typing.Literal["action", b"action"]) -> typing.Literal["invoke_function", "invoke_container", "gateway_websocket_broadcast"] | None: ...
 
     ID_FIELD_NUMBER: builtins.int
     FOLDER_ID_FIELD_NUMBER: builtins.int

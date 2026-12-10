@@ -11,8 +11,51 @@ import google.protobuf.message
 import typing
 import yandex.cloud.baremetal.v2.configuration_pb2
 import yandex.cloud.baremetal.v2.rental_period_pb2
+import yandex.cloud.baremetal.v2.server_product_pb2
 
 DESCRIPTOR: google.protobuf.descriptor.FileDescriptor
+
+@typing.final
+class ListServerProductsRequest(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    PAGE_SIZE_FIELD_NUMBER: builtins.int
+    PAGE_TOKEN_FIELD_NUMBER: builtins.int
+    page_size: builtins.int
+    """Maximum number of products to return. Defaults to 20."""
+    page_token: builtins.str
+    """Page token returned by the previous [ListServerProducts] call."""
+    def __init__(
+        self,
+        *,
+        page_size: builtins.int = ...,
+        page_token: builtins.str = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["page_size", b"page_size", "page_token", b"page_token"]) -> None: ...
+
+global___ListServerProductsRequest = ListServerProductsRequest
+
+@typing.final
+class ListServerProductsResponse(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    SERVER_PRODUCTS_FIELD_NUMBER: builtins.int
+    NEXT_PAGE_TOKEN_FIELD_NUMBER: builtins.int
+    next_page_token: builtins.str
+    """Token for the next page. Empty when there are no more products."""
+    @property
+    def server_products(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[yandex.cloud.baremetal.v2.server_product_pb2.ServerProduct]:
+        """Products available for custom server orders."""
+
+    def __init__(
+        self,
+        *,
+        server_products: collections.abc.Iterable[yandex.cloud.baremetal.v2.server_product_pb2.ServerProduct] | None = ...,
+        next_page_token: builtins.str = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["next_page_token", b"next_page_token", "server_products", b"server_products"]) -> None: ...
+
+global___ListServerProductsResponse = ListServerProductsResponse
 
 @typing.final
 class ListConfigurationRentalPeriodsRequest(google.protobuf.message.Message):

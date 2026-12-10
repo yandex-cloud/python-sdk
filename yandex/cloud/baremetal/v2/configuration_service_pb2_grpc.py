@@ -36,6 +36,11 @@ class ConfigurationServiceStub(object):
         Args:
             channel: A grpc.Channel.
         """
+        self.ListServerProducts = channel.unary_unary(
+                '/yandex.cloud.baremetal.v2.ConfigurationService/ListServerProducts',
+                request_serializer=yandex_dot_cloud_dot_baremetal_dot_v2_dot_configuration__service__pb2.ListServerProductsRequest.SerializeToString,
+                response_deserializer=yandex_dot_cloud_dot_baremetal_dot_v2_dot_configuration__service__pb2.ListServerProductsResponse.FromString,
+                _registered_method=True)
         self.ListConfigurationRentalPeriods = channel.unary_unary(
                 '/yandex.cloud.baremetal.v2.ConfigurationService/ListConfigurationRentalPeriods',
                 request_serializer=yandex_dot_cloud_dot_baremetal_dot_v2_dot_configuration__service__pb2.ListConfigurationRentalPeriodsRequest.SerializeToString,
@@ -56,6 +61,14 @@ class ConfigurationServiceStub(object):
 class ConfigurationServiceServicer(object):
     """A set of methods to retrieve information about Configuration resources.
     """
+
+    def ListServerProducts(self, request, context):
+        """Lists products available for custom server orders.
+        (-- api-linter: yc::1702::method-no-resource=disabled --)
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
 
     def ListConfigurationRentalPeriods(self, request, context):
         """Retrieves the list of RentalPeriods for the specified Configuration resource.
@@ -88,6 +101,11 @@ class ConfigurationServiceServicer(object):
 
 def add_ConfigurationServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
+            'ListServerProducts': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListServerProducts,
+                    request_deserializer=yandex_dot_cloud_dot_baremetal_dot_v2_dot_configuration__service__pb2.ListServerProductsRequest.FromString,
+                    response_serializer=yandex_dot_cloud_dot_baremetal_dot_v2_dot_configuration__service__pb2.ListServerProductsResponse.SerializeToString,
+            ),
             'ListConfigurationRentalPeriods': grpc.unary_unary_rpc_method_handler(
                     servicer.ListConfigurationRentalPeriods,
                     request_deserializer=yandex_dot_cloud_dot_baremetal_dot_v2_dot_configuration__service__pb2.ListConfigurationRentalPeriodsRequest.FromString,
@@ -114,6 +132,33 @@ def add_ConfigurationServiceServicer_to_server(servicer, server):
 class ConfigurationService(object):
     """A set of methods to retrieve information about Configuration resources.
     """
+
+    @staticmethod
+    def ListServerProducts(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/yandex.cloud.baremetal.v2.ConfigurationService/ListServerProducts',
+            yandex_dot_cloud_dot_baremetal_dot_v2_dot_configuration__service__pb2.ListServerProductsRequest.SerializeToString,
+            yandex_dot_cloud_dot_baremetal_dot_v2_dot_configuration__service__pb2.ListServerProductsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
 
     @staticmethod
     def ListConfigurationRentalPeriods(request,

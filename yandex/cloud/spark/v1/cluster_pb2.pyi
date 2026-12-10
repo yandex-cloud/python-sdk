@@ -702,20 +702,17 @@ class LoggingConfig(google.protobuf.message.Message):
     LOG_GROUP_ID_FIELD_NUMBER: builtins.int
     MONIUM_FIELD_NUMBER: builtins.int
     enabled: builtins.bool
-    """Unsupported. Ignored. Configure monium to enable delivery.
+    """Deprecated. Use monium instead.
+    On create, true enables Monium delivery to the cluster folder.
     To disable delivery on update, clear logging with the logging update mask.
     """
     folder_id: builtins.str
-    """Logs should be written to default log group for specified folder.
-    Unsupported. Requests specifying this destination are rejected. Use monium instead.
-    """
+    """Legacy Cloud Logging folder ID. Ignored on create."""
     log_group_id: builtins.str
-    """Logging Group ID.
-    Unsupported. Requests specifying this destination are rejected. Use monium instead.
-    """
+    """Deprecated. Use monium to enable log delivery. This Cloud Logging group ID is ignored on create."""
     @property
     def monium(self) -> global___LoggingConfig.MoniumLoggingConfig:
-        """Required to enable log delivery. An empty Monium configuration uses the default cluster."""
+        """Enables log delivery to Monium. An empty configuration uses the default cluster."""
 
     def __init__(
         self,

@@ -22,6 +22,14 @@ class ConfigurationServiceStub:
     """A set of methods to retrieve information about Configuration resources."""
 
     def __init__(self, channel: typing.Union[grpc.Channel, grpc.aio.Channel]) -> None: ...
+    ListServerProducts: grpc.UnaryUnaryMultiCallable[
+        yandex.cloud.baremetal.v2.configuration_service_pb2.ListServerProductsRequest,
+        yandex.cloud.baremetal.v2.configuration_service_pb2.ListServerProductsResponse,
+    ]
+    """Lists products available for custom server orders.
+    (-- api-linter: yc::1702::method-no-resource=disabled --)
+    """
+
     ListConfigurationRentalPeriods: grpc.UnaryUnaryMultiCallable[
         yandex.cloud.baremetal.v2.configuration_service_pb2.ListConfigurationRentalPeriodsRequest,
         yandex.cloud.baremetal.v2.configuration_service_pb2.ListConfigurationRentalPeriodsResponse,
@@ -53,6 +61,14 @@ class ConfigurationServiceStub:
 class ConfigurationServiceAsyncStub:
     """A set of methods to retrieve information about Configuration resources."""
 
+    ListServerProducts: grpc.aio.UnaryUnaryMultiCallable[
+        yandex.cloud.baremetal.v2.configuration_service_pb2.ListServerProductsRequest,
+        yandex.cloud.baremetal.v2.configuration_service_pb2.ListServerProductsResponse,
+    ]
+    """Lists products available for custom server orders.
+    (-- api-linter: yc::1702::method-no-resource=disabled --)
+    """
+
     ListConfigurationRentalPeriods: grpc.aio.UnaryUnaryMultiCallable[
         yandex.cloud.baremetal.v2.configuration_service_pb2.ListConfigurationRentalPeriodsRequest,
         yandex.cloud.baremetal.v2.configuration_service_pb2.ListConfigurationRentalPeriodsResponse,
@@ -83,6 +99,16 @@ class ConfigurationServiceAsyncStub:
 
 class ConfigurationServiceServicer(metaclass=abc.ABCMeta):
     """A set of methods to retrieve information about Configuration resources."""
+
+    @abc.abstractmethod
+    def ListServerProducts(
+        self,
+        request: yandex.cloud.baremetal.v2.configuration_service_pb2.ListServerProductsRequest,
+        context: _ServicerContext,
+    ) -> typing.Union[yandex.cloud.baremetal.v2.configuration_service_pb2.ListServerProductsResponse, collections.abc.Awaitable[yandex.cloud.baremetal.v2.configuration_service_pb2.ListServerProductsResponse]]:
+        """Lists products available for custom server orders.
+        (-- api-linter: yc::1702::method-no-resource=disabled --)
+        """
 
     @abc.abstractmethod
     def ListConfigurationRentalPeriods(

@@ -47,6 +47,8 @@ class Instance(google.protobuf.message.Message):
         """Subscription deprecated."""
         DELETED: Instance._State.ValueType  # 6
         """Subscription deleted."""
+        PURCHASE_CANCELLED: Instance._State.ValueType  # 7
+        """The initial purchase was cancelled before its first billing event."""
 
     class State(_State, metaclass=_StateEnumTypeWrapper): ...
     STATE_UNSPECIFIED: Instance.State.ValueType  # 0
@@ -63,6 +65,8 @@ class Instance(google.protobuf.message.Message):
     """Subscription deprecated."""
     DELETED: Instance.State.ValueType  # 6
     """Subscription deleted."""
+    PURCHASE_CANCELLED: Instance.State.ValueType  # 7
+    """The initial purchase was cancelled before its first billing event."""
 
     ID_FIELD_NUMBER: builtins.int
     CLOUD_ID_FIELD_NUMBER: builtins.int

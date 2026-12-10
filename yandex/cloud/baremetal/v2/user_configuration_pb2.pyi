@@ -201,6 +201,7 @@ class UserConfiguration(google.protobuf.message.Message):
     MOUNTING_AVAILABILITY_FIELD_NUMBER: builtins.int
     DEVICE_ID_FIELD_NUMBER: builtins.int
     SERVER_TYPE_FIELD_NUMBER: builtins.int
+    SERVER_PRODUCT_ID_FIELD_NUMBER: builtins.int
     configuration_id: builtins.str
     """ID of the configuration."""
     name: builtins.str
@@ -211,6 +212,11 @@ class UserConfiguration(google.protobuf.message.Message):
     """Selects one device instead of CPU, RAM, disks, NIC, PSU and GPU components."""
     server_type: yandex.cloud.baremetal.v2.configuration_pb2.ServerType.ValueType
     """Type of server determined by the selected configuration. Ignored on input."""
+    server_product_id: builtins.str
+    """ID of the product selected for the server order.
+    To get available product IDs, use [ConfigurationService.ListServerProducts].
+    Leave empty to order a general-purpose server.
+    """
     @property
     def cpu(self) -> global___UserCPU:
         """CPU configuration. Required for orders without device_id."""
@@ -239,8 +245,9 @@ class UserConfiguration(google.protobuf.message.Message):
         mounting_availability: global___MountingAvailability.ValueType = ...,
         device_id: builtins.str = ...,
         server_type: yandex.cloud.baremetal.v2.configuration_pb2.ServerType.ValueType = ...,
+        server_product_id: builtins.str = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["cpu", b"cpu", "ram", b"ram"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["configuration_id", b"configuration_id", "cpu", b"cpu", "device_id", b"device_id", "disk_drives", b"disk_drives", "mounting_availability", b"mounting_availability", "name", b"name", "network_interfaces", b"network_interfaces", "ram", b"ram", "server_type", b"server_type"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["configuration_id", b"configuration_id", "cpu", b"cpu", "device_id", b"device_id", "disk_drives", b"disk_drives", "mounting_availability", b"mounting_availability", "name", b"name", "network_interfaces", b"network_interfaces", "ram", b"ram", "server_product_id", b"server_product_id", "server_type", b"server_type"]) -> None: ...
 
 global___UserConfiguration = UserConfiguration

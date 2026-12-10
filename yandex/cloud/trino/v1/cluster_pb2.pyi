@@ -410,15 +410,12 @@ class LoggingConfig(google.protobuf.message.Message):
     ENABLED_FIELD_NUMBER: builtins.int
     MIN_LEVEL_FIELD_NUMBER: builtins.int
     folder_id: builtins.str
-    """Logs should be written to default log group for specified folder.
-    Unsupported. Requests specifying this destination are rejected. Use monium instead.
-    """
+    """Deprecated. Use monium instead. The service ignores this folder ID."""
     log_group_id: builtins.str
-    """Logs should be written to log group resolved by ID.
-    Unsupported. Requests specifying this destination are rejected. Use monium instead.
-    """
+    """Deprecated. Use monium instead. The service ignores this log group ID."""
     enabled: builtins.bool
-    """Unsupported. Ignored. Configure monium to enable delivery.
+    """Deprecated. Use monium instead.
+    On create, true enables log delivery to Monium in the cluster folder.
     To disable delivery on update, clear logging with the logging update mask.
     """
     min_level: yandex.cloud.logging.v1.log_entry_pb2.LogLevel.Level.ValueType
@@ -427,7 +424,7 @@ class LoggingConfig(google.protobuf.message.Message):
     """
     @property
     def monium(self) -> global___LoggingConfig.MoniumLoggingConfig:
-        """Required to enable log delivery. An empty Monium configuration uses the default cluster."""
+        """Enables log delivery to Monium in the cluster folder."""
 
     def __init__(
         self,

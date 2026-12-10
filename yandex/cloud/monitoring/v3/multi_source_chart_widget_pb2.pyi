@@ -17,7 +17,9 @@ import yandex.cloud.monitoring.v3.downsampling_pb2
 import yandex.cloud.monitoring.v3.fill_pb2
 import yandex.cloud.monitoring.v3.sort_order_pb2
 import yandex.cloud.monitoring.v3.table_settings_pb2
+import yandex.cloud.monitoring.v3.text_alignment_pb2
 import yandex.cloud.monitoring.v3.thresholds_pb2
+import yandex.cloud.monitoring.v3.title_visibility_pb2
 import yandex.cloud.monitoring.v3.unit_format_pb2
 
 if sys.version_info >= (3, 10):
@@ -659,6 +661,7 @@ class MultiSourceChartWidget(google.protobuf.message.Message):
             SHOW_TITLE_FIELD_NUMBER: builtins.int
             SHOW_VALUE_FIELD_NUMBER: builtins.int
             SHOW_SPARKLINE_FIELD_NUMBER: builtins.int
+            TEXT_ALIGNMENT_FIELD_NUMBER: builtins.int
             sort_order: yandex.cloud.monitoring.v3.sort_order_pb2.SortOrder.ValueType
             """Sorting order."""
             sort_field: global___MultiSourceChartWidget.VisualizationSettings.TilesSettings.SortField.ValueType
@@ -669,6 +672,10 @@ class MultiSourceChartWidget(google.protobuf.message.Message):
             """Show stat value."""
             show_sparkline: builtins.bool
             """Show sparkline"""
+            @property
+            def text_alignment(self) -> yandex.cloud.monitoring.v3.text_alignment_pb2.TextAlignment:
+                """Text alignment within stat tiles."""
+
             def __init__(
                 self,
                 *,
@@ -677,8 +684,10 @@ class MultiSourceChartWidget(google.protobuf.message.Message):
                 show_title: builtins.bool = ...,
                 show_value: builtins.bool = ...,
                 show_sparkline: builtins.bool = ...,
+                text_alignment: yandex.cloud.monitoring.v3.text_alignment_pb2.TextAlignment | None = ...,
             ) -> None: ...
-            def ClearField(self, field_name: typing.Literal["show_sparkline", b"show_sparkline", "show_title", b"show_title", "show_value", b"show_value", "sort_field", b"sort_field", "sort_order", b"sort_order"]) -> None: ...
+            def HasField(self, field_name: typing.Literal["text_alignment", b"text_alignment"]) -> builtins.bool: ...
+            def ClearField(self, field_name: typing.Literal["show_sparkline", b"show_sparkline", "show_title", b"show_title", "show_value", b"show_value", "sort_field", b"sort_field", "sort_order", b"sort_order", "text_alignment", b"text_alignment"]) -> None: ...
 
         TYPE_FIELD_NUMBER: builtins.int
         NORMALIZE_FIELD_NUMBER: builtins.int
@@ -1221,6 +1230,7 @@ class MultiSourceChartWidget(google.protobuf.message.Message):
     FREEZE_FIELD_NUMBER: builtins.int
     REPEAT_FIELD_NUMBER: builtins.int
     THRESHOLDS_FIELD_NUMBER: builtins.int
+    TITLE_VISIBILITY_FIELD_NUMBER: builtins.int
     id: builtins.str
     """Required. Chart ID."""
     description: builtins.str
@@ -1231,6 +1241,8 @@ class MultiSourceChartWidget(google.protobuf.message.Message):
     """Enable legend under chart."""
     freeze: global___MultiSourceChartWidget.FreezeDuration.ValueType
     """Fixed time interval for chart."""
+    title_visibility: yandex.cloud.monitoring.v3.title_visibility_pb2.TitleVisibility.ValueType
+    """Controls visibility of the widget title for all visualization types."""
     @property
     def targets(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___MultiSourceChartWidget.Target]:
         """Targets."""
@@ -1274,8 +1286,9 @@ class MultiSourceChartWidget(google.protobuf.message.Message):
         freeze: global___MultiSourceChartWidget.FreezeDuration.ValueType = ...,
         repeat: global___MultiSourceChartWidget.RepeatSettings | None = ...,
         thresholds: yandex.cloud.monitoring.v3.thresholds_pb2.Thresholds | None = ...,
+        title_visibility: yandex.cloud.monitoring.v3.title_visibility_pb2.TitleVisibility.ValueType = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["name_hiding_settings", b"name_hiding_settings", "repeat", b"repeat", "thresholds", b"thresholds", "visualization_settings", b"visualization_settings"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["data_sources", b"data_sources", "description", b"description", "display_legend", b"display_legend", "freeze", b"freeze", "id", b"id", "name_hiding_settings", b"name_hiding_settings", "repeat", b"repeat", "series_overrides", b"series_overrides", "targets", b"targets", "thresholds", b"thresholds", "title", b"title", "visualization_settings", b"visualization_settings"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["data_sources", b"data_sources", "description", b"description", "display_legend", b"display_legend", "freeze", b"freeze", "id", b"id", "name_hiding_settings", b"name_hiding_settings", "repeat", b"repeat", "series_overrides", b"series_overrides", "targets", b"targets", "thresholds", b"thresholds", "title", b"title", "title_visibility", b"title_visibility", "visualization_settings", b"visualization_settings"]) -> None: ...
 
 global___MultiSourceChartWidget = MultiSourceChartWidget

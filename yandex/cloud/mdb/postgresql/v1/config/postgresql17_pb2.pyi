@@ -69,11 +69,11 @@ class PostgresqlConfig17(google.protobuf.message.Message):
         BACKSLASH_QUOTE: PostgresqlConfig17._BackslashQuote.ValueType  # 1
         """Legacy invalid value. Do not use."""
         BACKSLASH_QUOTE_ON: PostgresqlConfig17._BackslashQuote.ValueType  # 2
-        """Quotation mark can be represented as \\'."""
+        """Quotation mark can be represented as `\\'`."""
         BACKSLASH_QUOTE_OFF: PostgresqlConfig17._BackslashQuote.ValueType  # 3
-        """Quotation mark can only be represented using the standard SQL syntax ''."""
+        """Rejects a single quote escaped with a backslash (`\\'`)."""
         BACKSLASH_QUOTE_SAFE_ENCODING: PostgresqlConfig17._BackslashQuote.ValueType  # 4
-        """Representing a quotation mark as \\' is only permitted for client encodings where \\ is not used for multibyte characters."""
+        """Representing a quotation mark as `\\'` is only permitted for client encodings where `\\` is not used for multibyte characters."""
 
     class BackslashQuote(_BackslashQuote, metaclass=_BackslashQuoteEnumTypeWrapper): ...
     BACKSLASH_QUOTE_UNSPECIFIED: PostgresqlConfig17.BackslashQuote.ValueType  # 0
@@ -81,11 +81,11 @@ class PostgresqlConfig17(google.protobuf.message.Message):
     BACKSLASH_QUOTE: PostgresqlConfig17.BackslashQuote.ValueType  # 1
     """Legacy invalid value. Do not use."""
     BACKSLASH_QUOTE_ON: PostgresqlConfig17.BackslashQuote.ValueType  # 2
-    """Quotation mark can be represented as \\'."""
+    """Quotation mark can be represented as `\\'`."""
     BACKSLASH_QUOTE_OFF: PostgresqlConfig17.BackslashQuote.ValueType  # 3
-    """Quotation mark can only be represented using the standard SQL syntax ''."""
+    """Rejects a single quote escaped with a backslash (`\\'`)."""
     BACKSLASH_QUOTE_SAFE_ENCODING: PostgresqlConfig17.BackslashQuote.ValueType  # 4
-    """Representing a quotation mark as \\' is only permitted for client encodings where \\ is not used for multibyte characters."""
+    """Representing a quotation mark as `\\'` is only permitted for client encodings where `\\` is not used for multibyte characters."""
 
     class _ByteaOutput:
         ValueType = typing.NewType("ValueType", builtins.int)
@@ -96,7 +96,7 @@ class PostgresqlConfig17(google.protobuf.message.Message):
         BYTEA_OUTPUT_UNSPECIFIED: PostgresqlConfig17._ByteaOutput.ValueType  # 0
         """Not specified."""
         BYTEA_OUTPUT_HEX: PostgresqlConfig17._ByteaOutput.ValueType  # 1
-        """Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\\xDEADBEEF';'."""
+        """Outputs each byte as two hexadecimal digits, prefixed with \\x, for example \\xdeadbeef."""
         BYTEA_OUTPUT_ESCAPED: PostgresqlConfig17._ByteaOutput.ValueType  # 2
         """Standard PostgreSQL format with ASCII characters only."""
 
@@ -104,7 +104,7 @@ class PostgresqlConfig17(google.protobuf.message.Message):
     BYTEA_OUTPUT_UNSPECIFIED: PostgresqlConfig17.ByteaOutput.ValueType  # 0
     """Not specified."""
     BYTEA_OUTPUT_HEX: PostgresqlConfig17.ByteaOutput.ValueType  # 1
-    """Each byte is represented by two hexadecimal characters, e.g., 'SELECT '\\xDEADBEEF';'."""
+    """Outputs each byte as two hexadecimal digits, prefixed with \\x, for example \\xdeadbeef."""
     BYTEA_OUTPUT_ESCAPED: PostgresqlConfig17.ByteaOutput.ValueType  # 2
     """Standard PostgreSQL format with ASCII characters only."""
 
@@ -257,7 +257,9 @@ class PostgresqlConfig17(google.protobuf.message.Message):
         LOG_STATEMENT_UNSPECIFIED: PostgresqlConfig17._LogStatement.ValueType  # 0
         """Not specified."""
         LOG_STATEMENT_NONE: PostgresqlConfig17._LogStatement.ValueType  # 1
-        """The filter is disabled, no SQL statements are logged."""
+        """Disables statement logging through log_statement.
+        Other logging settings may still log SQL statements.
+        """
         LOG_STATEMENT_DDL: PostgresqlConfig17._LogStatement.ValueType  # 2
         """System logs DDL statements, e.g., CREATE, ALTER, DROP etc."""
         LOG_STATEMENT_MOD: PostgresqlConfig17._LogStatement.ValueType  # 3
@@ -269,7 +271,9 @@ class PostgresqlConfig17(google.protobuf.message.Message):
     LOG_STATEMENT_UNSPECIFIED: PostgresqlConfig17.LogStatement.ValueType  # 0
     """Not specified."""
     LOG_STATEMENT_NONE: PostgresqlConfig17.LogStatement.ValueType  # 1
-    """The filter is disabled, no SQL statements are logged."""
+    """Disables statement logging through log_statement.
+    Other logging settings may still log SQL statements.
+    """
     LOG_STATEMENT_DDL: PostgresqlConfig17.LogStatement.ValueType  # 2
     """System logs DDL statements, e.g., CREATE, ALTER, DROP etc."""
     LOG_STATEMENT_MOD: PostgresqlConfig17.LogStatement.ValueType  # 3
@@ -286,20 +290,24 @@ class PostgresqlConfig17(google.protobuf.message.Message):
         PASSWORD_ENCRYPTION_UNSPECIFIED: PostgresqlConfig17._PasswordEncryption.ValueType  # 0
         """Not specified."""
         PASSWORD_ENCRYPTION_MD5: PostgresqlConfig17._PasswordEncryption.ValueType  # 1
-        """The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks."""
+        """Stores password verifiers using the legacy MD5 format.
+        Changing this setting does not alter existing password verifiers.
+        """
         PASSWORD_ENCRYPTION_SCRAM_SHA_256: PostgresqlConfig17._PasswordEncryption.ValueType  # 2
-        """The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-        This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+        """Stores password verifiers using SCRAM-SHA-256.
+        Changing this setting does not alter existing password verifiers.
         """
 
     class PasswordEncryption(_PasswordEncryption, metaclass=_PasswordEncryptionEnumTypeWrapper): ...
     PASSWORD_ENCRYPTION_UNSPECIFIED: PostgresqlConfig17.PasswordEncryption.ValueType  # 0
     """Not specified."""
     PASSWORD_ENCRYPTION_MD5: PostgresqlConfig17.PasswordEncryption.ValueType  # 1
-    """The method md5 uses a custom less secure challenge-response mechanism. It prevents password sniffing and avoids storing passwords on the server in plain text but provides no protection if an attacker manages to steal the password hash from the server. Also, the MD5 hash algorithm is nowadays no longer considered secure against determined attacks."""
+    """Stores password verifiers using the legacy MD5 format.
+    Changing this setting does not alter existing password verifiers.
+    """
     PASSWORD_ENCRYPTION_SCRAM_SHA_256: PostgresqlConfig17.PasswordEncryption.ValueType  # 2
-    """The method scram-sha-256 performs SCRAM-SHA-256 authentication, as described in RFC 7677. It is a challenge-response scheme that prevents password sniffing on untrusted connections and supports storing passwords on the server in a cryptographically hashed form that is thought to be secure.
-    This is the most secure of the currently provided methods, but it is not supported by older client libraries.
+    """Stores password verifiers using SCRAM-SHA-256.
+    Changing this setting does not alter existing password verifiers.
     """
 
     class _PgHintPlanDebugPrint:
@@ -422,44 +430,54 @@ class PostgresqlConfig17(google.protobuf.message.Message):
         SYNCHRONOUS_COMMIT_UNSPECIFIED: PostgresqlConfig17._SynchronousCommit.ValueType  # 0
         """Not specified."""
         SYNCHRONOUS_COMMIT_ON: PostgresqlConfig17._SynchronousCommit.ValueType  # 1
-        """Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value."""
+        """Waits for WAL to be flushed to durable storage locally.
+        If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+        to flush WAL to durable storage. Default value.
+        """
         SYNCHRONOUS_COMMIT_OFF: PostgresqlConfig17._SynchronousCommit.ValueType  # 2
-        """Success is reported to the client even if the data is not in WAL.
-        There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+        """Reports success without waiting for WAL to be flushed to durable storage.
+        Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
         """
         SYNCHRONOUS_COMMIT_LOCAL: PostgresqlConfig17._SynchronousCommit.ValueType  # 3
         """Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
         The transaction may be lost due to storage subsystem failure on the master server.
         """
         SYNCHRONOUS_COMMIT_REMOTE_WRITE: PostgresqlConfig17._SynchronousCommit.ValueType  # 4
-        """Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-        The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
+        """Waits for WAL to be flushed to durable storage locally.
+        If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+        to write WAL to their file systems.
         """
         SYNCHRONOUS_COMMIT_REMOTE_APPLY: PostgresqlConfig17._SynchronousCommit.ValueType  # 5
-        """Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-        The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+        """Waits for WAL to be flushed to durable storage locally.
+        If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+        to flush WAL to durable storage and apply it.
         """
 
     class SynchronousCommit(_SynchronousCommit, metaclass=_SynchronousCommitEnumTypeWrapper): ...
     SYNCHRONOUS_COMMIT_UNSPECIFIED: PostgresqlConfig17.SynchronousCommit.ValueType  # 0
     """Not specified."""
     SYNCHRONOUS_COMMIT_ON: PostgresqlConfig17.SynchronousCommit.ValueType  # 1
-    """Success is reported to the client if the data is in WAL (Write-Ahead Log), and WAL is written to the storage of both the master and its synchronous standby server. Default value."""
+    """Waits for WAL to be flushed to durable storage locally.
+    If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+    to flush WAL to durable storage. Default value.
+    """
     SYNCHRONOUS_COMMIT_OFF: PostgresqlConfig17.SynchronousCommit.ValueType  # 2
-    """Success is reported to the client even if the data is not in WAL.
-    There is no synchronous write operation, data may be loss in case of storage subsystem failure.
+    """Reports success without waiting for WAL to be flushed to durable storage.
+    Recent acknowledged transactions may be lost if PostgreSQL or the operating system crashes.
     """
     SYNCHRONOUS_COMMIT_LOCAL: PostgresqlConfig17.SynchronousCommit.ValueType  # 3
     """Success is reported to the client if the data is in WAL, and WAL is written to the storage of the master server.
     The transaction may be lost due to storage subsystem failure on the master server.
     """
     SYNCHRONOUS_COMMIT_REMOTE_WRITE: PostgresqlConfig17.SynchronousCommit.ValueType  # 4
-    """Success is reported to the client if the data is in WAL, WAL is written to the storage of the master server, and the server's synchronous standby indicates that it has received WAL and written it out to its operating system.
-    The transaction may be lost due to simultaneous storage subsystem failure on the master and operating system's failure on the synchronous standby.
+    """Waits for WAL to be flushed to durable storage locally.
+    If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+    to write WAL to their file systems.
     """
     SYNCHRONOUS_COMMIT_REMOTE_APPLY: PostgresqlConfig17.SynchronousCommit.ValueType  # 5
-    """Success is reported to the client if the data is in WAL (Write-Ahead Log), WAL is written to the storage of the master server, and its synchronous standby indicates that it has received WAL and applied it.
-    The transaction may be lost due to irrecoverably failure of both the master and its synchronous standby.
+    """Waits for WAL to be flushed to durable storage locally.
+    If synchronous_standby_names is non-empty, also waits for the current synchronous standbys
+    to flush WAL to durable storage and apply it.
     """
 
     class _TransactionIsolation:
@@ -473,13 +491,19 @@ class PostgresqlConfig17(google.protobuf.message.Message):
         TRANSACTION_ISOLATION_READ_UNCOMMITTED: PostgresqlConfig17._TransactionIsolation.ValueType  # 1
         """This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL."""
         TRANSACTION_ISOLATION_READ_COMMITTED: PostgresqlConfig17._TransactionIsolation.ValueType  # 2
-        """On this level query sees only data committed before the query began."""
+        """An ordinary SELECT sees changes committed by other transactions before the query began
+        and changes made earlier in its own transaction.
+        """
         TRANSACTION_ISOLATION_REPEATABLE_READ: PostgresqlConfig17._TransactionIsolation.ValueType  # 3
-        """On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query)."""
+        """Uses a snapshot taken at the start of the first non-transaction-control statement.
+        Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+        Ordinary SELECT queries do not lock the rows they read.
+        """
         TRANSACTION_ISOLATION_SERIALIZABLE: PostgresqlConfig17._TransactionIsolation.ValueType  # 4
-        """This level provides the strictest transaction isolation.
-        All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-        If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+        """Uses a snapshot taken at the start of the first non-transaction-control statement
+        and sees changes made earlier in its own transaction.
+        Successful concurrent transactions have the same effect as if they ran one at a time.
+        Applications must be prepared to retry transactions after serialization failures.
         """
 
     class TransactionIsolation(_TransactionIsolation, metaclass=_TransactionIsolationEnumTypeWrapper): ...
@@ -488,13 +512,19 @@ class PostgresqlConfig17(google.protobuf.message.Message):
     TRANSACTION_ISOLATION_READ_UNCOMMITTED: PostgresqlConfig17.TransactionIsolation.ValueType  # 1
     """This level behaves like `TRANSACTION_ISOLATION_READ_COMMITTED` in PostgreSQL."""
     TRANSACTION_ISOLATION_READ_COMMITTED: PostgresqlConfig17.TransactionIsolation.ValueType  # 2
-    """On this level query sees only data committed before the query began."""
+    """An ordinary SELECT sees changes committed by other transactions before the query began
+    and changes made earlier in its own transaction.
+    """
     TRANSACTION_ISOLATION_REPEATABLE_READ: PostgresqlConfig17.TransactionIsolation.ValueType  # 3
-    """On this level all subsequent queries in a transaction will see the same rows, that were read by the first `SELECT` or `INSERT` query in this transaction, unchanged (these rows are locked during the first query)."""
+    """Uses a snapshot taken at the start of the first non-transaction-control statement.
+    Subsequent queries see the same snapshot and changes made earlier in their own transaction.
+    Ordinary SELECT queries do not lock the rows they read.
+    """
     TRANSACTION_ISOLATION_SERIALIZABLE: PostgresqlConfig17.TransactionIsolation.ValueType  # 4
-    """This level provides the strictest transaction isolation.
-    All queries in the current transaction see only the rows that were fixed prior to execution of the first `SELECT` or `INSERT` query in this transaction.
-    If read and write operations in a concurrent set of serializable transactions overlap and this may cause an inconsistency that is not possible during the serial transaction execution, then one of the transaction will be rolled back, triggering a serialization failure.
+    """Uses a snapshot taken at the start of the first non-transaction-control statement
+    and sees changes made earlier in its own transaction.
+    Successful concurrent transactions have the same effect as if they ran one at a time.
+    Applications must be prepared to retry transactions after serialization failures.
     """
 
     class _WalLevel:
