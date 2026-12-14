@@ -913,6 +913,102 @@ class ResolveExternalIdsResponse(google.protobuf.message.Message):
 global___ResolveExternalIdsResponse = ResolveExternalIdsResponse
 
 @typing.final
+class GetUserBlockRequest(google.protobuf.message.Message):
+    """Request to get the sign-in block for a user."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    USER_ID_FIELD_NUMBER: builtins.int
+    user_id: builtins.str
+    """ID of the user to check."""
+    def __init__(
+        self,
+        *,
+        user_id: builtins.str = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["user_id", b"user_id"]) -> None: ...
+
+global___GetUserBlockRequest = GetUserBlockRequest
+
+@typing.final
+class GetUserBlockResponse(google.protobuf.message.Message):
+    """Response for the [UserService.GetUserBlock] operation."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    USER_BLOCK_FIELD_NUMBER: builtins.int
+    @property
+    def user_block(self) -> global___UserBlock:
+        """Active sign-in block with the latest expiration time. Omitted if the user has no active blocks."""
+
+    def __init__(
+        self,
+        *,
+        user_block: global___UserBlock | None = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["user_block", b"user_block"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["user_block", b"user_block"]) -> None: ...
+
+global___GetUserBlockResponse = GetUserBlockResponse
+
+@typing.final
+class UserBlock(google.protobuf.message.Message):
+    """A temporary sign-in block caused by failed password attempts."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    EXPIRES_AT_FIELD_NUMBER: builtins.int
+    @property
+    def expires_at(self) -> google.protobuf.timestamp_pb2.Timestamp:
+        """Time when the block expires."""
+
+    def __init__(
+        self,
+        *,
+        expires_at: google.protobuf.timestamp_pb2.Timestamp | None = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["expires_at", b"expires_at"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["expires_at", b"expires_at"]) -> None: ...
+
+global___UserBlock = UserBlock
+
+@typing.final
+class RemoveUserBlockRequest(google.protobuf.message.Message):
+    """Request to remove a user's sign-in blocks."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    USER_ID_FIELD_NUMBER: builtins.int
+    user_id: builtins.str
+    """ID of the user to unblock."""
+    def __init__(
+        self,
+        *,
+        user_id: builtins.str = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["user_id", b"user_id"]) -> None: ...
+
+global___RemoveUserBlockRequest = RemoveUserBlockRequest
+
+@typing.final
+class RemoveUserBlockMetadata(google.protobuf.message.Message):
+    """Metadata for the [UserService.RemoveUserBlock] operation."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    USER_ID_FIELD_NUMBER: builtins.int
+    user_id: builtins.str
+    """ID of the user whose sign-in blocks are being removed."""
+    def __init__(
+        self,
+        *,
+        user_id: builtins.str = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["user_id", b"user_id"]) -> None: ...
+
+global___RemoveUserBlockMetadata = RemoveUserBlockMetadata
+
+@typing.final
 class PasswordWritebackErrorDetails(google.protobuf.message.Message):
     """Error details from LDAP password writeback."""
 

@@ -57,6 +57,11 @@ class BackupServiceStub(object):
                 request_serializer=yandex_dot_cloud_dot_backup_dot_v1_dot_backup__service__pb2.GetBackupRequest.SerializeToString,
                 response_deserializer=yandex_dot_cloud_dot_backup_dot_v1_dot_backup__pb2.Backup.FromString,
                 _registered_method=True)
+        self.CreateExport = channel.unary_unary(
+                '/yandex.cloud.backup.v1.BackupService/CreateExport',
+                request_serializer=yandex_dot_cloud_dot_backup_dot_v1_dot_backup__service__pb2.CreateExportRequest.SerializeToString,
+                response_deserializer=yandex_dot_cloud_dot_operation_dot_operation__pb2.Operation.FromString,
+                _registered_method=True)
         self.StartRecovery = channel.unary_unary(
                 '/yandex.cloud.backup.v1.BackupService/StartRecovery',
                 request_serializer=yandex_dot_cloud_dot_backup_dot_v1_dot_backup__service__pb2.StartRecoveryRequest.SerializeToString,
@@ -107,6 +112,14 @@ class BackupServiceServicer(object):
 
     def Get(self, request, context):
         """Get backup by its id.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CreateExport(self, request, context):
+        """Creates export tasks for all disks in the backup.
+        The returned operation completes when the disk export operations have been created.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -163,6 +176,11 @@ def add_BackupServiceServicer_to_server(servicer, server):
                     servicer.Get,
                     request_deserializer=yandex_dot_cloud_dot_backup_dot_v1_dot_backup__service__pb2.GetBackupRequest.FromString,
                     response_serializer=yandex_dot_cloud_dot_backup_dot_v1_dot_backup__pb2.Backup.SerializeToString,
+            ),
+            'CreateExport': grpc.unary_unary_rpc_method_handler(
+                    servicer.CreateExport,
+                    request_deserializer=yandex_dot_cloud_dot_backup_dot_v1_dot_backup__service__pb2.CreateExportRequest.FromString,
+                    response_serializer=yandex_dot_cloud_dot_operation_dot_operation__pb2.Operation.SerializeToString,
             ),
             'StartRecovery': grpc.unary_unary_rpc_method_handler(
                     servicer.StartRecovery,
@@ -294,6 +312,33 @@ class BackupService(object):
             '/yandex.cloud.backup.v1.BackupService/Get',
             yandex_dot_cloud_dot_backup_dot_v1_dot_backup__service__pb2.GetBackupRequest.SerializeToString,
             yandex_dot_cloud_dot_backup_dot_v1_dot_backup__pb2.Backup.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CreateExport(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/yandex.cloud.backup.v1.BackupService/CreateExport',
+            yandex_dot_cloud_dot_backup_dot_v1_dot_backup__service__pb2.CreateExportRequest.SerializeToString,
+            yandex_dot_cloud_dot_operation_dot_operation__pb2.Operation.FromString,
             options,
             channel_credentials,
             insecure,

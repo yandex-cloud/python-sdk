@@ -49,6 +49,14 @@ class BackupServiceStub:
     ]
     """Get backup by its id."""
 
+    CreateExport: grpc.UnaryUnaryMultiCallable[
+        yandex.cloud.backup.v1.backup_service_pb2.CreateExportRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Creates export tasks for all disks in the backup.
+    The returned operation completes when the disk export operations have been created.
+    """
+
     StartRecovery: grpc.UnaryUnaryMultiCallable[
         yandex.cloud.backup.v1.backup_service_pb2.StartRecoveryRequest,
         yandex.cloud.operation.operation_pb2.Operation,
@@ -103,6 +111,14 @@ class BackupServiceAsyncStub:
         yandex.cloud.backup.v1.backup_pb2.Backup,
     ]
     """Get backup by its id."""
+
+    CreateExport: grpc.aio.UnaryUnaryMultiCallable[
+        yandex.cloud.backup.v1.backup_service_pb2.CreateExportRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Creates export tasks for all disks in the backup.
+    The returned operation completes when the disk export operations have been created.
+    """
 
     StartRecovery: grpc.aio.UnaryUnaryMultiCallable[
         yandex.cloud.backup.v1.backup_service_pb2.StartRecoveryRequest,
@@ -166,6 +182,16 @@ class BackupServiceServicer(metaclass=abc.ABCMeta):
         context: _ServicerContext,
     ) -> typing.Union[yandex.cloud.backup.v1.backup_pb2.Backup, collections.abc.Awaitable[yandex.cloud.backup.v1.backup_pb2.Backup]]:
         """Get backup by its id."""
+
+    @abc.abstractmethod
+    def CreateExport(
+        self,
+        request: yandex.cloud.backup.v1.backup_service_pb2.CreateExportRequest,
+        context: _ServicerContext,
+    ) -> typing.Union[yandex.cloud.operation.operation_pb2.Operation, collections.abc.Awaitable[yandex.cloud.operation.operation_pb2.Operation]]:
+        """Creates export tasks for all disks in the backup.
+        The returned operation completes when the disk export operations have been created.
+        """
 
     @abc.abstractmethod
     def StartRecovery(

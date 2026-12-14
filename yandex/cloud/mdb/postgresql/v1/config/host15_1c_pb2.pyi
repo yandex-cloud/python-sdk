@@ -174,6 +174,8 @@ class PostgresqlHostConfig15_1C(google.protobuf.message.Message):
         """Provides more detailed diagnostic information than DEBUG1."""
         LOG_LEVEL_DEBUG1: PostgresqlHostConfig15_1C._LogLevel.ValueType  # 5
         """Provides diagnostic information for developers."""
+        LOG_LEVEL_INFO: PostgresqlHostConfig15_1C._LogLevel.ValueType  # 12
+        """Reports information implicitly requested by the user."""
         LOG_LEVEL_LOG: PostgresqlHostConfig15_1C._LogLevel.ValueType  # 6
         """Reports information of interest to database administrators."""
         LOG_LEVEL_NOTICE: PostgresqlHostConfig15_1C._LogLevel.ValueType  # 7
@@ -200,6 +202,8 @@ class PostgresqlHostConfig15_1C(google.protobuf.message.Message):
     """Provides more detailed diagnostic information than DEBUG1."""
     LOG_LEVEL_DEBUG1: PostgresqlHostConfig15_1C.LogLevel.ValueType  # 5
     """Provides diagnostic information for developers."""
+    LOG_LEVEL_INFO: PostgresqlHostConfig15_1C.LogLevel.ValueType  # 12
+    """Reports information implicitly requested by the user."""
     LOG_LEVEL_LOG: PostgresqlHostConfig15_1C.LogLevel.ValueType  # 6
     """Reports information of interest to database administrators."""
     LOG_LEVEL_NOTICE: PostgresqlHostConfig15_1C.LogLevel.ValueType  # 7

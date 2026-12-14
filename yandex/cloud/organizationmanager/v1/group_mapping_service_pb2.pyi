@@ -27,6 +27,7 @@ class GetGroupMappingRequest(google.protobuf.message.Message):
 
     FEDERATION_ID_FIELD_NUMBER: builtins.int
     federation_id: builtins.str
+    """ID of the federation."""
     def __init__(
         self,
         *,
@@ -42,7 +43,9 @@ class GetGroupMappingResponse(google.protobuf.message.Message):
 
     GROUP_MAPPING_FIELD_NUMBER: builtins.int
     @property
-    def group_mapping(self) -> yandex.cloud.organizationmanager.v1.group_mapping_pb2.GroupMapping: ...
+    def group_mapping(self) -> yandex.cloud.organizationmanager.v1.group_mapping_pb2.GroupMapping:
+        """Group mapping for the federation."""
+
     def __init__(
         self,
         *,
@@ -79,6 +82,7 @@ class CreateGroupMappingMetadata(google.protobuf.message.Message):
 
     FEDERATION_ID_FIELD_NUMBER: builtins.int
     federation_id: builtins.str
+    """ID of the federation."""
     def __init__(
         self,
         *,
@@ -123,6 +127,7 @@ class UpdateGroupMappingMetadata(google.protobuf.message.Message):
 
     FEDERATION_ID_FIELD_NUMBER: builtins.int
     federation_id: builtins.str
+    """ID of the federation."""
     def __init__(
         self,
         *,
@@ -154,6 +159,7 @@ class DeleteGroupMappingMetadata(google.protobuf.message.Message):
 
     FEDERATION_ID_FIELD_NUMBER: builtins.int
     federation_id: builtins.str
+    """ID of the federation."""
     def __init__(
         self,
         *,
@@ -215,8 +221,11 @@ class GroupMappingItemDelta(google.protobuf.message.Message):
     ITEM_FIELD_NUMBER: builtins.int
     ACTION_FIELD_NUMBER: builtins.int
     action: global___GroupMappingItemDelta.Action.ValueType
+    """Action to apply to the item."""
     @property
-    def item(self) -> yandex.cloud.organizationmanager.v1.group_mapping_pb2.GroupMappingItem: ...
+    def item(self) -> yandex.cloud.organizationmanager.v1.group_mapping_pb2.GroupMappingItem:
+        """Group mapping item to add or remove."""
+
     def __init__(
         self,
         *,
@@ -234,6 +243,7 @@ class UpdateGroupMappingItemsMetadata(google.protobuf.message.Message):
 
     FEDERATION_ID_FIELD_NUMBER: builtins.int
     federation_id: builtins.str
+    """ID of the federation."""
     def __init__(
         self,
         *,
@@ -270,9 +280,13 @@ class ListGroupMappingItemsRequest(google.protobuf.message.Message):
     PAGE_TOKEN_FIELD_NUMBER: builtins.int
     FILTER_FIELD_NUMBER: builtins.int
     federation_id: builtins.str
+    """ID of the federation."""
     page_size: builtins.int
+    """Maximum number of items to return."""
     page_token: builtins.str
+    """Page token from the previous list response."""
     filter: builtins.str
+    """Filter by `external_group_id` or `internal_group_id`."""
     def __init__(
         self,
         *,
@@ -292,8 +306,11 @@ class ListGroupMappingItemsResponse(google.protobuf.message.Message):
     GROUP_MAPPING_ITEMS_FIELD_NUMBER: builtins.int
     NEXT_PAGE_TOKEN_FIELD_NUMBER: builtins.int
     next_page_token: builtins.str
+    """Token for the next page. Empty when there are no more results."""
     @property
-    def group_mapping_items(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[yandex.cloud.organizationmanager.v1.group_mapping_pb2.GroupMappingItem]: ...
+    def group_mapping_items(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[yandex.cloud.organizationmanager.v1.group_mapping_pb2.GroupMappingItem]:
+        """Group mapping items for the federation."""
+
     def __init__(
         self,
         *,

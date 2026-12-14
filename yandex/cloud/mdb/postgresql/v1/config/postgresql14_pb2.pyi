@@ -205,6 +205,8 @@ class PostgresqlConfig14(google.protobuf.message.Message):
         """Provides more detailed diagnostic information than DEBUG1."""
         LOG_LEVEL_DEBUG1: PostgresqlConfig14._LogLevel.ValueType  # 5
         """Provides diagnostic information for developers."""
+        LOG_LEVEL_INFO: PostgresqlConfig14._LogLevel.ValueType  # 12
+        """Reports information implicitly requested by the user."""
         LOG_LEVEL_LOG: PostgresqlConfig14._LogLevel.ValueType  # 6
         """Reports information of interest to database administrators."""
         LOG_LEVEL_NOTICE: PostgresqlConfig14._LogLevel.ValueType  # 7
@@ -231,6 +233,8 @@ class PostgresqlConfig14(google.protobuf.message.Message):
     """Provides more detailed diagnostic information than DEBUG1."""
     LOG_LEVEL_DEBUG1: PostgresqlConfig14.LogLevel.ValueType  # 5
     """Provides diagnostic information for developers."""
+    LOG_LEVEL_INFO: PostgresqlConfig14.LogLevel.ValueType  # 12
+    """Reports information implicitly requested by the user."""
     LOG_LEVEL_LOG: PostgresqlConfig14.LogLevel.ValueType  # 6
     """Reports information of interest to database administrators."""
     LOG_LEVEL_NOTICE: PostgresqlConfig14.LogLevel.ValueType  # 7

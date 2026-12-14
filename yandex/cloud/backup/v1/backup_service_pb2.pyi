@@ -267,6 +267,107 @@ class GetBackupRequest(google.protobuf.message.Message):
 global___GetBackupRequest = GetBackupRequest
 
 @typing.final
+class CreateExportRequest(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    FOLDER_ID_FIELD_NUMBER: builtins.int
+    BACKUP_ID_FIELD_NUMBER: builtins.int
+    SETTINGS_FIELD_NUMBER: builtins.int
+    folder_id: builtins.str
+    """Folder ID of the backup."""
+    backup_id: builtins.str
+    """ID of the backup to export."""
+    @property
+    def settings(self) -> global___ExportSettings:
+        """Destination settings for the exported disk images."""
+
+    def __init__(
+        self,
+        *,
+        folder_id: builtins.str = ...,
+        backup_id: builtins.str = ...,
+        settings: global___ExportSettings | None = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["settings", b"settings"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["backup_id", b"backup_id", "folder_id", b"folder_id", "settings", b"settings"]) -> None: ...
+
+global___CreateExportRequest = CreateExportRequest
+
+@typing.final
+class ExportSettings(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    BUCKET_FIELD_NUMBER: builtins.int
+    PREFIX_FIELD_NUMBER: builtins.int
+    bucket: builtins.str
+    """Object Storage bucket receiving the exported RAW disk images.
+    The bucket must belong to the same cloud as the backup.
+    """
+    prefix: builtins.str
+    """Object key prefix for exported disk images."""
+    def __init__(
+        self,
+        *,
+        bucket: builtins.str = ...,
+        prefix: builtins.str = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["bucket", b"bucket", "prefix", b"prefix"]) -> None: ...
+
+global___ExportSettings = ExportSettings
+
+@typing.final
+class CreateExportMetadata(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    BACKUP_ID_FIELD_NUMBER: builtins.int
+    backup_id: builtins.str
+    """ID of the backup being exported."""
+    def __init__(
+        self,
+        *,
+        backup_id: builtins.str = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["backup_id", b"backup_id"]) -> None: ...
+
+global___CreateExportMetadata = CreateExportMetadata
+
+@typing.final
+class CreateExportResponse(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    @typing.final
+    class DiskExport(google.protobuf.message.Message):
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+        DISK_ID_FIELD_NUMBER: builtins.int
+        OPERATION_ID_FIELD_NUMBER: builtins.int
+        disk_id: builtins.str
+        """ID of the disk being exported."""
+        operation_id: builtins.str
+        """ID of the operation tracking the disk export to completion."""
+        def __init__(
+            self,
+            *,
+            disk_id: builtins.str = ...,
+            operation_id: builtins.str = ...,
+        ) -> None: ...
+        def ClearField(self, field_name: typing.Literal["disk_id", b"disk_id", "operation_id", b"operation_id"]) -> None: ...
+
+    EXPORTS_FIELD_NUMBER: builtins.int
+    @property
+    def exports(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___CreateExportResponse.DiskExport]:
+        """Export operations for the disks in the backup."""
+
+    def __init__(
+        self,
+        *,
+        exports: collections.abc.Iterable[global___CreateExportResponse.DiskExport] | None = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["exports", b"exports"]) -> None: ...
+
+global___CreateExportResponse = CreateExportResponse
+
+@typing.final
 class StartRecoveryRequest(google.protobuf.message.Message):
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
 

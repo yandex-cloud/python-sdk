@@ -10,6 +10,7 @@ import google.protobuf.internal.containers
 import google.protobuf.internal.enum_type_wrapper
 import google.protobuf.message
 import google.protobuf.timestamp_pb2
+import google.protobuf.wrappers_pb2
 import sys
 import typing
 
@@ -990,6 +991,29 @@ class ResourceOptions(google.protobuf.message.Message):
         ) -> None: ...
         def ClearField(self, field_name: typing.Literal["code", b"code", "content", b"content", "enabled", b"enabled"]) -> None: ...
 
+    @typing.final
+    class ImageResizerOption(google.protobuf.message.Message):
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+        ENABLED_FIELD_NUMBER: builtins.int
+        SECRETS_FIELD_NUMBER: builtins.int
+        @property
+        def enabled(self) -> google.protobuf.wrappers_pb2.BoolValue:
+            """Enables image processing. Setting this to false keeps the signing keys."""
+
+        @property
+        def secrets(self) -> global___ImageResizerSecrets:
+            """Replaces the signing keys. Omit to keep them or supply an empty list to clear them."""
+
+        def __init__(
+            self,
+            *,
+            enabled: google.protobuf.wrappers_pb2.BoolValue | None = ...,
+            secrets: global___ImageResizerSecrets | None = ...,
+        ) -> None: ...
+        def HasField(self, field_name: typing.Literal["enabled", b"enabled", "secrets", b"secrets"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["enabled", b"enabled", "secrets", b"secrets"]) -> None: ...
+
     DISABLE_CACHE_FIELD_NUMBER: builtins.int
     EDGE_CACHE_SETTINGS_FIELD_NUMBER: builtins.int
     BROWSER_CACHE_SETTINGS_FIELD_NUMBER: builtins.int
@@ -1017,6 +1041,7 @@ class ResourceOptions(google.protobuf.message.Message):
     GEO_ACL_FIELD_NUMBER: builtins.int
     REFERRER_ACL_FIELD_NUMBER: builtins.int
     STATIC_RESPONSE_FIELD_NUMBER: builtins.int
+    IMAGE_RESIZER_FIELD_NUMBER: builtins.int
     @property
     def disable_cache(self) -> global___ResourceOptions.BoolOption:
         """Set up a cache status."""
@@ -1157,6 +1182,10 @@ class ResourceOptions(google.protobuf.message.Message):
     def static_response(self) -> global___ResourceOptions.StaticResponseOption:
         """Configuration for serving a static HTTP response instead of fetching from origin."""
 
+    @property
+    def image_resizer(self) -> global___ResourceOptions.ImageResizerOption:
+        """Image processing settings for the resource. Enabling image processing requires origin shielding."""
+
     def __init__(
         self,
         *,
@@ -1187,11 +1216,30 @@ class ResourceOptions(google.protobuf.message.Message):
         geo_acl: global___ResourceOptions.GeoACLOption | None = ...,
         referrer_acl: global___ResourceOptions.ReferrerACLOption | None = ...,
         static_response: global___ResourceOptions.StaticResponseOption | None = ...,
+        image_resizer: global___ResourceOptions.ImageResizerOption | None = ...,
     ) -> None: ...
-    def HasField(self, field_name: typing.Literal["allowed_http_methods", b"allowed_http_methods", "browser_cache_settings", b"browser_cache_settings", "cache_http_headers", b"cache_http_headers", "compression_options", b"compression_options", "cors", b"cors", "custom_server_name", b"custom_server_name", "disable_cache", b"disable_cache", "disable_proxy_force_ranges", b"disable_proxy_force_ranges", "edge_cache_settings", b"edge_cache_settings", "follow_redirects", b"follow_redirects", "geo_acl", b"geo_acl", "header_filter", b"header_filter", "host_options", b"host_options", "ignore_cookie", b"ignore_cookie", "ip_address_acl", b"ip_address_acl", "proxy_cache_methods_set", b"proxy_cache_methods_set", "query_params_options", b"query_params_options", "redirect_options", b"redirect_options", "referrer_acl", b"referrer_acl", "rewrite", b"rewrite", "secure_key", b"secure_key", "slice", b"slice", "stale", b"stale", "static_headers", b"static_headers", "static_request_headers", b"static_request_headers", "static_response", b"static_response", "websockets", b"websockets"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["allowed_http_methods", b"allowed_http_methods", "browser_cache_settings", b"browser_cache_settings", "cache_http_headers", b"cache_http_headers", "compression_options", b"compression_options", "cors", b"cors", "custom_server_name", b"custom_server_name", "disable_cache", b"disable_cache", "disable_proxy_force_ranges", b"disable_proxy_force_ranges", "edge_cache_settings", b"edge_cache_settings", "follow_redirects", b"follow_redirects", "geo_acl", b"geo_acl", "header_filter", b"header_filter", "host_options", b"host_options", "ignore_cookie", b"ignore_cookie", "ip_address_acl", b"ip_address_acl", "proxy_cache_methods_set", b"proxy_cache_methods_set", "query_params_options", b"query_params_options", "redirect_options", b"redirect_options", "referrer_acl", b"referrer_acl", "rewrite", b"rewrite", "secure_key", b"secure_key", "slice", b"slice", "stale", b"stale", "static_headers", b"static_headers", "static_request_headers", b"static_request_headers", "static_response", b"static_response", "websockets", b"websockets"]) -> None: ...
+    def HasField(self, field_name: typing.Literal["allowed_http_methods", b"allowed_http_methods", "browser_cache_settings", b"browser_cache_settings", "cache_http_headers", b"cache_http_headers", "compression_options", b"compression_options", "cors", b"cors", "custom_server_name", b"custom_server_name", "disable_cache", b"disable_cache", "disable_proxy_force_ranges", b"disable_proxy_force_ranges", "edge_cache_settings", b"edge_cache_settings", "follow_redirects", b"follow_redirects", "geo_acl", b"geo_acl", "header_filter", b"header_filter", "host_options", b"host_options", "ignore_cookie", b"ignore_cookie", "image_resizer", b"image_resizer", "ip_address_acl", b"ip_address_acl", "proxy_cache_methods_set", b"proxy_cache_methods_set", "query_params_options", b"query_params_options", "redirect_options", b"redirect_options", "referrer_acl", b"referrer_acl", "rewrite", b"rewrite", "secure_key", b"secure_key", "slice", b"slice", "stale", b"stale", "static_headers", b"static_headers", "static_request_headers", b"static_request_headers", "static_response", b"static_response", "websockets", b"websockets"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["allowed_http_methods", b"allowed_http_methods", "browser_cache_settings", b"browser_cache_settings", "cache_http_headers", b"cache_http_headers", "compression_options", b"compression_options", "cors", b"cors", "custom_server_name", b"custom_server_name", "disable_cache", b"disable_cache", "disable_proxy_force_ranges", b"disable_proxy_force_ranges", "edge_cache_settings", b"edge_cache_settings", "follow_redirects", b"follow_redirects", "geo_acl", b"geo_acl", "header_filter", b"header_filter", "host_options", b"host_options", "ignore_cookie", b"ignore_cookie", "image_resizer", b"image_resizer", "ip_address_acl", b"ip_address_acl", "proxy_cache_methods_set", b"proxy_cache_methods_set", "query_params_options", b"query_params_options", "redirect_options", b"redirect_options", "referrer_acl", b"referrer_acl", "rewrite", b"rewrite", "secure_key", b"secure_key", "slice", b"slice", "stale", b"stale", "static_headers", b"static_headers", "static_request_headers", b"static_request_headers", "static_response", b"static_response", "websockets", b"websockets"]) -> None: ...
 
 global___ResourceOptions = ResourceOptions
+
+@typing.final
+class ImageResizerSecrets(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    VALUES_FIELD_NUMBER: builtins.int
+    @property
+    def values(self) -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[builtins.str]:
+        """Up to four signing keys of at most 256 bytes each."""
+
+    def __init__(
+        self,
+        *,
+        values: collections.abc.Iterable[builtins.str] | None = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["values", b"values"]) -> None: ...
+
+global___ImageResizerSecrets = ImageResizerSecrets
 
 @typing.final
 class SSLTargetCertificate(google.protobuf.message.Message):

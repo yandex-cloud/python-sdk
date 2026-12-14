@@ -214,7 +214,7 @@ class UserConfiguration(google.protobuf.message.Message):
     """Type of server determined by the selected configuration. Ignored on input."""
     server_product_id: builtins.str
     """ID of the product selected for the server order.
-    To get available product IDs, use [ConfigurationService.ListServerProducts].
+    Use the key of a configuration label of type `server_product`.
     Leave empty to order a general-purpose server.
     """
     @property

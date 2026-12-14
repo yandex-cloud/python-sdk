@@ -160,6 +160,9 @@ class CreateApplicationRequest(google.protobuf.message.Message):
     GROUP_CLAIMS_SETTINGS_FIELD_NUMBER: builtins.int
     CLIENT_GRANT_FIELD_NUMBER: builtins.int
     LABELS_FIELD_NUMBER: builtins.int
+    VISIBLE_IN_MY_APPS_FIELD_NUMBER: builtins.int
+    TARGET_LINK_URI_FIELD_NUMBER: builtins.int
+    DISPLAY_NAME_FIELD_NUMBER: builtins.int
     name: builtins.str
     """Name of the OAuth application.
     The name must be unique within the organization.
@@ -168,6 +171,14 @@ class CreateApplicationRequest(google.protobuf.message.Message):
     """ID of the organization to create a OAuth application in."""
     description: builtins.str
     """Description of the OAuth application."""
+    visible_in_my_apps: builtins.bool
+    """Whether the application is visible to assigned users in the My Applications portal.
+    Default value: false.
+    """
+    target_link_uri: builtins.str
+    """Optional URL used by SP to redirect the user to after successful authentication."""
+    display_name: builtins.str
+    """Convenient name of the application."""
     @property
     def group_claims_settings(self) -> yandex.cloud.organizationmanager.v1.idp.application.oauth.application_pb2.GroupClaimsSettings:
         """Settings of the group claims"""
@@ -189,9 +200,12 @@ class CreateApplicationRequest(google.protobuf.message.Message):
         group_claims_settings: yandex.cloud.organizationmanager.v1.idp.application.oauth.application_pb2.GroupClaimsSettings | None = ...,
         client_grant: yandex.cloud.organizationmanager.v1.idp.application.oauth.application_pb2.ClientGrant | None = ...,
         labels: collections.abc.Mapping[builtins.str, builtins.str] | None = ...,
+        visible_in_my_apps: builtins.bool = ...,
+        target_link_uri: builtins.str = ...,
+        display_name: builtins.str = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["client_grant", b"client_grant", "group_claims_settings", b"group_claims_settings"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["client_grant", b"client_grant", "description", b"description", "group_claims_settings", b"group_claims_settings", "labels", b"labels", "name", b"name", "organization_id", b"organization_id"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["client_grant", b"client_grant", "description", b"description", "display_name", b"display_name", "group_claims_settings", b"group_claims_settings", "labels", b"labels", "name", b"name", "organization_id", b"organization_id", "target_link_uri", b"target_link_uri", "visible_in_my_apps", b"visible_in_my_apps"]) -> None: ...
 
 global___CreateApplicationRequest = CreateApplicationRequest
 
@@ -242,6 +256,9 @@ class UpdateApplicationRequest(google.protobuf.message.Message):
     GROUP_CLAIMS_SETTINGS_FIELD_NUMBER: builtins.int
     CLIENT_GRANT_FIELD_NUMBER: builtins.int
     LABELS_FIELD_NUMBER: builtins.int
+    VISIBLE_IN_MY_APPS_FIELD_NUMBER: builtins.int
+    TARGET_LINK_URI_FIELD_NUMBER: builtins.int
+    DISPLAY_NAME_FIELD_NUMBER: builtins.int
     application_id: builtins.str
     """ID of the OAuth application to update.
     To get the OAuth application ID, make a [ApplicationService.List] request.
@@ -252,6 +269,14 @@ class UpdateApplicationRequest(google.protobuf.message.Message):
     """
     description: builtins.str
     """Description of the OAuth application."""
+    visible_in_my_apps: builtins.bool
+    """Whether the application is visible to assigned users in the My Applications portal.
+    Default value: false.
+    """
+    target_link_uri: builtins.str
+    """Optional URL used by SP to redirect the user to after successful authentication."""
+    display_name: builtins.str
+    """Convenient name of the application."""
     @property
     def update_mask(self) -> google.protobuf.field_mask_pb2.FieldMask:
         """Field mask that specifies which fields of the OAuth application are going to be updated."""
@@ -278,9 +303,12 @@ class UpdateApplicationRequest(google.protobuf.message.Message):
         group_claims_settings: yandex.cloud.organizationmanager.v1.idp.application.oauth.application_pb2.GroupClaimsSettings | None = ...,
         client_grant: yandex.cloud.organizationmanager.v1.idp.application.oauth.application_pb2.ClientGrant | None = ...,
         labels: collections.abc.Mapping[builtins.str, builtins.str] | None = ...,
+        visible_in_my_apps: builtins.bool = ...,
+        target_link_uri: builtins.str = ...,
+        display_name: builtins.str = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["client_grant", b"client_grant", "group_claims_settings", b"group_claims_settings", "update_mask", b"update_mask"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["application_id", b"application_id", "client_grant", b"client_grant", "description", b"description", "group_claims_settings", b"group_claims_settings", "labels", b"labels", "name", b"name", "update_mask", b"update_mask"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["application_id", b"application_id", "client_grant", b"client_grant", "description", b"description", "display_name", b"display_name", "group_claims_settings", b"group_claims_settings", "labels", b"labels", "name", b"name", "target_link_uri", b"target_link_uri", "update_mask", b"update_mask", "visible_in_my_apps", b"visible_in_my_apps"]) -> None: ...
 
 global___UpdateApplicationRequest = UpdateApplicationRequest
 

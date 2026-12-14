@@ -205,6 +205,8 @@ class PostgresqlConfig15_1C(google.protobuf.message.Message):
         """Provides more detailed diagnostic information than DEBUG1."""
         LOG_LEVEL_DEBUG1: PostgresqlConfig15_1C._LogLevel.ValueType  # 5
         """Provides diagnostic information for developers."""
+        LOG_LEVEL_INFO: PostgresqlConfig15_1C._LogLevel.ValueType  # 12
+        """Reports information implicitly requested by the user."""
         LOG_LEVEL_LOG: PostgresqlConfig15_1C._LogLevel.ValueType  # 6
         """Reports information of interest to database administrators."""
         LOG_LEVEL_NOTICE: PostgresqlConfig15_1C._LogLevel.ValueType  # 7
@@ -231,6 +233,8 @@ class PostgresqlConfig15_1C(google.protobuf.message.Message):
     """Provides more detailed diagnostic information than DEBUG1."""
     LOG_LEVEL_DEBUG1: PostgresqlConfig15_1C.LogLevel.ValueType  # 5
     """Provides diagnostic information for developers."""
+    LOG_LEVEL_INFO: PostgresqlConfig15_1C.LogLevel.ValueType  # 12
+    """Reports information implicitly requested by the user."""
     LOG_LEVEL_LOG: PostgresqlConfig15_1C.LogLevel.ValueType  # 6
     """Reports information of interest to database administrators."""
     LOG_LEVEL_NOTICE: PostgresqlConfig15_1C.LogLevel.ValueType  # 7
@@ -386,7 +390,7 @@ class PostgresqlConfig15_1C(google.protobuf.message.Message):
         """Required for the [pgaudit](https://www.pgaudit.org/) extension."""
         SHARED_PRELOAD_LIBRARIES_ANON: PostgresqlConfig15_1C._SharedPreloadLibraries.ValueType  # 9
         """Required for the [postgresql_anonymizer](https://postgresql-anonymizer.readthedocs.io/en/stable/) extension."""
-        SHARED_PRELOAD_LIBRARIES_SPQRGUARD: PostgresqlConfig15_1C._SharedPreloadLibraries.ValueType  # 10
+        SHARED_PRELOAD_LIBRARIES_SPQRGUARD: PostgresqlConfig15_1C._SharedPreloadLibraries.ValueType  # 11
         """Required for the [spqrguard](https://github.com/pg-sharding/spqrguard) extension."""
 
     class SharedPreloadLibraries(_SharedPreloadLibraries, metaclass=_SharedPreloadLibrariesEnumTypeWrapper): ...
@@ -410,7 +414,7 @@ class PostgresqlConfig15_1C(google.protobuf.message.Message):
     """Required for the [pgaudit](https://www.pgaudit.org/) extension."""
     SHARED_PRELOAD_LIBRARIES_ANON: PostgresqlConfig15_1C.SharedPreloadLibraries.ValueType  # 9
     """Required for the [postgresql_anonymizer](https://postgresql-anonymizer.readthedocs.io/en/stable/) extension."""
-    SHARED_PRELOAD_LIBRARIES_SPQRGUARD: PostgresqlConfig15_1C.SharedPreloadLibraries.ValueType  # 10
+    SHARED_PRELOAD_LIBRARIES_SPQRGUARD: PostgresqlConfig15_1C.SharedPreloadLibraries.ValueType  # 11
     """Required for the [spqrguard](https://github.com/pg-sharding/spqrguard) extension."""
 
     class _SynchronousCommit:

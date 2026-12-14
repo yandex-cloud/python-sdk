@@ -110,6 +110,20 @@ class UserServiceStub:
     ]
     """Resolves external IDs to internal user IDs."""
 
+    GetUserBlock: grpc.UnaryUnaryMultiCallable[
+        yandex.cloud.organizationmanager.v1.idp.user_service_pb2.GetUserBlockRequest,
+        yandex.cloud.organizationmanager.v1.idp.user_service_pb2.GetUserBlockResponse,
+    ]
+    """Returns the current sign-in block caused by failed password attempts for the specified user."""
+
+    RemoveUserBlock: grpc.UnaryUnaryMultiCallable[
+        yandex.cloud.organizationmanager.v1.idp.user_service_pb2.RemoveUserBlockRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Removes all sign-in blocks caused by failed password attempts for the specified user
+    and clears the user's failed attempt count.
+    """
+
     GetPasswordChanges: grpc.StreamStreamMultiCallable[
         yandex.cloud.organizationmanager.v1.idp.user_service_pb2.GetPasswordChangesRequest,
         yandex.cloud.organizationmanager.v1.idp.user_service_pb2.GetPasswordChangesResponse,
@@ -210,6 +224,20 @@ class UserServiceAsyncStub:
         yandex.cloud.organizationmanager.v1.idp.user_service_pb2.ResolveExternalIdsResponse,
     ]
     """Resolves external IDs to internal user IDs."""
+
+    GetUserBlock: grpc.aio.UnaryUnaryMultiCallable[
+        yandex.cloud.organizationmanager.v1.idp.user_service_pb2.GetUserBlockRequest,
+        yandex.cloud.organizationmanager.v1.idp.user_service_pb2.GetUserBlockResponse,
+    ]
+    """Returns the current sign-in block caused by failed password attempts for the specified user."""
+
+    RemoveUserBlock: grpc.aio.UnaryUnaryMultiCallable[
+        yandex.cloud.organizationmanager.v1.idp.user_service_pb2.RemoveUserBlockRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Removes all sign-in blocks caused by failed password attempts for the specified user
+    and clears the user's failed attempt count.
+    """
 
     GetPasswordChanges: grpc.aio.StreamStreamMultiCallable[
         yandex.cloud.organizationmanager.v1.idp.user_service_pb2.GetPasswordChangesRequest,
@@ -339,6 +367,24 @@ class UserServiceServicer(metaclass=abc.ABCMeta):
         context: _ServicerContext,
     ) -> typing.Union[yandex.cloud.organizationmanager.v1.idp.user_service_pb2.ResolveExternalIdsResponse, collections.abc.Awaitable[yandex.cloud.organizationmanager.v1.idp.user_service_pb2.ResolveExternalIdsResponse]]:
         """Resolves external IDs to internal user IDs."""
+
+    @abc.abstractmethod
+    def GetUserBlock(
+        self,
+        request: yandex.cloud.organizationmanager.v1.idp.user_service_pb2.GetUserBlockRequest,
+        context: _ServicerContext,
+    ) -> typing.Union[yandex.cloud.organizationmanager.v1.idp.user_service_pb2.GetUserBlockResponse, collections.abc.Awaitable[yandex.cloud.organizationmanager.v1.idp.user_service_pb2.GetUserBlockResponse]]:
+        """Returns the current sign-in block caused by failed password attempts for the specified user."""
+
+    @abc.abstractmethod
+    def RemoveUserBlock(
+        self,
+        request: yandex.cloud.organizationmanager.v1.idp.user_service_pb2.RemoveUserBlockRequest,
+        context: _ServicerContext,
+    ) -> typing.Union[yandex.cloud.operation.operation_pb2.Operation, collections.abc.Awaitable[yandex.cloud.operation.operation_pb2.Operation]]:
+        """Removes all sign-in blocks caused by failed password attempts for the specified user
+        and clears the user's failed attempt count.
+        """
 
     @abc.abstractmethod
     def GetPasswordChanges(

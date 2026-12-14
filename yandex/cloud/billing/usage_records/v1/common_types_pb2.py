@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n8yandex/cloud/billing/usage_records/v1/common_types.proto\x12%yandex.cloud.billing.usage_records.v1\"\x1e\n\rStringDecimal\x12\r\n\x05value\x18\x01 \x01(\t*b\n\x0cTimeGrouping\x12\x1d\n\x19TIME_GROUPING_UNSPECIFIED\x10\x00\x12\x07\n\x03\x44\x41Y\x10\x01\x12\x08\n\x04WEEK\x10\x02\x12\t\n\x05MONTH\x10\x03\x12\x0b\n\x07QUARTER\x10\x04\x12\x08\n\x04YEAR\x10\x05*H\n\x08\x43urrency\x12\x18\n\x14\x43URRENCY_UNSPECIFIED\x10\x00\x12\x07\n\x03RUB\x10\x01\x12\x07\n\x03USD\x10\x02\x12\x07\n\x03KZT\x10\x03\x12\x07\n\x03\x45UR\x10\x04\x42\x83\x01\n)yandex.cloud.api.billing.usage_records.v1ZVgithub.com/yandex-cloud/go-genproto/yandex/cloud/billing/usage_records/v1;usageRecordsb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n8yandex/cloud/billing/usage_records/v1/common_types.proto\x12%yandex.cloud.billing.usage_records.v1\"\x1e\n\rStringDecimal\x12\r\n\x05value\x18\x01 \x01(\t*b\n\x0cTimeGrouping\x12\x1d\n\x19TIME_GROUPING_UNSPECIFIED\x10\x00\x12\x07\n\x03\x44\x41Y\x10\x01\x12\x08\n\x04WEEK\x10\x02\x12\t\n\x05MONTH\x10\x03\x12\x0b\n\x07QUARTER\x10\x04\x12\x08\n\x04YEAR\x10\x05*H\n\x08\x43urrency\x12\x18\n\x14\x43URRENCY_UNSPECIFIED\x10\x00\x12\x07\n\x03RUB\x10\x01\x12\x07\n\x03USD\x10\x02\x12\x07\n\x03KZT\x10\x03\x12\x07\n\x03\x45UR\x10\x04*\\\n\x0cOrderingMode\x12\x1d\n\x19ORDERING_MODE_UNSPECIFIED\x10\x00\x12\x15\n\x11ORDERING_MODE_ASC\x10\x01\x12\x16\n\x12ORDERING_MODE_DESC\x10\x02\x42\x83\x01\n)yandex.cloud.api.billing.usage_records.v1ZVgithub.com/yandex-cloud/go-genproto/yandex/cloud/billing/usage_records/v1;usageRecordsb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -36,6 +36,8 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_TIMEGROUPING']._serialized_end=229
   _globals['_CURRENCY']._serialized_start=231
   _globals['_CURRENCY']._serialized_end=303
+  _globals['_ORDERINGMODE']._serialized_start=305
+  _globals['_ORDERINGMODE']._serialized_end=397
   _globals['_STRINGDECIMAL']._serialized_start=99
   _globals['_STRINGDECIMAL']._serialized_end=129
 # @@protoc_insertion_point(module_scope)

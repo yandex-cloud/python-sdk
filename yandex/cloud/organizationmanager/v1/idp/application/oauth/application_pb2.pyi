@@ -140,6 +140,9 @@ class Application(google.protobuf.message.Message):
     LABELS_FIELD_NUMBER: builtins.int
     CREATED_AT_FIELD_NUMBER: builtins.int
     UPDATED_AT_FIELD_NUMBER: builtins.int
+    VISIBLE_IN_MY_APPS_FIELD_NUMBER: builtins.int
+    TARGET_LINK_URI_FIELD_NUMBER: builtins.int
+    DISPLAY_NAME_FIELD_NUMBER: builtins.int
     id: builtins.str
     """ID of the application."""
     name: builtins.str
@@ -152,6 +155,14 @@ class Application(google.protobuf.message.Message):
     """Description of the application. 0-256 characters long."""
     status: global___Status.ValueType
     """Current status of the application."""
+    visible_in_my_apps: builtins.bool
+    """Whether the application is visible to assigned users in the My Applications portal.
+    Default value: false.
+    """
+    target_link_uri: builtins.str
+    """Optional URL used by SP to redirect the user to after successful authentication."""
+    display_name: builtins.str
+    """Convenient name of the application."""
     @property
     def group_claims_settings(self) -> global___GroupClaimsSettings:
         """Settings of the group claims"""
@@ -185,9 +196,12 @@ class Application(google.protobuf.message.Message):
         labels: collections.abc.Mapping[builtins.str, builtins.str] | None = ...,
         created_at: google.protobuf.timestamp_pb2.Timestamp | None = ...,
         updated_at: google.protobuf.timestamp_pb2.Timestamp | None = ...,
+        visible_in_my_apps: builtins.bool = ...,
+        target_link_uri: builtins.str = ...,
+        display_name: builtins.str = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["client_grant", b"client_grant", "created_at", b"created_at", "group_claims_settings", b"group_claims_settings", "updated_at", b"updated_at"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["client_grant", b"client_grant", "created_at", b"created_at", "description", b"description", "group_claims_settings", b"group_claims_settings", "id", b"id", "labels", b"labels", "name", b"name", "organization_id", b"organization_id", "status", b"status", "updated_at", b"updated_at"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["client_grant", b"client_grant", "created_at", b"created_at", "description", b"description", "display_name", b"display_name", "group_claims_settings", b"group_claims_settings", "id", b"id", "labels", b"labels", "name", b"name", "organization_id", b"organization_id", "status", b"status", "target_link_uri", b"target_link_uri", "updated_at", b"updated_at", "visible_in_my_apps", b"visible_in_my_apps"]) -> None: ...
 
 global___Application = Application
 

@@ -58,6 +58,7 @@ class OAuthClient(google.protobuf.message.Message):
     POST_LOGOUT_REDIRECT_URIS_FIELD_NUMBER: builtins.int
     PROFILE_ID_FIELD_NUMBER: builtins.int
     PKCE_REQUIRED_FIELD_NUMBER: builtins.int
+    INITIATE_LOGIN_URI_FIELD_NUMBER: builtins.int
     id: builtins.str
     """ID of the oauth client."""
     name: builtins.str
@@ -70,6 +71,8 @@ class OAuthClient(google.protobuf.message.Message):
     """ID of the profile that defines the set of allowed settings for the oauth client."""
     pkce_required: builtins.bool
     """Whether PKCE (Proof Key for Code Exchange) is required for the oauth client during the authorization code flow."""
+    initiate_login_uri: builtins.str
+    """URI where third-party initiated login requests are sent to the oauth client."""
     @property
     def redirect_uris(self) -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[builtins.str]:
         """List of redirect uries allowed for the oauth client."""
@@ -99,8 +102,9 @@ class OAuthClient(google.protobuf.message.Message):
         post_logout_redirect_uris: collections.abc.Iterable[builtins.str] | None = ...,
         profile_id: builtins.str = ...,
         pkce_required: builtins.bool = ...,
+        initiate_login_uri: builtins.str = ...,
     ) -> None: ...
-    def ClearField(self, field_name: typing.Literal["authentication_methods", b"authentication_methods", "folder_id", b"folder_id", "id", b"id", "name", b"name", "pkce_required", b"pkce_required", "post_logout_redirect_uris", b"post_logout_redirect_uris", "profile_id", b"profile_id", "redirect_uris", b"redirect_uris", "scopes", b"scopes", "status", b"status"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["authentication_methods", b"authentication_methods", "folder_id", b"folder_id", "id", b"id", "initiate_login_uri", b"initiate_login_uri", "name", b"name", "pkce_required", b"pkce_required", "post_logout_redirect_uris", b"post_logout_redirect_uris", "profile_id", b"profile_id", "redirect_uris", b"redirect_uris", "scopes", b"scopes", "status", b"status"]) -> None: ...
 
 global___OAuthClient = OAuthClient
 

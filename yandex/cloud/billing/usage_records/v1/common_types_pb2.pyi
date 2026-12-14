@@ -87,6 +87,30 @@ EUR: Currency.ValueType  # 4
 """Euro"""
 global___Currency = Currency
 
+class _OrderingMode:
+    ValueType = typing.NewType("ValueType", builtins.int)
+    V: typing_extensions.TypeAlias = ValueType
+
+class _OrderingModeEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[_OrderingMode.ValueType], builtins.type):
+    DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
+    ORDERING_MODE_UNSPECIFIED: _OrderingMode.ValueType  # 0
+    """Unspecified ordering mode."""
+    ORDERING_MODE_ASC: _OrderingMode.ValueType  # 1
+    """ascending order"""
+    ORDERING_MODE_DESC: _OrderingMode.ValueType  # 2
+    """descending order"""
+
+class OrderingMode(_OrderingMode, metaclass=_OrderingModeEnumTypeWrapper):
+    """Enum for supported ordering modes"""
+
+ORDERING_MODE_UNSPECIFIED: OrderingMode.ValueType  # 0
+"""Unspecified ordering mode."""
+ORDERING_MODE_ASC: OrderingMode.ValueType  # 1
+"""ascending order"""
+ORDERING_MODE_DESC: OrderingMode.ValueType  # 2
+"""descending order"""
+global___OrderingMode = OrderingMode
+
 @typing.final
 class StringDecimal(google.protobuf.message.Message):
     """StringDecimal representation for financial values
