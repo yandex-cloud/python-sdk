@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v0.420.0 (2026-12-15)
+
+### Feature
+
+* feat: regenerate proto ([`a404a7f`](https://github.com/yandex-cloud/python-sdk/commit/a404a7f398b4d69c67db5d9ecb2056997df33b61))
+
+* feat: regenerate proto ([`bc9e240`](https://github.com/yandex-cloud/python-sdk/commit/bc9e24006f80512f4a31d62c34a70d710630f1d3))
+
+* feat(spark): support Monium cluster logging (#183) ([`f706966`](https://github.com/yandex-cloud/python-sdk/commit/f7069663ea6e65654d2ea8ee98aaa457f109aaef))
+
 ## v0.419.0 (2026-12-08)
 
 ### Feature
