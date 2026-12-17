@@ -677,18 +677,24 @@ class IcebergS3ConnectionSpec(google.protobuf.message.Message):
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
     EXTERNAL_S3_FIELD_NUMBER: builtins.int
+    YANDEX_OBJECT_STORAGE_FIELD_NUMBER: builtins.int
     @property
     def external_s3(self) -> global___ExternalIcebergS3StorageSpec:
         """Configuration for connection to S3 storage."""
+
+    @property
+    def yandex_object_storage(self) -> global___YandexObjectStorageIcebergStorageSpec:
+        """Configuration for connection to YC Object Storage."""
 
     def __init__(
         self,
         *,
         external_s3: global___ExternalIcebergS3StorageSpec | None = ...,
+        yandex_object_storage: global___YandexObjectStorageIcebergStorageSpec | None = ...,
     ) -> None: ...
-    def HasField(self, field_name: typing.Literal["external_s3", b"external_s3", "storage", b"storage"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["external_s3", b"external_s3", "storage", b"storage"]) -> None: ...
-    def WhichOneof(self, oneof_group: typing.Literal["storage", b"storage"]) -> typing.Literal["external_s3"] | None: ...
+    def HasField(self, field_name: typing.Literal["external_s3", b"external_s3", "storage", b"storage", "yandex_object_storage", b"yandex_object_storage"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["external_s3", b"external_s3", "storage", b"storage", "yandex_object_storage", b"yandex_object_storage"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["storage", b"storage"]) -> typing.Literal["external_s3", "yandex_object_storage"] | None: ...
 
 global___IcebergS3ConnectionSpec = IcebergS3ConnectionSpec
 
@@ -719,6 +725,24 @@ class ExternalIcebergS3StorageSpec(google.protobuf.message.Message):
     def ClearField(self, field_name: typing.Literal["access_key_id", b"access_key_id", "endpoint", b"endpoint", "region", b"region", "secret_access_key", b"secret_access_key"]) -> None: ...
 
 global___ExternalIcebergS3StorageSpec = ExternalIcebergS3StorageSpec
+
+@typing.final
+class YandexObjectStorageIcebergStorageSpec(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    BUCKET_FIELD_NUMBER: builtins.int
+    SERVICE_ACCOUNT_ID_FIELD_NUMBER: builtins.int
+    bucket: builtins.str
+    service_account_id: builtins.str
+    def __init__(
+        self,
+        *,
+        bucket: builtins.str = ...,
+        service_account_id: builtins.str = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["bucket", b"bucket", "service_account_id", b"service_account_id"]) -> None: ...
+
+global___YandexObjectStorageIcebergStorageSpec = YandexObjectStorageIcebergStorageSpec
 
 @typing.final
 class IcebergTablesConfigSpec(google.protobuf.message.Message):
@@ -1365,18 +1389,24 @@ class IcebergS3Connection(google.protobuf.message.Message):
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
     EXTERNAL_S3_FIELD_NUMBER: builtins.int
+    YANDEX_OBJECT_STORAGE_FIELD_NUMBER: builtins.int
     @property
     def external_s3(self) -> global___ExternalIcebergS3Storage:
         """Configuration for connection to S3 storage."""
+
+    @property
+    def yandex_object_storage(self) -> global___YandexObjectStorageIcebergStorage:
+        """Configuration for connection to Yandex Object Storage."""
 
     def __init__(
         self,
         *,
         external_s3: global___ExternalIcebergS3Storage | None = ...,
+        yandex_object_storage: global___YandexObjectStorageIcebergStorage | None = ...,
     ) -> None: ...
-    def HasField(self, field_name: typing.Literal["external_s3", b"external_s3", "storage", b"storage"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["external_s3", b"external_s3", "storage", b"storage"]) -> None: ...
-    def WhichOneof(self, oneof_group: typing.Literal["storage", b"storage"]) -> typing.Literal["external_s3"] | None: ...
+    def HasField(self, field_name: typing.Literal["external_s3", b"external_s3", "storage", b"storage", "yandex_object_storage", b"yandex_object_storage"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["external_s3", b"external_s3", "storage", b"storage", "yandex_object_storage", b"yandex_object_storage"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["storage", b"storage"]) -> typing.Literal["external_s3", "yandex_object_storage"] | None: ...
 
 global___IcebergS3Connection = IcebergS3Connection
 
@@ -1403,6 +1433,26 @@ class ExternalIcebergS3Storage(google.protobuf.message.Message):
     def ClearField(self, field_name: typing.Literal["access_key_id", b"access_key_id", "endpoint", b"endpoint", "region", b"region"]) -> None: ...
 
 global___ExternalIcebergS3Storage = ExternalIcebergS3Storage
+
+@typing.final
+class YandexObjectStorageIcebergStorage(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    BUCKET_FIELD_NUMBER: builtins.int
+    SERVICE_ACCOUNT_ID_FIELD_NUMBER: builtins.int
+    bucket: builtins.str
+    """Name of the Object Storage bucket."""
+    service_account_id: builtins.str
+    """ID of the service account used for access to Object Storage."""
+    def __init__(
+        self,
+        *,
+        bucket: builtins.str = ...,
+        service_account_id: builtins.str = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["bucket", b"bucket", "service_account_id", b"service_account_id"]) -> None: ...
+
+global___YandexObjectStorageIcebergStorage = YandexObjectStorageIcebergStorage
 
 @typing.final
 class IcebergTablesConfig(google.protobuf.message.Message):

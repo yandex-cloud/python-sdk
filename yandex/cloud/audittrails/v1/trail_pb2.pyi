@@ -119,6 +119,7 @@ class Trail(google.protobuf.message.Message):
         CLOUD_LOGGING_FIELD_NUMBER: builtins.int
         DATA_STREAM_FIELD_NUMBER: builtins.int
         EVENTROUTER_FIELD_NUMBER: builtins.int
+        SERVERLESS_TRIGGER_FIELD_NUMBER: builtins.int
         MONIUM_FIELD_NUMBER: builtins.int
         @property
         def object_storage(self) -> global___Trail.ObjectStorage:
@@ -139,6 +140,10 @@ class Trail(google.protobuf.message.Message):
             """Configuration for event delivery to EventRouter"""
 
         @property
+        def serverless_trigger(self) -> global___Trail.ServerlessTrigger:
+            """Configuration for event delivery to ServerlessTrigger"""
+
+        @property
         def monium(self) -> global___Trail.Monium:
             """Configuration for event delivery to Monium"""
 
@@ -149,11 +154,12 @@ class Trail(google.protobuf.message.Message):
             cloud_logging: global___Trail.CloudLogging | None = ...,
             data_stream: global___Trail.DataStream | None = ...,
             eventrouter: global___Trail.EventRouter | None = ...,
+            serverless_trigger: global___Trail.ServerlessTrigger | None = ...,
             monium: global___Trail.Monium | None = ...,
         ) -> None: ...
-        def HasField(self, field_name: typing.Literal["cloud_logging", b"cloud_logging", "data_stream", b"data_stream", "destination", b"destination", "eventrouter", b"eventrouter", "monium", b"monium", "object_storage", b"object_storage"]) -> builtins.bool: ...
-        def ClearField(self, field_name: typing.Literal["cloud_logging", b"cloud_logging", "data_stream", b"data_stream", "destination", b"destination", "eventrouter", b"eventrouter", "monium", b"monium", "object_storage", b"object_storage"]) -> None: ...
-        def WhichOneof(self, oneof_group: typing.Literal["destination", b"destination"]) -> typing.Literal["object_storage", "cloud_logging", "data_stream", "eventrouter", "monium"] | None: ...
+        def HasField(self, field_name: typing.Literal["cloud_logging", b"cloud_logging", "data_stream", b"data_stream", "destination", b"destination", "eventrouter", b"eventrouter", "monium", b"monium", "object_storage", b"object_storage", "serverless_trigger", b"serverless_trigger"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["cloud_logging", b"cloud_logging", "data_stream", b"data_stream", "destination", b"destination", "eventrouter", b"eventrouter", "monium", b"monium", "object_storage", b"object_storage", "serverless_trigger", b"serverless_trigger"]) -> None: ...
+        def WhichOneof(self, oneof_group: typing.Literal["destination", b"destination"]) -> typing.Literal["object_storage", "cloud_logging", "data_stream", "eventrouter", "serverless_trigger", "monium"] | None: ...
 
     @typing.final
     class ObjectStorage(google.protobuf.message.Message):
@@ -236,6 +242,20 @@ class Trail(google.protobuf.message.Message):
             eventrouter_connector_id: builtins.str = ...,
         ) -> None: ...
         def ClearField(self, field_name: typing.Literal["eventrouter_connector_id", b"eventrouter_connector_id"]) -> None: ...
+
+    @typing.final
+    class ServerlessTrigger(google.protobuf.message.Message):
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+        SERVERLESS_TRIGGER_ID_FIELD_NUMBER: builtins.int
+        serverless_trigger_id: builtins.str
+        """ID of the ServerlessTrigger"""
+        def __init__(
+            self,
+            *,
+            serverless_trigger_id: builtins.str = ...,
+        ) -> None: ...
+        def ClearField(self, field_name: typing.Literal["serverless_trigger_id", b"serverless_trigger_id"]) -> None: ...
 
     @typing.final
     class Monium(google.protobuf.message.Message):

@@ -64,16 +64,24 @@ class ReservedInstancePool(google.protobuf.message.Message):
         AVAILABLE_FIELD_NUMBER: builtins.int
         UNAVAILABLE_FIELD_NUMBER: builtins.int
         PENDING_FIELD_NUMBER: builtins.int
+        OCCUPIED_FIELD_NUMBER: builtins.int
         total: builtins.int
         """Equals to pool size (and equals to the sum of the following fields)"""
         used: builtins.int
         """Number of slots used by running instances"""
         available: builtins.int
-        """Number of slots available for instances (but not currently used)"""
+        """Number of slots available for instances (but not currently used).
+        When allow_oversubscription is false, slots reserved for non-running instances are counted as occupied and excluded from available slots.
+        When allow_oversubscription is true, non-running instances do not affect the number of available slots.
+        """
         unavailable: builtins.int
         """Number of slots unavailable for some reason (for example because of underlying host failure)"""
         pending: builtins.int
         """Number of slots requested for async update, but still waiting for resources and not yet available for usage"""
+        occupied: builtins.int
+        """Number of slots reserved for non-running instances of the pool.
+        Used only when allow_oversubscription is false; otherwise, this value is zero.
+        """
         def __init__(
             self,
             *,
@@ -82,8 +90,9 @@ class ReservedInstancePool(google.protobuf.message.Message):
             available: builtins.int = ...,
             unavailable: builtins.int = ...,
             pending: builtins.int = ...,
+            occupied: builtins.int = ...,
         ) -> None: ...
-        def ClearField(self, field_name: typing.Literal["available", b"available", "pending", b"pending", "total", b"total", "unavailable", b"unavailable", "used", b"used"]) -> None: ...
+        def ClearField(self, field_name: typing.Literal["available", b"available", "occupied", b"occupied", "pending", b"pending", "total", b"total", "unavailable", b"unavailable", "used", b"used"]) -> None: ...
 
     @typing.final
     class InstanceStats(google.protobuf.message.Message):

@@ -148,12 +148,20 @@ class CreateApplicationRequest(google.protobuf.message.Message):
     SECURITY_SETTINGS_FIELD_NUMBER: builtins.int
     ATTRIBUTE_MAPPING_FIELD_NUMBER: builtins.int
     GROUP_CLAIMS_SETTINGS_FIELD_NUMBER: builtins.int
+    VISIBLE_IN_MY_APPS_FIELD_NUMBER: builtins.int
+    DISPLAY_NAME_FIELD_NUMBER: builtins.int
     organization_id: builtins.str
     """ID of the organization to create the application in."""
     name: builtins.str
     """Name of the SAML application."""
     description: builtins.str
     """Description of the SAML application."""
+    visible_in_my_apps: builtins.bool
+    """Whether the application is visible to assigned users in the My Applications portal.
+    Default value: false.
+    """
+    display_name: builtins.str
+    """Convenient name of the application."""
     @property
     def labels(self) -> google.protobuf.internal.containers.ScalarMap[builtins.str, builtins.str]:
         """Resource labels as `` key:value `` pairs."""
@@ -185,9 +193,11 @@ class CreateApplicationRequest(google.protobuf.message.Message):
         security_settings: global___SecuritySettingsSpec | None = ...,
         attribute_mapping: global___AttributeMappingSpec | None = ...,
         group_claims_settings: yandex.cloud.organizationmanager.v1.idp.application.saml.application_pb2.GroupClaimsSettings | None = ...,
+        visible_in_my_apps: builtins.bool = ...,
+        display_name: builtins.str = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["attribute_mapping", b"attribute_mapping", "group_claims_settings", b"group_claims_settings", "security_settings", b"security_settings", "service_provider", b"service_provider"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["attribute_mapping", b"attribute_mapping", "description", b"description", "group_claims_settings", b"group_claims_settings", "labels", b"labels", "name", b"name", "organization_id", b"organization_id", "security_settings", b"security_settings", "service_provider", b"service_provider"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["attribute_mapping", b"attribute_mapping", "description", b"description", "display_name", b"display_name", "group_claims_settings", b"group_claims_settings", "labels", b"labels", "name", b"name", "organization_id", b"organization_id", "security_settings", b"security_settings", "service_provider", b"service_provider", "visible_in_my_apps", b"visible_in_my_apps"]) -> None: ...
 
 global___CreateApplicationRequest = CreateApplicationRequest
 
@@ -307,12 +317,20 @@ class UpdateApplicationRequest(google.protobuf.message.Message):
     SECURITY_SETTINGS_FIELD_NUMBER: builtins.int
     ATTRIBUTE_MAPPING_FIELD_NUMBER: builtins.int
     GROUP_CLAIMS_SETTINGS_FIELD_NUMBER: builtins.int
+    VISIBLE_IN_MY_APPS_FIELD_NUMBER: builtins.int
+    DISPLAY_NAME_FIELD_NUMBER: builtins.int
     application_id: builtins.str
     """ID of the SAML application to update."""
     name: builtins.str
     """New name for the SAML application."""
     description: builtins.str
     """New description for the SAML application."""
+    visible_in_my_apps: builtins.bool
+    """Whether the application is visible to assigned users in the My Applications portal.
+    Default value: false.
+    """
+    display_name: builtins.str
+    """Convenient name of the application."""
     @property
     def update_mask(self) -> google.protobuf.field_mask_pb2.FieldMask:
         """Field mask that specifies which fields of the application are going to be updated."""
@@ -349,9 +367,11 @@ class UpdateApplicationRequest(google.protobuf.message.Message):
         security_settings: yandex.cloud.organizationmanager.v1.idp.application.saml.application_pb2.SecuritySettings | None = ...,
         attribute_mapping: global___AttributeMappingSpec | None = ...,
         group_claims_settings: yandex.cloud.organizationmanager.v1.idp.application.saml.application_pb2.GroupClaimsSettings | None = ...,
+        visible_in_my_apps: builtins.bool = ...,
+        display_name: builtins.str = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["attribute_mapping", b"attribute_mapping", "group_claims_settings", b"group_claims_settings", "security_settings", b"security_settings", "service_provider", b"service_provider", "update_mask", b"update_mask"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["application_id", b"application_id", "attribute_mapping", b"attribute_mapping", "description", b"description", "group_claims_settings", b"group_claims_settings", "labels", b"labels", "name", b"name", "security_settings", b"security_settings", "service_provider", b"service_provider", "update_mask", b"update_mask"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["application_id", b"application_id", "attribute_mapping", b"attribute_mapping", "description", b"description", "display_name", b"display_name", "group_claims_settings", b"group_claims_settings", "labels", b"labels", "name", b"name", "security_settings", b"security_settings", "service_provider", b"service_provider", "update_mask", b"update_mask", "visible_in_my_apps", b"visible_in_my_apps"]) -> None: ...
 
 global___UpdateApplicationRequest = UpdateApplicationRequest
 

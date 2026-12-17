@@ -1569,6 +1569,10 @@ class InventoryConfiguration(google.protobuf.message.Message):
         """The owner of the object."""
         INTELLIGENT_TIERING_ACCESS_TIER: InventoryConfiguration._OptionalField.ValueType  # 13
         """The S3 Intelligent-Tiering access tier of the object."""
+        OBJECT_LOCK_EVENT_HOLD_STATUS: InventoryConfiguration._OptionalField.ValueType  # 14
+        """The Object Lock event hold status."""
+        OBJECT_LOCK_EVENT_HOLD_DURATION: InventoryConfiguration._OptionalField.ValueType  # 15
+        """The Object Lock event hold duration, reported with its unit in days or years."""
 
     class OptionalField(_OptionalField, metaclass=_OptionalFieldEnumTypeWrapper):
         """Type of optional field."""
@@ -1601,6 +1605,10 @@ class InventoryConfiguration(google.protobuf.message.Message):
     """The owner of the object."""
     INTELLIGENT_TIERING_ACCESS_TIER: InventoryConfiguration.OptionalField.ValueType  # 13
     """The S3 Intelligent-Tiering access tier of the object."""
+    OBJECT_LOCK_EVENT_HOLD_STATUS: InventoryConfiguration.OptionalField.ValueType  # 14
+    """The Object Lock event hold status."""
+    OBJECT_LOCK_EVENT_HOLD_DURATION: InventoryConfiguration.OptionalField.ValueType  # 15
+    """The Object Lock event hold duration, reported with its unit in days or years."""
 
     @typing.final
     class InventoryBucketDestination(google.protobuf.message.Message):

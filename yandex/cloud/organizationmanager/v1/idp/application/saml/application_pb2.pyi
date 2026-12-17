@@ -143,6 +143,8 @@ class Application(google.protobuf.message.Message):
     ATTRIBUTE_MAPPING_FIELD_NUMBER: builtins.int
     GROUP_CLAIMS_SETTINGS_FIELD_NUMBER: builtins.int
     IDENTITY_PROVIDER_METADATA_FIELD_NUMBER: builtins.int
+    VISIBLE_IN_MY_APPS_FIELD_NUMBER: builtins.int
+    DISPLAY_NAME_FIELD_NUMBER: builtins.int
     id: builtins.str
     """Unique identifier of the SAML application."""
     organization_id: builtins.str
@@ -153,6 +155,12 @@ class Application(google.protobuf.message.Message):
     """Description of the SAML application."""
     status: global___Application.Status.ValueType
     """Current status of the SAML application."""
+    visible_in_my_apps: builtins.bool
+    """Whether the application is visible to assigned users in the My Applications portal.
+    Default value: false.
+    """
+    display_name: builtins.str
+    """Convenient name of the application."""
     @property
     def labels(self) -> google.protobuf.internal.containers.ScalarMap[builtins.str, builtins.str]:
         """Resource labels as `` key:value `` pairs."""
@@ -201,9 +209,11 @@ class Application(google.protobuf.message.Message):
         attribute_mapping: global___AttributeMapping | None = ...,
         group_claims_settings: global___GroupClaimsSettings | None = ...,
         identity_provider_metadata: global___IdentityProviderMetadata | None = ...,
+        visible_in_my_apps: builtins.bool = ...,
+        display_name: builtins.str = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["attribute_mapping", b"attribute_mapping", "created_at", b"created_at", "group_claims_settings", b"group_claims_settings", "identity_provider_metadata", b"identity_provider_metadata", "security_settings", b"security_settings", "service_provider", b"service_provider", "updated_at", b"updated_at"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["attribute_mapping", b"attribute_mapping", "created_at", b"created_at", "description", b"description", "group_claims_settings", b"group_claims_settings", "id", b"id", "identity_provider_metadata", b"identity_provider_metadata", "labels", b"labels", "name", b"name", "organization_id", b"organization_id", "security_settings", b"security_settings", "service_provider", b"service_provider", "status", b"status", "updated_at", b"updated_at"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["attribute_mapping", b"attribute_mapping", "created_at", b"created_at", "description", b"description", "display_name", b"display_name", "group_claims_settings", b"group_claims_settings", "id", b"id", "identity_provider_metadata", b"identity_provider_metadata", "labels", b"labels", "name", b"name", "organization_id", b"organization_id", "security_settings", b"security_settings", "service_provider", b"service_provider", "status", b"status", "updated_at", b"updated_at", "visible_in_my_apps", b"visible_in_my_apps"]) -> None: ...
 
 global___Application = Application
 
@@ -246,8 +256,11 @@ class ServiceProvider(google.protobuf.message.Message):
     ENTITY_ID_FIELD_NUMBER: builtins.int
     ACS_URLS_FIELD_NUMBER: builtins.int
     SLO_URLS_FIELD_NUMBER: builtins.int
+    SIGN_ON_URL_FIELD_NUMBER: builtins.int
     entity_id: builtins.str
     """Service provider entity ID."""
+    sign_on_url: builtins.str
+    """SP-initiated sign-on URL."""
     @property
     def acs_urls(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___AssertionConsumerServiceURL]:
         """Assertion Consumer Service URLs."""
@@ -262,8 +275,9 @@ class ServiceProvider(google.protobuf.message.Message):
         entity_id: builtins.str = ...,
         acs_urls: collections.abc.Iterable[global___AssertionConsumerServiceURL] | None = ...,
         slo_urls: collections.abc.Iterable[global___SingleLogoutServiceURL] | None = ...,
+        sign_on_url: builtins.str = ...,
     ) -> None: ...
-    def ClearField(self, field_name: typing.Literal["acs_urls", b"acs_urls", "entity_id", b"entity_id", "slo_urls", b"slo_urls"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["acs_urls", b"acs_urls", "entity_id", b"entity_id", "sign_on_url", b"sign_on_url", "slo_urls", b"slo_urls"]) -> None: ...
 
 global___ServiceProvider = ServiceProvider
 
