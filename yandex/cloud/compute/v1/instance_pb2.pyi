@@ -561,6 +561,7 @@ class PrimaryAddress(google.protobuf.message.Message):
     ADDRESS_FIELD_NUMBER: builtins.int
     ONE_TO_ONE_NAT_FIELD_NUMBER: builtins.int
     DNS_RECORDS_FIELD_NUMBER: builtins.int
+    DELEGATED_PREFIXES_FIELD_NUMBER: builtins.int
     address: builtins.str
     """An IPv4 internal network address that is assigned to the instance for this network interface."""
     @property
@@ -571,15 +572,20 @@ class PrimaryAddress(google.protobuf.message.Message):
     def dns_records(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___DnsRecord]:
         """Internal DNS configuration"""
 
+    @property
+    def delegated_prefixes(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___IpamCidr]:
+        """IP prefixes delegated to the instance through this address."""
+
     def __init__(
         self,
         *,
         address: builtins.str = ...,
         one_to_one_nat: global___OneToOneNat | None = ...,
         dns_records: collections.abc.Iterable[global___DnsRecord] | None = ...,
+        delegated_prefixes: collections.abc.Iterable[global___IpamCidr] | None = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["one_to_one_nat", b"one_to_one_nat"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["address", b"address", "dns_records", b"dns_records", "one_to_one_nat", b"one_to_one_nat"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["address", b"address", "delegated_prefixes", b"delegated_prefixes", "dns_records", b"dns_records", "one_to_one_nat", b"one_to_one_nat"]) -> None: ...
 
 global___PrimaryAddress = PrimaryAddress
 
@@ -638,6 +644,28 @@ class DnsRecord(google.protobuf.message.Message):
     def ClearField(self, field_name: typing.Literal["dns_zone_id", b"dns_zone_id", "fqdn", b"fqdn", "ptr", b"ptr", "ttl", b"ttl"]) -> None: ...
 
 global___DnsRecord = DnsRecord
+
+@typing.final
+class IpamCidr(google.protobuf.message.Message):
+    """An IPAM CIDR delegated to the instance."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    IPAM_CIDR_ID_FIELD_NUMBER: builtins.int
+    PREFIX_FIELD_NUMBER: builtins.int
+    ipam_cidr_id: builtins.str
+    """ID of the delegated IPAM CIDR."""
+    prefix: builtins.str
+    """Delegated IP prefix in CIDR notation."""
+    def __init__(
+        self,
+        *,
+        ipam_cidr_id: builtins.str = ...,
+        prefix: builtins.str = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["ipam_cidr_id", b"ipam_cidr_id", "prefix", b"prefix"]) -> None: ...
+
+global___IpamCidr = IpamCidr
 
 @typing.final
 class SchedulingPolicy(google.protobuf.message.Message):

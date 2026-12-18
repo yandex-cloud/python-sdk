@@ -37,33 +37,73 @@ class PublicConnection(google.protobuf.message.Message):
         CLOUD_SERVICE_TYPE_UNSPECIFIED: PublicConnection._CloudServiceType.ValueType  # 0
         CLOUD_SERVICE_YANDEX: PublicConnection._CloudServiceType.ValueType  # 1
         CLOUD_SERVICE_ALL_PUBLIC: PublicConnection._CloudServiceType.ValueType  # 2
+        """Public Yandex Cloud IP ranges."""
         CLOUD_SERVICE_S3: PublicConnection._CloudServiceType.ValueType  # 3
+        """Yandex Object Storage endpoints."""
         CLOUD_SERVICE_ML: PublicConnection._CloudServiceType.ValueType  # 4
+        """Yandex Cloud machine learning API endpoints."""
         CLOUD_SERVICE_APIGW: PublicConnection._CloudServiceType.ValueType  # 5
+        """The Yandex Cloud API gateway."""
         CLOUD_SERVICE_CONTAINER_REGISTRY: PublicConnection._CloudServiceType.ValueType  # 6
+        """Yandex Container Registry endpoints."""
         CLOUD_SERVICE_CONSOLE: PublicConnection._CloudServiceType.ValueType  # 7
+        """The Yandex Cloud management console."""
         CLOUD_SERVICE_MONITORING: PublicConnection._CloudServiceType.ValueType  # 8
+        """Yandex Monitoring endpoints."""
         CLOUD_SERVICE_YANDEX_GPT: PublicConnection._CloudServiceType.ValueType  # 9
+        """The YandexGPT text generation API."""
         CLOUD_SERVICES_ALL_API_ENDPOINT: PublicConnection._CloudServiceType.ValueType  # 10
+        """All service API endpoints available over the public connection."""
         CLOUD_SERVICE_YMQ: PublicConnection._CloudServiceType.ValueType  # 11
+        """Yandex Message Queue endpoints."""
         CLOUD_SERVICE_SPEECH_SENSE: PublicConnection._CloudServiceType.ValueType  # 12
+        """Yandex SpeechSense endpoints."""
         CLOUD_SERVICE_AI_ASSISTANT: PublicConnection._CloudServiceType.ValueType  # 13
+        """The AI Studio assistant API."""
+        CLOUD_SERVICE_BAREMETAL: PublicConnection._CloudServiceType.ValueType  # 14
+        """Public Yandex BareMetal networks."""
+        CLOUD_SERVICE_CDN: PublicConnection._CloudServiceType.ValueType  # 15
+        """Yandex Cloud CDN networks."""
+        CLOUD_SERVICE_SWS: PublicConnection._CloudServiceType.ValueType  # 16
+        """Yandex Smart Web Security networks."""
+        CLOUD_SERVICE_CLOUD_GAMING: PublicConnection._CloudServiceType.ValueType  # 17
+        """Cloud Gaming networks."""
 
     class CloudServiceType(_CloudServiceType, metaclass=_CloudServiceTypeEnumTypeWrapper): ...
     CLOUD_SERVICE_TYPE_UNSPECIFIED: PublicConnection.CloudServiceType.ValueType  # 0
     CLOUD_SERVICE_YANDEX: PublicConnection.CloudServiceType.ValueType  # 1
     CLOUD_SERVICE_ALL_PUBLIC: PublicConnection.CloudServiceType.ValueType  # 2
+    """Public Yandex Cloud IP ranges."""
     CLOUD_SERVICE_S3: PublicConnection.CloudServiceType.ValueType  # 3
+    """Yandex Object Storage endpoints."""
     CLOUD_SERVICE_ML: PublicConnection.CloudServiceType.ValueType  # 4
+    """Yandex Cloud machine learning API endpoints."""
     CLOUD_SERVICE_APIGW: PublicConnection.CloudServiceType.ValueType  # 5
+    """The Yandex Cloud API gateway."""
     CLOUD_SERVICE_CONTAINER_REGISTRY: PublicConnection.CloudServiceType.ValueType  # 6
+    """Yandex Container Registry endpoints."""
     CLOUD_SERVICE_CONSOLE: PublicConnection.CloudServiceType.ValueType  # 7
+    """The Yandex Cloud management console."""
     CLOUD_SERVICE_MONITORING: PublicConnection.CloudServiceType.ValueType  # 8
+    """Yandex Monitoring endpoints."""
     CLOUD_SERVICE_YANDEX_GPT: PublicConnection.CloudServiceType.ValueType  # 9
+    """The YandexGPT text generation API."""
     CLOUD_SERVICES_ALL_API_ENDPOINT: PublicConnection.CloudServiceType.ValueType  # 10
+    """All service API endpoints available over the public connection."""
     CLOUD_SERVICE_YMQ: PublicConnection.CloudServiceType.ValueType  # 11
+    """Yandex Message Queue endpoints."""
     CLOUD_SERVICE_SPEECH_SENSE: PublicConnection.CloudServiceType.ValueType  # 12
+    """Yandex SpeechSense endpoints."""
     CLOUD_SERVICE_AI_ASSISTANT: PublicConnection.CloudServiceType.ValueType  # 13
+    """The AI Studio assistant API."""
+    CLOUD_SERVICE_BAREMETAL: PublicConnection.CloudServiceType.ValueType  # 14
+    """Public Yandex BareMetal networks."""
+    CLOUD_SERVICE_CDN: PublicConnection.CloudServiceType.ValueType  # 15
+    """Yandex Cloud CDN networks."""
+    CLOUD_SERVICE_SWS: PublicConnection.CloudServiceType.ValueType  # 16
+    """Yandex Smart Web Security networks."""
+    CLOUD_SERVICE_CLOUD_GAMING: PublicConnection.CloudServiceType.ValueType  # 17
+    """Cloud Gaming networks."""
 
     class _Status:
         ValueType = typing.NewType("ValueType", builtins.int)
@@ -73,16 +113,24 @@ class PublicConnection(google.protobuf.message.Message):
         DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
         STATUS_UNSPECIFIED: PublicConnection._Status.ValueType  # 0
         CREATING: PublicConnection._Status.ValueType  # 1
+        """The public connection is being created."""
         UPDATING: PublicConnection._Status.ValueType  # 2
+        """The public connection is being updated."""
         DELETING: PublicConnection._Status.ValueType  # 3
+        """The public connection is being deleted."""
         ACTIVE: PublicConnection._Status.ValueType  # 4
+        """The public connection is active."""
 
     class Status(_Status, metaclass=_StatusEnumTypeWrapper): ...
     STATUS_UNSPECIFIED: PublicConnection.Status.ValueType  # 0
     CREATING: PublicConnection.Status.ValueType  # 1
+    """The public connection is being created."""
     UPDATING: PublicConnection.Status.ValueType  # 2
+    """The public connection is being updated."""
     DELETING: PublicConnection.Status.ValueType  # 3
+    """The public connection is being deleted."""
     ACTIVE: PublicConnection.Status.ValueType  # 4
+    """The public connection is active."""
 
     @typing.final
     class LabelsEntry(google.protobuf.message.Message):

@@ -405,6 +405,10 @@ class CreateClusterRequest(google.protobuf.message.Message):
     NETWORK_POLICY_FIELD_NUMBER: builtins.int
     KMS_PROVIDER_FIELD_NUMBER: builtins.int
     CILIUM_FIELD_NUMBER: builtins.int
+    NATIVE_NETWORKING_FIELD_NUMBER: builtins.int
+    CALICO_FIELD_NUMBER: builtins.int
+    MANAGE_NETWORK_ROUTES_FIELD_NUMBER: builtins.int
+    UNMANAGED_NETWORKING_FIELD_NUMBER: builtins.int
     WORKLOAD_IDENTITY_FEDERATION_FIELD_NUMBER: builtins.int
     folder_id: builtins.str
     """ID of the folder to create a Kubernetes cluster in.
@@ -452,6 +456,22 @@ class CreateClusterRequest(google.protobuf.message.Message):
     @property
     def cilium(self) -> yandex.cloud.k8s.v1.cluster_pb2.Cilium: ...
     @property
+    def native_networking(self) -> yandex.cloud.k8s.v1.cluster_pb2.NativeNetworking:
+        """Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO)."""
+
+    @property
+    def calico(self) -> yandex.cloud.k8s.v1.cluster_pb2.Calico:
+        """Managed Calico CNI."""
+
+    @property
+    def manage_network_routes(self) -> yandex.cloud.k8s.v1.cluster_pb2.ManageNetworkRoutes:
+        """Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on."""
+
+    @property
+    def unmanaged_networking(self) -> yandex.cloud.k8s.v1.cluster_pb2.UnmanagedNetworking:
+        """Bring-your-own CNI - service does not manage VPC routes."""
+
+    @property
     def workload_identity_federation(self) -> global___WorkloadIdentityFederationSpec: ...
     def __init__(
         self,
@@ -470,14 +490,18 @@ class CreateClusterRequest(google.protobuf.message.Message):
         network_policy: yandex.cloud.k8s.v1.cluster_pb2.NetworkPolicy | None = ...,
         kms_provider: yandex.cloud.k8s.v1.cluster_pb2.KMSProvider | None = ...,
         cilium: yandex.cloud.k8s.v1.cluster_pb2.Cilium | None = ...,
+        native_networking: yandex.cloud.k8s.v1.cluster_pb2.NativeNetworking | None = ...,
+        calico: yandex.cloud.k8s.v1.cluster_pb2.Calico | None = ...,
+        manage_network_routes: yandex.cloud.k8s.v1.cluster_pb2.ManageNetworkRoutes | None = ...,
+        unmanaged_networking: yandex.cloud.k8s.v1.cluster_pb2.UnmanagedNetworking | None = ...,
         workload_identity_federation: global___WorkloadIdentityFederationSpec | None = ...,
     ) -> None: ...
-    def HasField(self, field_name: typing.Literal["cilium", b"cilium", "gateway_ipv4_address", b"gateway_ipv4_address", "internet_gateway", b"internet_gateway", "ip_allocation_policy", b"ip_allocation_policy", "kms_provider", b"kms_provider", "master_spec", b"master_spec", "network_implementation", b"network_implementation", "network_policy", b"network_policy", "workload_identity_federation", b"workload_identity_federation"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["cilium", b"cilium", "description", b"description", "folder_id", b"folder_id", "gateway_ipv4_address", b"gateway_ipv4_address", "internet_gateway", b"internet_gateway", "ip_allocation_policy", b"ip_allocation_policy", "kms_provider", b"kms_provider", "labels", b"labels", "master_spec", b"master_spec", "name", b"name", "network_id", b"network_id", "network_implementation", b"network_implementation", "network_policy", b"network_policy", "node_service_account_id", b"node_service_account_id", "release_channel", b"release_channel", "service_account_id", b"service_account_id", "workload_identity_federation", b"workload_identity_federation"]) -> None: ...
+    def HasField(self, field_name: typing.Literal["calico", b"calico", "cilium", b"cilium", "gateway_ipv4_address", b"gateway_ipv4_address", "internet_gateway", b"internet_gateway", "ip_allocation_policy", b"ip_allocation_policy", "kms_provider", b"kms_provider", "manage_network_routes", b"manage_network_routes", "master_spec", b"master_spec", "native_networking", b"native_networking", "network_implementation", b"network_implementation", "network_policy", b"network_policy", "unmanaged_networking", b"unmanaged_networking", "workload_identity_federation", b"workload_identity_federation"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["calico", b"calico", "cilium", b"cilium", "description", b"description", "folder_id", b"folder_id", "gateway_ipv4_address", b"gateway_ipv4_address", "internet_gateway", b"internet_gateway", "ip_allocation_policy", b"ip_allocation_policy", "kms_provider", b"kms_provider", "labels", b"labels", "manage_network_routes", b"manage_network_routes", "master_spec", b"master_spec", "name", b"name", "native_networking", b"native_networking", "network_id", b"network_id", "network_implementation", b"network_implementation", "network_policy", b"network_policy", "node_service_account_id", b"node_service_account_id", "release_channel", b"release_channel", "service_account_id", b"service_account_id", "unmanaged_networking", b"unmanaged_networking", "workload_identity_federation", b"workload_identity_federation"]) -> None: ...
     @typing.overload
     def WhichOneof(self, oneof_group: typing.Literal["internet_gateway", b"internet_gateway"]) -> typing.Literal["gateway_ipv4_address"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: typing.Literal["network_implementation", b"network_implementation"]) -> typing.Literal["cilium"] | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["network_implementation", b"network_implementation"]) -> typing.Literal["cilium", "native_networking", "calico", "manage_network_routes", "unmanaged_networking"] | None: ...
 
 global___CreateClusterRequest = CreateClusterRequest
 

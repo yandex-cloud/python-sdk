@@ -150,6 +150,10 @@ class Cluster(google.protobuf.message.Message):
     KMS_PROVIDER_FIELD_NUMBER: builtins.int
     LOG_GROUP_ID_FIELD_NUMBER: builtins.int
     CILIUM_FIELD_NUMBER: builtins.int
+    NATIVE_NETWORKING_FIELD_NUMBER: builtins.int
+    CALICO_FIELD_NUMBER: builtins.int
+    MANAGE_NETWORK_ROUTES_FIELD_NUMBER: builtins.int
+    UNMANAGED_NETWORKING_FIELD_NUMBER: builtins.int
     SCHEDULED_MAINTENANCE_FIELD_NUMBER: builtins.int
     WORKLOAD_IDENTITY_FEDERATION_FIELD_NUMBER: builtins.int
     id: builtins.str
@@ -205,6 +209,22 @@ class Cluster(google.protobuf.message.Message):
     @property
     def cilium(self) -> global___Cilium: ...
     @property
+    def native_networking(self) -> global___NativeNetworking:
+        """Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO)."""
+
+    @property
+    def calico(self) -> global___Calico:
+        """Managed Calico CNI."""
+
+    @property
+    def manage_network_routes(self) -> global___ManageNetworkRoutes:
+        """Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on."""
+
+    @property
+    def unmanaged_networking(self) -> global___UnmanagedNetworking:
+        """Bring-your-own CNI - service does not manage VPC routes."""
+
+    @property
     def scheduled_maintenance(self) -> yandex.cloud.k8s.v1.maintenance_pb2.ScheduledMaintenance: ...
     @property
     def workload_identity_federation(self) -> global___WorkloadIdentityFederation: ...
@@ -230,15 +250,19 @@ class Cluster(google.protobuf.message.Message):
         kms_provider: global___KMSProvider | None = ...,
         log_group_id: builtins.str = ...,
         cilium: global___Cilium | None = ...,
+        native_networking: global___NativeNetworking | None = ...,
+        calico: global___Calico | None = ...,
+        manage_network_routes: global___ManageNetworkRoutes | None = ...,
+        unmanaged_networking: global___UnmanagedNetworking | None = ...,
         scheduled_maintenance: yandex.cloud.k8s.v1.maintenance_pb2.ScheduledMaintenance | None = ...,
         workload_identity_federation: global___WorkloadIdentityFederation | None = ...,
     ) -> None: ...
-    def HasField(self, field_name: typing.Literal["cilium", b"cilium", "created_at", b"created_at", "gateway_ipv4_address", b"gateway_ipv4_address", "internet_gateway", b"internet_gateway", "ip_allocation_policy", b"ip_allocation_policy", "kms_provider", b"kms_provider", "master", b"master", "network_implementation", b"network_implementation", "network_policy", b"network_policy", "scheduled_maintenance", b"scheduled_maintenance", "workload_identity_federation", b"workload_identity_federation"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["cilium", b"cilium", "created_at", b"created_at", "description", b"description", "folder_id", b"folder_id", "gateway_ipv4_address", b"gateway_ipv4_address", "health", b"health", "id", b"id", "internet_gateway", b"internet_gateway", "ip_allocation_policy", b"ip_allocation_policy", "kms_provider", b"kms_provider", "labels", b"labels", "log_group_id", b"log_group_id", "master", b"master", "name", b"name", "network_id", b"network_id", "network_implementation", b"network_implementation", "network_policy", b"network_policy", "node_service_account_id", b"node_service_account_id", "release_channel", b"release_channel", "scheduled_maintenance", b"scheduled_maintenance", "service_account_id", b"service_account_id", "status", b"status", "workload_identity_federation", b"workload_identity_federation"]) -> None: ...
+    def HasField(self, field_name: typing.Literal["calico", b"calico", "cilium", b"cilium", "created_at", b"created_at", "gateway_ipv4_address", b"gateway_ipv4_address", "internet_gateway", b"internet_gateway", "ip_allocation_policy", b"ip_allocation_policy", "kms_provider", b"kms_provider", "manage_network_routes", b"manage_network_routes", "master", b"master", "native_networking", b"native_networking", "network_implementation", b"network_implementation", "network_policy", b"network_policy", "scheduled_maintenance", b"scheduled_maintenance", "unmanaged_networking", b"unmanaged_networking", "workload_identity_federation", b"workload_identity_federation"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["calico", b"calico", "cilium", b"cilium", "created_at", b"created_at", "description", b"description", "folder_id", b"folder_id", "gateway_ipv4_address", b"gateway_ipv4_address", "health", b"health", "id", b"id", "internet_gateway", b"internet_gateway", "ip_allocation_policy", b"ip_allocation_policy", "kms_provider", b"kms_provider", "labels", b"labels", "log_group_id", b"log_group_id", "manage_network_routes", b"manage_network_routes", "master", b"master", "name", b"name", "native_networking", b"native_networking", "network_id", b"network_id", "network_implementation", b"network_implementation", "network_policy", b"network_policy", "node_service_account_id", b"node_service_account_id", "release_channel", b"release_channel", "scheduled_maintenance", b"scheduled_maintenance", "service_account_id", b"service_account_id", "status", b"status", "unmanaged_networking", b"unmanaged_networking", "workload_identity_federation", b"workload_identity_federation"]) -> None: ...
     @typing.overload
     def WhichOneof(self, oneof_group: typing.Literal["internet_gateway", b"internet_gateway"]) -> typing.Literal["gateway_ipv4_address"] | None: ...
     @typing.overload
-    def WhichOneof(self, oneof_group: typing.Literal["network_implementation", b"network_implementation"]) -> typing.Literal["cilium"] | None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["network_implementation", b"network_implementation"]) -> typing.Literal["cilium", "native_networking", "calico", "manage_network_routes", "unmanaged_networking"] | None: ...
 
 global___Cluster = Cluster
 
@@ -734,6 +758,54 @@ class Cilium(google.protobuf.message.Message):
     def ClearField(self, field_name: typing.Literal["routing_mode", b"routing_mode"]) -> None: ...
 
 global___Cilium = Cilium
+
+@typing.final
+class NativeNetworking(google.protobuf.message.Message):
+    """Managed networking in the cluster including VPC native routing (default on create when network_implementation is unset and network_policy.provider is not CALICO)."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    def __init__(
+        self,
+    ) -> None: ...
+
+global___NativeNetworking = NativeNetworking
+
+@typing.final
+class Calico(google.protobuf.message.Message):
+    """Managed Calico CNI."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    def __init__(
+        self,
+    ) -> None: ...
+
+global___Calico = Calico
+
+@typing.final
+class ManageNetworkRoutes(google.protobuf.message.Message):
+    """Bring-your-own CNI - service manages VPC routes to direct traffic to pod IPs to the nodes the pods are deployed on."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    def __init__(
+        self,
+    ) -> None: ...
+
+global___ManageNetworkRoutes = ManageNetworkRoutes
+
+@typing.final
+class UnmanagedNetworking(google.protobuf.message.Message):
+    """Bring-your-own CNI - service does not manage VPC routes."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    def __init__(
+        self,
+    ) -> None: ...
+
+global___UnmanagedNetworking = UnmanagedNetworking
 
 @typing.final
 class WorkloadIdentityFederation(google.protobuf.message.Message):

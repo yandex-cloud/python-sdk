@@ -1788,6 +1788,7 @@ class PrimaryAddressSpec(google.protobuf.message.Message):
     ADDRESS_FIELD_NUMBER: builtins.int
     ONE_TO_ONE_NAT_SPEC_FIELD_NUMBER: builtins.int
     DNS_RECORD_SPECS_FIELD_NUMBER: builtins.int
+    DELEGATED_PREFIX_SPECS_FIELD_NUMBER: builtins.int
     address: builtins.str
     """An IPv4 internal network address that is assigned to the instance for this network interface.
     If not specified by the user, an unused internal IP is assigned by the system.
@@ -1803,15 +1804,20 @@ class PrimaryAddressSpec(google.protobuf.message.Message):
     def dns_record_specs(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___DnsRecordSpec]:
         """Internal DNS configuration"""
 
+    @property
+    def delegated_prefix_specs(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___IpamCidrSpec]:
+        """IP prefixes to delegate to the instance through this address."""
+
     def __init__(
         self,
         *,
         address: builtins.str = ...,
         one_to_one_nat_spec: global___OneToOneNatSpec | None = ...,
         dns_record_specs: collections.abc.Iterable[global___DnsRecordSpec] | None = ...,
+        delegated_prefix_specs: collections.abc.Iterable[global___IpamCidrSpec] | None = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["one_to_one_nat_spec", b"one_to_one_nat_spec"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["address", b"address", "dns_record_specs", b"dns_record_specs", "one_to_one_nat_spec", b"one_to_one_nat_spec"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["address", b"address", "delegated_prefix_specs", b"delegated_prefix_specs", "dns_record_specs", b"dns_record_specs", "one_to_one_nat_spec", b"one_to_one_nat_spec"]) -> None: ...
 
 global___PrimaryAddressSpec = PrimaryAddressSpec
 
@@ -1874,6 +1880,57 @@ class DnsRecordSpec(google.protobuf.message.Message):
     def ClearField(self, field_name: typing.Literal["dns_zone_id", b"dns_zone_id", "fqdn", b"fqdn", "ptr", b"ptr", "ttl", b"ttl"]) -> None: ...
 
 global___DnsRecordSpec = DnsRecordSpec
+
+@typing.final
+class IpamCidrSpec(google.protobuf.message.Message):
+    """An existing IPAM CIDR or a request to allocate a prefix from an IPAM CIDR."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    @typing.final
+    class PrefixLenSpec(google.protobuf.message.Message):
+        """Configuration for allocating a prefix from an IPAM CIDR."""
+
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+        SOURCE_IPAM_CIDR_ID_FIELD_NUMBER: builtins.int
+        PREFIX_LENGTH_FIELD_NUMBER: builtins.int
+        source_ipam_cidr_id: builtins.str
+        """ID of the IPAM CIDR to allocate the prefix from.
+        The length must be less than or equal to 50.
+        This field is required.
+        """
+        prefix_length: builtins.int
+        """Length of the prefix to allocate, in bits. The value must be between 0 and 128."""
+        def __init__(
+            self,
+            *,
+            source_ipam_cidr_id: builtins.str = ...,
+            prefix_length: builtins.int = ...,
+        ) -> None: ...
+        def ClearField(self, field_name: typing.Literal["prefix_length", b"prefix_length", "source_ipam_cidr_id", b"source_ipam_cidr_id"]) -> None: ...
+
+    IPAM_CIDR_ID_FIELD_NUMBER: builtins.int
+    PREFIX_LEN_SPEC_FIELD_NUMBER: builtins.int
+    ipam_cidr_id: builtins.str
+    """ID of an existing IPAM CIDR to delegate.
+    The length must be less than or equal to 50.
+    """
+    @property
+    def prefix_len_spec(self) -> global___IpamCidrSpec.PrefixLenSpec:
+        """Allocate and delegate a prefix of the specified length from an IPAM CIDR."""
+
+    def __init__(
+        self,
+        *,
+        ipam_cidr_id: builtins.str = ...,
+        prefix_len_spec: global___IpamCidrSpec.PrefixLenSpec | None = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["cidr_spec", b"cidr_spec", "ipam_cidr_id", b"ipam_cidr_id", "prefix_len_spec", b"prefix_len_spec"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["cidr_spec", b"cidr_spec", "ipam_cidr_id", b"ipam_cidr_id", "prefix_len_spec", b"prefix_len_spec"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["cidr_spec", b"cidr_spec"]) -> typing.Literal["ipam_cidr_id", "prefix_len_spec"] | None: ...
+
+global___IpamCidrSpec = IpamCidrSpec
 
 @typing.final
 class MoveInstanceRequest(google.protobuf.message.Message):
