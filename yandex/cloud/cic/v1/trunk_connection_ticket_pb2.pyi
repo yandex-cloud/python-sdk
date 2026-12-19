@@ -197,6 +197,9 @@ class TrunkConnectionTicketSpec(google.protobuf.message.Message):
     USER_MESSAGE_FIELD_NUMBER: builtins.int
     LABELS_FIELD_NUMBER: builtins.int
     DELETION_PROTECTION_FIELD_NUMBER: builtins.int
+    SINGLE_PORT_DIRECT_JOINT_FIELD_NUMBER: builtins.int
+    LAG_DIRECT_JOINT_FIELD_NUMBER: builtins.int
+    PARTNER_JOINT_FIELD_NUMBER: builtins.int
     name: builtins.str
     """Name of the future TrunkConnection. Must be unique within the folder."""
     description: builtins.str
@@ -215,6 +218,18 @@ class TrunkConnectionTicketSpec(google.protobuf.message.Message):
     def labels(self) -> google.protobuf.internal.containers.ScalarMap[builtins.str, builtins.str]:
         """Resource labels as `key:value` pairs."""
 
+    @property
+    def single_port_direct_joint(self) -> global___TrunkConnectionTicketSpec.SinglePortDirectJoint:
+        """Single-port joint config."""
+
+    @property
+    def lag_direct_joint(self) -> global___TrunkConnectionTicketSpec.LagDirectJoint:
+        """LAG joint config."""
+
+    @property
+    def partner_joint(self) -> global___TrunkConnectionTicketSpec.PartnerJoint:
+        """Partner-managed joint config."""
+
     def __init__(
         self,
         *,
@@ -225,8 +240,12 @@ class TrunkConnectionTicketSpec(google.protobuf.message.Message):
         user_message: builtins.str = ...,
         labels: collections.abc.Mapping[builtins.str, builtins.str] | None = ...,
         deletion_protection: builtins.bool = ...,
+        single_port_direct_joint: global___TrunkConnectionTicketSpec.SinglePortDirectJoint | None = ...,
+        lag_direct_joint: global___TrunkConnectionTicketSpec.LagDirectJoint | None = ...,
+        partner_joint: global___TrunkConnectionTicketSpec.PartnerJoint | None = ...,
     ) -> None: ...
-    def HasField(self, field_name: typing.Literal["point_of_presence_id", b"point_of_presence_id"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["capacity", b"capacity", "deletion_protection", b"deletion_protection", "description", b"description", "labels", b"labels", "name", b"name", "point_of_presence_id", b"point_of_presence_id", "user_message", b"user_message"]) -> None: ...
+    def HasField(self, field_name: typing.Literal["joint", b"joint", "lag_direct_joint", b"lag_direct_joint", "partner_joint", b"partner_joint", "point_of_presence_id", b"point_of_presence_id", "single_port_direct_joint", b"single_port_direct_joint"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["capacity", b"capacity", "deletion_protection", b"deletion_protection", "description", b"description", "joint", b"joint", "labels", b"labels", "lag_direct_joint", b"lag_direct_joint", "name", b"name", "partner_joint", b"partner_joint", "point_of_presence_id", b"point_of_presence_id", "single_port_direct_joint", b"single_port_direct_joint", "user_message", b"user_message"]) -> None: ...
+    def WhichOneof(self, oneof_group: typing.Literal["joint", b"joint"]) -> typing.Literal["single_port_direct_joint", "lag_direct_joint", "partner_joint"] | None: ...
 
 global___TrunkConnectionTicketSpec = TrunkConnectionTicketSpec
