@@ -280,6 +280,7 @@ class NetworkInterface(google.protobuf.message.Message):
 
     NETWORK_INTERFACE_ID_FIELD_NUMBER: builtins.int
     MAC_ADDRESS_FIELD_NUMBER: builtins.int
+    LAG_MAC_ADDRESSES_FIELD_NUMBER: builtins.int
     PRIVATE_INTERFACE_FIELD_NUMBER: builtins.int
     PUBLIC_INTERFACE_FIELD_NUMBER: builtins.int
     CONFIGURATION_NETWORK_INTERFACE_ID_FIELD_NUMBER: builtins.int
@@ -300,6 +301,10 @@ class NetworkInterface(google.protobuf.message.Message):
     field in [ConfigurationService.GetConfiguration] response.
     """
     @property
+    def lag_mac_addresses(self) -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[builtins.str]:
+        """MAC addresses of the physical ports in the link aggregation group (LAG)."""
+
+    @property
     def private_interface(self) -> global___PrivateNetworkInterface:
         """Private interface."""
 
@@ -312,12 +317,13 @@ class NetworkInterface(google.protobuf.message.Message):
         *,
         network_interface_id: builtins.str = ...,
         mac_address: builtins.str = ...,
+        lag_mac_addresses: collections.abc.Iterable[builtins.str] | None = ...,
         private_interface: global___PrivateNetworkInterface | None = ...,
         public_interface: global___PublicNetworkInterface | None = ...,
         configuration_network_interface_id: builtins.str = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["interface", b"interface", "private_interface", b"private_interface", "public_interface", b"public_interface"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["configuration_network_interface_id", b"configuration_network_interface_id", "interface", b"interface", "mac_address", b"mac_address", "network_interface_id", b"network_interface_id", "private_interface", b"private_interface", "public_interface", b"public_interface"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["configuration_network_interface_id", b"configuration_network_interface_id", "interface", b"interface", "lag_mac_addresses", b"lag_mac_addresses", "mac_address", b"mac_address", "network_interface_id", b"network_interface_id", "private_interface", b"private_interface", "public_interface", b"public_interface"]) -> None: ...
     def WhichOneof(self, oneof_group: typing.Literal["interface", b"interface"]) -> typing.Literal["private_interface", "public_interface"] | None: ...
 
 global___NetworkInterface = NetworkInterface
