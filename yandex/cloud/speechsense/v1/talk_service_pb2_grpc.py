@@ -80,6 +80,7 @@ class TalkServiceServicer(object):
 
     def Upload(self, request, context):
         """rpc for uploading talk document as single message
+        This method is available only via gRPC. REST is not supported.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -87,6 +88,7 @@ class TalkServiceServicer(object):
 
     def UploadText(self, request, context):
         """rpc for uploading text talk document
+        This method is available only via gRPC. REST is not supported.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')

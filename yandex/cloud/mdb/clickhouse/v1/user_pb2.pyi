@@ -52,6 +52,24 @@ class User(google.protobuf.message.Message):
 
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
+    @typing.final
+    class ConstraintsEntry(google.protobuf.message.Message):
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+        KEY_FIELD_NUMBER: builtins.int
+        VALUE_FIELD_NUMBER: builtins.int
+        key: builtins.str
+        @property
+        def value(self) -> global___SettingConstraint: ...
+        def __init__(
+            self,
+            *,
+            key: builtins.str = ...,
+            value: global___SettingConstraint | None = ...,
+        ) -> None: ...
+        def HasField(self, field_name: typing.Literal["value", b"value"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["key", b"key", "value", b"value"]) -> None: ...
+
     NAME_FIELD_NUMBER: builtins.int
     CLUSTER_ID_FIELD_NUMBER: builtins.int
     PERMISSIONS_FIELD_NUMBER: builtins.int
@@ -61,6 +79,7 @@ class User(google.protobuf.message.Message):
     AUTH_METHOD_FIELD_NUMBER: builtins.int
     USER_CONNECTION_MANAGER_FIELD_NUMBER: builtins.int
     DELETION_PROTECTION_MODE_FIELD_NUMBER: builtins.int
+    CONSTRAINTS_FIELD_NUMBER: builtins.int
     name: builtins.str
     """User name."""
     cluster_id: builtins.str
@@ -91,6 +110,10 @@ class User(google.protobuf.message.Message):
     def user_connection_manager(self) -> yandex.cloud.mdb.v1.connectionmanager_pb2.UserConnectionManager:
         """Connection Manager connection and settings associated with the user."""
 
+    @property
+    def constraints(self) -> google.protobuf.internal.containers.MessageMap[builtins.str, global___SettingConstraint]:
+        """Constraints keyed by the REST field name in UserSettings (for example, maxExecutionTime)."""
+
     def __init__(
         self,
         *,
@@ -103,9 +126,10 @@ class User(google.protobuf.message.Message):
         auth_method: global___AuthMethod.ValueType = ...,
         user_connection_manager: yandex.cloud.mdb.v1.connectionmanager_pb2.UserConnectionManager | None = ...,
         deletion_protection_mode: yandex.cloud.mdb.clickhouse.v1.deletion_protection_pb2.DeletionProtectionMode.ValueType = ...,
+        constraints: collections.abc.Mapping[builtins.str, global___SettingConstraint] | None = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["connection_manager", b"connection_manager", "settings", b"settings", "user_connection_manager", b"user_connection_manager"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["auth_method", b"auth_method", "cluster_id", b"cluster_id", "connection_manager", b"connection_manager", "deletion_protection_mode", b"deletion_protection_mode", "name", b"name", "permissions", b"permissions", "quotas", b"quotas", "settings", b"settings", "user_connection_manager", b"user_connection_manager"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["auth_method", b"auth_method", "cluster_id", b"cluster_id", "connection_manager", b"connection_manager", "constraints", b"constraints", "deletion_protection_mode", b"deletion_protection_mode", "name", b"name", "permissions", b"permissions", "quotas", b"quotas", "settings", b"settings", "user_connection_manager", b"user_connection_manager"]) -> None: ...
 
 global___User = User
 
@@ -2888,8 +2912,57 @@ class ConnectionManager(google.protobuf.message.Message):
 global___ConnectionManager = ConnectionManager
 
 @typing.final
+class SettingConstraint(google.protobuf.message.Message):
+    """Constraints on changes to a user setting."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    MIN_FIELD_NUMBER: builtins.int
+    MAX_FIELD_NUMBER: builtins.int
+    READONLY_FIELD_NUMBER: builtins.int
+    readonly: builtins.bool
+    """Whether the user is prevented from changing this setting."""
+    @property
+    def min(self) -> google.protobuf.wrappers_pb2.StringValue:
+        """Inclusive lower bound for a numeric setting, as a decimal string in the setting's API units."""
+
+    @property
+    def max(self) -> google.protobuf.wrappers_pb2.StringValue:
+        """Inclusive upper bound for a numeric setting, as a decimal string in the setting's API units."""
+
+    def __init__(
+        self,
+        *,
+        min: google.protobuf.wrappers_pb2.StringValue | None = ...,
+        max: google.protobuf.wrappers_pb2.StringValue | None = ...,
+        readonly: builtins.bool = ...,
+    ) -> None: ...
+    def HasField(self, field_name: typing.Literal["max", b"max", "min", b"min"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["max", b"max", "min", b"min", "readonly", b"readonly"]) -> None: ...
+
+global___SettingConstraint = SettingConstraint
+
+@typing.final
 class UserSpec(google.protobuf.message.Message):
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    @typing.final
+    class ConstraintsEntry(google.protobuf.message.Message):
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+        KEY_FIELD_NUMBER: builtins.int
+        VALUE_FIELD_NUMBER: builtins.int
+        key: builtins.str
+        @property
+        def value(self) -> global___SettingConstraint: ...
+        def __init__(
+            self,
+            *,
+            key: builtins.str = ...,
+            value: global___SettingConstraint | None = ...,
+        ) -> None: ...
+        def HasField(self, field_name: typing.Literal["value", b"value"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["key", b"key", "value", b"value"]) -> None: ...
 
     NAME_FIELD_NUMBER: builtins.int
     PASSWORD_FIELD_NUMBER: builtins.int
@@ -2900,6 +2973,7 @@ class UserSpec(google.protobuf.message.Message):
     AUTH_METHOD_FIELD_NUMBER: builtins.int
     USER_CONNECTION_MANAGER_FIELD_NUMBER: builtins.int
     DELETION_PROTECTION_MODE_FIELD_NUMBER: builtins.int
+    CONSTRAINTS_FIELD_NUMBER: builtins.int
     name: builtins.str
     """User name."""
     password: builtins.str
@@ -2931,6 +3005,10 @@ class UserSpec(google.protobuf.message.Message):
     def user_connection_manager(self) -> yandex.cloud.mdb.v1.connectionmanager_pb2.UserConnectionManager:
         """Connection Manager connection and settings associated with the user."""
 
+    @property
+    def constraints(self) -> google.protobuf.internal.containers.MessageMap[builtins.str, global___SettingConstraint]:
+        """Constraints keyed by the REST field name in UserSettings (for example, maxExecutionTime)."""
+
     def __init__(
         self,
         *,
@@ -2943,8 +3021,9 @@ class UserSpec(google.protobuf.message.Message):
         auth_method: global___AuthMethod.ValueType = ...,
         user_connection_manager: yandex.cloud.mdb.v1.connectionmanager_pb2.UserConnectionManager | None = ...,
         deletion_protection_mode: yandex.cloud.mdb.clickhouse.v1.deletion_protection_pb2.DeletionProtectionMode.ValueType = ...,
+        constraints: collections.abc.Mapping[builtins.str, global___SettingConstraint] | None = ...,
     ) -> None: ...
     def HasField(self, field_name: typing.Literal["generate_password", b"generate_password", "settings", b"settings", "user_connection_manager", b"user_connection_manager"]) -> builtins.bool: ...
-    def ClearField(self, field_name: typing.Literal["auth_method", b"auth_method", "deletion_protection_mode", b"deletion_protection_mode", "generate_password", b"generate_password", "name", b"name", "password", b"password", "permissions", b"permissions", "quotas", b"quotas", "settings", b"settings", "user_connection_manager", b"user_connection_manager"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["auth_method", b"auth_method", "constraints", b"constraints", "deletion_protection_mode", b"deletion_protection_mode", "generate_password", b"generate_password", "name", b"name", "password", b"password", "permissions", b"permissions", "quotas", b"quotas", "settings", b"settings", "user_connection_manager", b"user_connection_manager"]) -> None: ...
 
 global___UserSpec = UserSpec

@@ -6,10 +6,12 @@ isort:skip_file
 import builtins
 import collections.abc
 import google.protobuf.descriptor
+import google.protobuf.duration_pb2
 import google.protobuf.internal.containers
 import google.protobuf.internal.enum_type_wrapper
 import google.protobuf.message
 import google.protobuf.timestamp_pb2
+import google.protobuf.wrappers_pb2
 import sys
 import typing
 import yandex.cloud.logging.v1.log_entry_pb2
@@ -849,18 +851,87 @@ global___FixedScalePolicy = FixedScalePolicy
 class AutoScalePolicy(google.protobuf.message.Message):
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
 
+    @typing.final
+    class ScalingConfig(google.protobuf.message.Message):
+        DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+        CPU_UTILIZATION_TARGET_FIELD_NUMBER: builtins.int
+        QUERY_MEMORY_UTILIZATION_TARGET_FIELD_NUMBER: builtins.int
+        SCALE_DOWN_STABILIZATION_WINDOW_FIELD_NUMBER: builtins.int
+        SCALE_TO_ZERO_IDLE_TIMEOUT_FIELD_NUMBER: builtins.int
+        DRAIN_TIMEOUT_FIELD_NUMBER: builtins.int
+        @property
+        def cpu_utilization_target(self) -> google.protobuf.wrappers_pb2.Int64Value:
+            """Target average CPU utilization of workers, as a percentage of requested CPU.
+            The autoscaler does not scale on CPU while the utilization stays close to the target.
+            If not set, the service default is used.
+            """
+
+        @property
+        def query_memory_utilization_target(self) -> google.protobuf.wrappers_pb2.Int64Value:
+            """Target utilization of the worker query memory pool, in percent.
+            The autoscaler considers both average utilization and memory pressure on individual workers.
+            If not set, the service default is used.
+            """
+
+        @property
+        def scale_down_stabilization_window(self) -> google.protobuf.duration_pb2.Duration:
+            """How long the load must stay low before the number of workers is reduced.
+            During this period the pool keeps the highest number of workers the load required.
+            After that the pool shrinks gradually, and each removed worker first gets drain_timeout to finish its tasks.
+            If not set, the service default is used.
+            """
+
+        @property
+        def scale_to_zero_idle_timeout(self) -> google.protobuf.duration_pb2.Duration:
+            """How long the last worker stays after the last query before the pool scales to zero.
+            Applies only when min_count is 0.
+            The last worker never stops earlier than scale_down_stabilization_window allows.
+            If not set, the service default is used.
+            """
+
+        @property
+        def drain_timeout(self) -> google.protobuf.duration_pb2.Duration:
+            """How long a worker selected for removal is given to finish its tasks.
+            After the timeout the worker starts to shut down, but its unfinished tasks
+            keep running until the shutdown grace period of the worker ends, so they can outlive the timeout.
+            If not set, the service default is used.
+            """
+
+        def __init__(
+            self,
+            *,
+            cpu_utilization_target: google.protobuf.wrappers_pb2.Int64Value | None = ...,
+            query_memory_utilization_target: google.protobuf.wrappers_pb2.Int64Value | None = ...,
+            scale_down_stabilization_window: google.protobuf.duration_pb2.Duration | None = ...,
+            scale_to_zero_idle_timeout: google.protobuf.duration_pb2.Duration | None = ...,
+            drain_timeout: google.protobuf.duration_pb2.Duration | None = ...,
+        ) -> None: ...
+        def HasField(self, field_name: typing.Literal["cpu_utilization_target", b"cpu_utilization_target", "drain_timeout", b"drain_timeout", "query_memory_utilization_target", b"query_memory_utilization_target", "scale_down_stabilization_window", b"scale_down_stabilization_window", "scale_to_zero_idle_timeout", b"scale_to_zero_idle_timeout"]) -> builtins.bool: ...
+        def ClearField(self, field_name: typing.Literal["cpu_utilization_target", b"cpu_utilization_target", "drain_timeout", b"drain_timeout", "query_memory_utilization_target", b"query_memory_utilization_target", "scale_down_stabilization_window", b"scale_down_stabilization_window", "scale_to_zero_idle_timeout", b"scale_to_zero_idle_timeout"]) -> None: ...
+
     MIN_COUNT_FIELD_NUMBER: builtins.int
     MAX_COUNT_FIELD_NUMBER: builtins.int
+    SCALING_CONFIG_FIELD_NUMBER: builtins.int
     min_count: builtins.int
     """Minimum number of worker instances."""
     max_count: builtins.int
     """Maximum number of worker instances."""
+    @property
+    def scaling_config(self) -> global___AutoScalePolicy.ScalingConfig:
+        """Settings of worker autoscaling.
+        On update of the whole policy an omitted value keeps the current settings
+        and an empty value resets every setting to its default.
+        """
+
     def __init__(
         self,
         *,
         min_count: builtins.int = ...,
         max_count: builtins.int = ...,
+        scaling_config: global___AutoScalePolicy.ScalingConfig | None = ...,
     ) -> None: ...
-    def ClearField(self, field_name: typing.Literal["max_count", b"max_count", "min_count", b"min_count"]) -> None: ...
+    def HasField(self, field_name: typing.Literal["scaling_config", b"scaling_config"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["max_count", b"max_count", "min_count", b"min_count", "scaling_config", b"scaling_config"]) -> None: ...
 
 global___AutoScalePolicy = AutoScalePolicy

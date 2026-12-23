@@ -1909,6 +1909,50 @@ class StepdownHostsMetadata(google.protobuf.message.Message):
 global___StepdownHostsMetadata = StepdownHostsMetadata
 
 @typing.final
+class PromoteHostsRequest(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    CLUSTER_ID_FIELD_NUMBER: builtins.int
+    HOST_NAMES_FIELD_NUMBER: builtins.int
+    cluster_id: builtins.str
+    """ID of the StoreDoc cluster."""
+    @property
+    def host_names(self) -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[builtins.str]:
+        """Target hosts for primary promotion. Currently exactly one host is supported."""
+
+    def __init__(
+        self,
+        *,
+        cluster_id: builtins.str = ...,
+        host_names: collections.abc.Iterable[builtins.str] | None = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["cluster_id", b"cluster_id", "host_names", b"host_names"]) -> None: ...
+
+global___PromoteHostsRequest = PromoteHostsRequest
+
+@typing.final
+class PromoteHostsMetadata(google.protobuf.message.Message):
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    CLUSTER_ID_FIELD_NUMBER: builtins.int
+    HOST_NAMES_FIELD_NUMBER: builtins.int
+    cluster_id: builtins.str
+    """ID of the StoreDoc cluster."""
+    @property
+    def host_names(self) -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[builtins.str]:
+        """Target hosts for primary promotion."""
+
+    def __init__(
+        self,
+        *,
+        cluster_id: builtins.str = ...,
+        host_names: collections.abc.Iterable[builtins.str] | None = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["cluster_id", b"cluster_id", "host_names", b"host_names"]) -> None: ...
+
+global___PromoteHostsMetadata = PromoteHostsMetadata
+
+@typing.final
 class HostSpec(google.protobuf.message.Message):
     DESCRIPTOR: google.protobuf.descriptor.Descriptor
 

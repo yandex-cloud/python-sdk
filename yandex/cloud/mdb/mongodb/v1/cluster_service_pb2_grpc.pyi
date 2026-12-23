@@ -208,6 +208,14 @@ class ClusterServiceStub:
     (-- api-linter: yc::1702::method-verb-prefix=disabled --)
     """
 
+    PromoteHosts: grpc.UnaryUnaryMultiCallable[
+        yandex.cloud.mdb.mongodb.v1.cluster_service_pb2.PromoteHostsRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Switches primary to the specified hosts.
+    (-- api-linter: yc::1702::method-verb-prefix=disabled --)
+    """
+
     ListAccessBindings: grpc.UnaryUnaryMultiCallable[
         yandex.cloud.access.access_pb2.ListAccessBindingsRequest,
         yandex.cloud.access.access_pb2.ListAccessBindingsResponse,
@@ -416,6 +424,14 @@ class ClusterServiceAsyncStub:
         yandex.cloud.operation.operation_pb2.Operation,
     ]
     """Stepdown hosts.
+    (-- api-linter: yc::1702::method-verb-prefix=disabled --)
+    """
+
+    PromoteHosts: grpc.aio.UnaryUnaryMultiCallable[
+        yandex.cloud.mdb.mongodb.v1.cluster_service_pb2.PromoteHostsRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Switches primary to the specified hosts.
     (-- api-linter: yc::1702::method-verb-prefix=disabled --)
     """
 
@@ -681,6 +697,16 @@ class ClusterServiceServicer(metaclass=abc.ABCMeta):
         context: _ServicerContext,
     ) -> typing.Union[yandex.cloud.operation.operation_pb2.Operation, collections.abc.Awaitable[yandex.cloud.operation.operation_pb2.Operation]]:
         """Stepdown hosts.
+        (-- api-linter: yc::1702::method-verb-prefix=disabled --)
+        """
+
+    @abc.abstractmethod
+    def PromoteHosts(
+        self,
+        request: yandex.cloud.mdb.mongodb.v1.cluster_service_pb2.PromoteHostsRequest,
+        context: _ServicerContext,
+    ) -> typing.Union[yandex.cloud.operation.operation_pb2.Operation, collections.abc.Awaitable[yandex.cloud.operation.operation_pb2.Operation]]:
+        """Switches primary to the specified hosts.
         (-- api-linter: yc::1702::method-verb-prefix=disabled --)
         """
 

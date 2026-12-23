@@ -32,13 +32,17 @@ class TalkServiceStub:
         yandex.cloud.speechsense.v1.talk_service_pb2.UploadTalkRequest,
         yandex.cloud.speechsense.v1.talk_service_pb2.UploadTalkResponse,
     ]
-    """rpc for uploading talk document as single message"""
+    """rpc for uploading talk document as single message
+    This method is available only via gRPC. REST is not supported.
+    """
 
     UploadText: grpc.UnaryUnaryMultiCallable[
         yandex.cloud.speechsense.v1.talk_service_pb2.UploadTextRequest,
         yandex.cloud.speechsense.v1.talk_service_pb2.UploadTextResponse,
     ]
-    """rpc for uploading text talk document"""
+    """rpc for uploading text talk document
+    This method is available only via gRPC. REST is not supported.
+    """
 
     UploadBadge: grpc.StreamUnaryMultiCallable[
         yandex.cloud.speechsense.v1.talk_service_pb2.StreamTalkRequest,
@@ -73,13 +77,17 @@ class TalkServiceAsyncStub:
         yandex.cloud.speechsense.v1.talk_service_pb2.UploadTalkRequest,
         yandex.cloud.speechsense.v1.talk_service_pb2.UploadTalkResponse,
     ]
-    """rpc for uploading talk document as single message"""
+    """rpc for uploading talk document as single message
+    This method is available only via gRPC. REST is not supported.
+    """
 
     UploadText: grpc.aio.UnaryUnaryMultiCallable[
         yandex.cloud.speechsense.v1.talk_service_pb2.UploadTextRequest,
         yandex.cloud.speechsense.v1.talk_service_pb2.UploadTextResponse,
     ]
-    """rpc for uploading text talk document"""
+    """rpc for uploading text talk document
+    This method is available only via gRPC. REST is not supported.
+    """
 
     UploadBadge: grpc.aio.StreamUnaryMultiCallable[
         yandex.cloud.speechsense.v1.talk_service_pb2.StreamTalkRequest,
@@ -118,7 +126,9 @@ class TalkServiceServicer(metaclass=abc.ABCMeta):
         request: yandex.cloud.speechsense.v1.talk_service_pb2.UploadTalkRequest,
         context: _ServicerContext,
     ) -> typing.Union[yandex.cloud.speechsense.v1.talk_service_pb2.UploadTalkResponse, collections.abc.Awaitable[yandex.cloud.speechsense.v1.talk_service_pb2.UploadTalkResponse]]:
-        """rpc for uploading talk document as single message"""
+        """rpc for uploading talk document as single message
+        This method is available only via gRPC. REST is not supported.
+        """
 
     @abc.abstractmethod
     def UploadText(
@@ -126,7 +136,9 @@ class TalkServiceServicer(metaclass=abc.ABCMeta):
         request: yandex.cloud.speechsense.v1.talk_service_pb2.UploadTextRequest,
         context: _ServicerContext,
     ) -> typing.Union[yandex.cloud.speechsense.v1.talk_service_pb2.UploadTextResponse, collections.abc.Awaitable[yandex.cloud.speechsense.v1.talk_service_pb2.UploadTextResponse]]:
-        """rpc for uploading text talk document"""
+        """rpc for uploading text talk document
+        This method is available only via gRPC. REST is not supported.
+        """
 
     @abc.abstractmethod
     def UploadBadge(
