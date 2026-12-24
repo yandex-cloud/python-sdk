@@ -378,12 +378,12 @@ class SecurityRule(google.protobuf.message.Message):
             DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
             MODE_UNSPECIFIED: SecurityRule.SmartProtection._Mode.ValueType  # 0
             FULL: SecurityRule.SmartProtection._Mode.ValueType  # 1
-            """Full protection means that the traffic will be checked based on ML models and behavioral analysis,
-            with suspicious requests being sent to SmartCaptcha.
+            """Full protection using ML models and behavioral analysis.
+            Suspicious requests may be sent to SmartCaptcha or other browser checks.
             """
             API: SecurityRule.SmartProtection._Mode.ValueType  # 2
-            """API protection means checking the traffic based on ML models and behavioral analysis without sending suspicious
-            requests to SmartCaptcha. The suspicious requests will be blocked.
+            """API protection using ML models and behavioral analysis without SmartCaptcha or JS Challenge.
+            Blocking policies still apply, but requests that would be challenged in FULL mode may be allowed.
             """
 
         class Mode(_Mode, metaclass=_ModeEnumTypeWrapper):
@@ -391,21 +391,21 @@ class SecurityRule(google.protobuf.message.Message):
 
         MODE_UNSPECIFIED: SecurityRule.SmartProtection.Mode.ValueType  # 0
         FULL: SecurityRule.SmartProtection.Mode.ValueType  # 1
-        """Full protection means that the traffic will be checked based on ML models and behavioral analysis,
-        with suspicious requests being sent to SmartCaptcha.
+        """Full protection using ML models and behavioral analysis.
+        Suspicious requests may be sent to SmartCaptcha or other browser checks.
         """
         API: SecurityRule.SmartProtection.Mode.ValueType  # 2
-        """API protection means checking the traffic based on ML models and behavioral analysis without sending suspicious
-        requests to SmartCaptcha. The suspicious requests will be blocked.
+        """API protection using ML models and behavioral analysis without SmartCaptcha or JS Challenge.
+        Blocking policies still apply, but requests that would be challenged in FULL mode may be allowed.
         """
 
         MODE_FIELD_NUMBER: builtins.int
         CONDITION_FIELD_NUMBER: builtins.int
         mode: global___SecurityRule.SmartProtection.Mode.ValueType
-        """Mode of protection."""
+        """Mode of protection. Supported values: `FULL` (ML and behavioral analysis with SmartCaptcha or other browser checks for suspicious requests) and `API` (the same analysis without SmartCaptcha or JS Challenge). Blocking policies still apply in `API` mode, but requests that would be challenged in `FULL` mode may be allowed."""
         @property
         def condition(self) -> global___Condition:
-            """The condition for matching the rule."""
+            """Conditions for selecting requests for Smart Protection analysis. If omitted or empty, all requests match. All configured conditions must match (AND); IP ranges in one `ip_ranges_match` check are alternatives (OR). A match does not by itself block requests or send them to SmartCaptcha."""
 
         def __init__(
             self,

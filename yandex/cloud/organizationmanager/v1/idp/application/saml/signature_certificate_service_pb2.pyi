@@ -8,11 +8,42 @@ import collections.abc
 import google.protobuf.descriptor
 import google.protobuf.field_mask_pb2
 import google.protobuf.internal.containers
+import google.protobuf.internal.enum_type_wrapper
 import google.protobuf.message
+import sys
 import typing
 import yandex.cloud.organizationmanager.v1.idp.application.saml.signature_certificate_pb2
 
+if sys.version_info >= (3, 10):
+    import typing as typing_extensions
+else:
+    import typing_extensions
+
 DESCRIPTOR: google.protobuf.descriptor.FileDescriptor
+
+class _SignatureCertificateType:
+    ValueType = typing.NewType("ValueType", builtins.int)
+    V: typing_extensions.TypeAlias = ValueType
+
+class _SignatureCertificateTypeEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[_SignatureCertificateType.ValueType], builtins.type):
+    DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
+    SIGNATURE_CERTIFICATE_TYPE_UNSPECIFIED: _SignatureCertificateType.ValueType  # 0
+    """The certificate type is not specified."""
+    SIGN_RESPONSE: _SignatureCertificateType.ValueType  # 1
+    """Sign SAML responses."""
+    ENCRYPT_RESPONSE: _SignatureCertificateType.ValueType  # 2
+    """Encrypt assertions in SAML responses."""
+
+class SignatureCertificateType(_SignatureCertificateType, metaclass=_SignatureCertificateTypeEnumTypeWrapper):
+    """Intended use of a SAML application certificate."""
+
+SIGNATURE_CERTIFICATE_TYPE_UNSPECIFIED: SignatureCertificateType.ValueType  # 0
+"""The certificate type is not specified."""
+SIGN_RESPONSE: SignatureCertificateType.ValueType  # 1
+"""Sign SAML responses."""
+ENCRYPT_RESPONSE: SignatureCertificateType.ValueType  # 2
+"""Encrypt assertions in SAML responses."""
+global___SignatureCertificateType = SignatureCertificateType
 
 @typing.final
 class GetSignatureCertificateRequest(google.protobuf.message.Message):
@@ -42,6 +73,7 @@ class ListSignatureCertificatesRequest(google.protobuf.message.Message):
     PAGE_SIZE_FIELD_NUMBER: builtins.int
     PAGE_TOKEN_FIELD_NUMBER: builtins.int
     FILTER_FIELD_NUMBER: builtins.int
+    TYPE_FIELD_NUMBER: builtins.int
     application_id: builtins.str
     """ID of the SAML application to list certificates for."""
     page_size: builtins.int
@@ -50,6 +82,8 @@ class ListSignatureCertificatesRequest(google.protobuf.message.Message):
     """Page token for pagination."""
     filter: builtins.str
     """A filter expression that filters resources listed in the response."""
+    type: global___SignatureCertificateType.ValueType
+    """Type of certificates to list."""
     def __init__(
         self,
         *,
@@ -57,8 +91,9 @@ class ListSignatureCertificatesRequest(google.protobuf.message.Message):
         page_size: builtins.int = ...,
         page_token: builtins.str = ...,
         filter: builtins.str = ...,
+        type: global___SignatureCertificateType.ValueType = ...,
     ) -> None: ...
-    def ClearField(self, field_name: typing.Literal["application_id", b"application_id", "filter", b"filter", "page_size", b"page_size", "page_token", b"page_token"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["application_id", b"application_id", "filter", b"filter", "page_size", b"page_size", "page_token", b"page_token", "type", b"type"]) -> None: ...
 
 global___ListSignatureCertificatesRequest = ListSignatureCertificatesRequest
 
@@ -218,3 +253,47 @@ class DeleteSignatureCertificateMetadata(google.protobuf.message.Message):
     def ClearField(self, field_name: typing.Literal["signature_certificate_id", b"signature_certificate_id"]) -> None: ...
 
 global___DeleteSignatureCertificateMetadata = DeleteSignatureCertificateMetadata
+
+@typing.final
+class UploadSignatureCertificateRequest(google.protobuf.message.Message):
+    """Request to upload a service provider certificate."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    APPLICATION_ID_FIELD_NUMBER: builtins.int
+    TYPE_FIELD_NUMBER: builtins.int
+    CONTENT_FIELD_NUMBER: builtins.int
+    application_id: builtins.str
+    """ID of the SAML application to upload the certificate for."""
+    type: global___SignatureCertificateType.ValueType
+    """Intended use of the certificate."""
+    content: builtins.str
+    """Raw content of certificate file."""
+    def __init__(
+        self,
+        *,
+        application_id: builtins.str = ...,
+        type: global___SignatureCertificateType.ValueType = ...,
+        content: builtins.str = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["application_id", b"application_id", "content", b"content", "type", b"type"]) -> None: ...
+
+global___UploadSignatureCertificateRequest = UploadSignatureCertificateRequest
+
+@typing.final
+class UploadSignatureCertificateMetadata(google.protobuf.message.Message):
+    """Metadata for the [SignatureCertificateService.Upload] operation."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    SIGNATURE_CERTIFICATE_ID_FIELD_NUMBER: builtins.int
+    signature_certificate_id: builtins.str
+    """ID of the uploaded certificate."""
+    def __init__(
+        self,
+        *,
+        signature_certificate_id: builtins.str = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["signature_certificate_id", b"signature_certificate_id"]) -> None: ...
+
+global___UploadSignatureCertificateMetadata = UploadSignatureCertificateMetadata

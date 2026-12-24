@@ -390,19 +390,108 @@ class SecuritySettings(google.protobuf.message.Message):
 
     SIGNATURE_MODE_FIELD_NUMBER: builtins.int
     SIGNATURE_CERTIFICATE_ID_FIELD_NUMBER: builtins.int
+    RESPONSE_ENCRYPTION_FIELD_NUMBER: builtins.int
     signature_mode: global___SecuritySettings.SignatureMode.ValueType
     """Signature mode for SAML messages."""
     signature_certificate_id: builtins.str
     """ID of the signature certificate to use."""
+    @property
+    def response_encryption(self) -> global___ResponseEncryption:
+        """Settings for encrypting responses."""
+
     def __init__(
         self,
         *,
         signature_mode: global___SecuritySettings.SignatureMode.ValueType = ...,
         signature_certificate_id: builtins.str = ...,
+        response_encryption: global___ResponseEncryption | None = ...,
     ) -> None: ...
-    def ClearField(self, field_name: typing.Literal["signature_certificate_id", b"signature_certificate_id", "signature_mode", b"signature_mode"]) -> None: ...
+    def HasField(self, field_name: typing.Literal["response_encryption", b"response_encryption"]) -> builtins.bool: ...
+    def ClearField(self, field_name: typing.Literal["response_encryption", b"response_encryption", "signature_certificate_id", b"signature_certificate_id", "signature_mode", b"signature_mode"]) -> None: ...
 
 global___SecuritySettings = SecuritySettings
+
+@typing.final
+class ResponseEncryption(google.protobuf.message.Message):
+    """Settings for encrypting assertions in SAML responses."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    class _DataEncryptionAlgorithm:
+        ValueType = typing.NewType("ValueType", builtins.int)
+        V: typing_extensions.TypeAlias = ValueType
+
+    class _DataEncryptionAlgorithmEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[ResponseEncryption._DataEncryptionAlgorithm.ValueType], builtins.type):
+        DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
+        DATA_ENCRYPTION_ALGORITHM_UNSPECIFIED: ResponseEncryption._DataEncryptionAlgorithm.ValueType  # 0
+        """The data encryption algorithm is not specified."""
+        AES_128_CBC: ResponseEncryption._DataEncryptionAlgorithm.ValueType  # 1
+        """AES in CBC mode with a 128-bit key."""
+        AES_256_CBC: ResponseEncryption._DataEncryptionAlgorithm.ValueType  # 2
+        """AES in CBC mode with a 256-bit key."""
+
+    class DataEncryptionAlgorithm(_DataEncryptionAlgorithm, metaclass=_DataEncryptionAlgorithmEnumTypeWrapper):
+        """Algorithms for encrypting SAML assertions."""
+
+    DATA_ENCRYPTION_ALGORITHM_UNSPECIFIED: ResponseEncryption.DataEncryptionAlgorithm.ValueType  # 0
+    """The data encryption algorithm is not specified."""
+    AES_128_CBC: ResponseEncryption.DataEncryptionAlgorithm.ValueType  # 1
+    """AES in CBC mode with a 128-bit key."""
+    AES_256_CBC: ResponseEncryption.DataEncryptionAlgorithm.ValueType  # 2
+    """AES in CBC mode with a 256-bit key."""
+
+    class _KeyEncryptionAlgorithm:
+        ValueType = typing.NewType("ValueType", builtins.int)
+        V: typing_extensions.TypeAlias = ValueType
+
+    class _KeyEncryptionAlgorithmEnumTypeWrapper(google.protobuf.internal.enum_type_wrapper._EnumTypeWrapper[ResponseEncryption._KeyEncryptionAlgorithm.ValueType], builtins.type):
+        DESCRIPTOR: google.protobuf.descriptor.EnumDescriptor
+        KEY_ENCRYPTION_ALGORITHM_UNSPECIFIED: ResponseEncryption._KeyEncryptionAlgorithm.ValueType  # 0
+        """The key encryption algorithm is not specified."""
+        RSA_OAEP_SHA1: ResponseEncryption._KeyEncryptionAlgorithm.ValueType  # 1
+        """RSA-OAEP with SHA-1."""
+        RSA_OAEP_SHA256: ResponseEncryption._KeyEncryptionAlgorithm.ValueType  # 2
+        """RSA-OAEP with SHA-256."""
+
+    class KeyEncryptionAlgorithm(_KeyEncryptionAlgorithm, metaclass=_KeyEncryptionAlgorithmEnumTypeWrapper):
+        """Algorithms for encrypting the data encryption key."""
+
+    KEY_ENCRYPTION_ALGORITHM_UNSPECIFIED: ResponseEncryption.KeyEncryptionAlgorithm.ValueType  # 0
+    """The key encryption algorithm is not specified."""
+    RSA_OAEP_SHA1: ResponseEncryption.KeyEncryptionAlgorithm.ValueType  # 1
+    """RSA-OAEP with SHA-1."""
+    RSA_OAEP_SHA256: ResponseEncryption.KeyEncryptionAlgorithm.ValueType  # 2
+    """RSA-OAEP with SHA-256."""
+
+    REQUIRE_RESPONSE_ENCRYPTION_FIELD_NUMBER: builtins.int
+    ENCRYPTION_CERTIFICATE_ID_FIELD_NUMBER: builtins.int
+    DATA_ENCRYPTION_ALGORITHM_FIELD_NUMBER: builtins.int
+    KEY_ENCRYPTION_ALGORITHM_FIELD_NUMBER: builtins.int
+    require_response_encryption: builtins.bool
+    """Whether to encrypt assertions in SAML responses. Disabled by default."""
+    encryption_certificate_id: builtins.str
+    """ID of the service provider certificate uploaded for this application with type ENCRYPT_RESPONSE.
+    Required when encryption is enabled.
+    """
+    data_encryption_algorithm: global___ResponseEncryption.DataEncryptionAlgorithm.ValueType
+    """Algorithm for encrypting SAML assertions.
+    Defaults to AES_128_CBC.
+    """
+    key_encryption_algorithm: global___ResponseEncryption.KeyEncryptionAlgorithm.ValueType
+    """Algorithm for encrypting the data encryption key.
+    Defaults to RSA_OAEP_SHA1.
+    """
+    def __init__(
+        self,
+        *,
+        require_response_encryption: builtins.bool = ...,
+        encryption_certificate_id: builtins.str = ...,
+        data_encryption_algorithm: global___ResponseEncryption.DataEncryptionAlgorithm.ValueType = ...,
+        key_encryption_algorithm: global___ResponseEncryption.KeyEncryptionAlgorithm.ValueType = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["data_encryption_algorithm", b"data_encryption_algorithm", "encryption_certificate_id", b"encryption_certificate_id", "key_encryption_algorithm", b"key_encryption_algorithm", "require_response_encryption", b"require_response_encryption"]) -> None: ...
+
+global___ResponseEncryption = ResponseEncryption
 
 @typing.final
 class AttributeMapping(google.protobuf.message.Message):

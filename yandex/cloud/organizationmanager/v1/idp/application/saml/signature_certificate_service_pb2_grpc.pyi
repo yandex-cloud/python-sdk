@@ -55,6 +55,14 @@ class SignatureCertificateServiceStub:
     ]
     """Deletes the specified signature certificate."""
 
+    Upload: grpc.UnaryUnaryMultiCallable[
+        yandex.cloud.organizationmanager.v1.idp.application.saml.signature_certificate_service_pb2.UploadSignatureCertificateRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Uploads a service provider certificate for encrypting SAML responses.
+    For SIGN_RESPONSE, use [SignatureCertificateService.Create].
+    """
+
 class SignatureCertificateServiceAsyncStub:
     """A set of methods for managing signature certificates for SAML applications."""
 
@@ -89,6 +97,14 @@ class SignatureCertificateServiceAsyncStub:
         yandex.cloud.operation.operation_pb2.Operation,
     ]
     """Deletes the specified signature certificate."""
+
+    Upload: grpc.aio.UnaryUnaryMultiCallable[
+        yandex.cloud.organizationmanager.v1.idp.application.saml.signature_certificate_service_pb2.UploadSignatureCertificateRequest,
+        yandex.cloud.operation.operation_pb2.Operation,
+    ]
+    """Uploads a service provider certificate for encrypting SAML responses.
+    For SIGN_RESPONSE, use [SignatureCertificateService.Create].
+    """
 
 class SignatureCertificateServiceServicer(metaclass=abc.ABCMeta):
     """A set of methods for managing signature certificates for SAML applications."""
@@ -134,5 +150,15 @@ class SignatureCertificateServiceServicer(metaclass=abc.ABCMeta):
         context: _ServicerContext,
     ) -> typing.Union[yandex.cloud.operation.operation_pb2.Operation, collections.abc.Awaitable[yandex.cloud.operation.operation_pb2.Operation]]:
         """Deletes the specified signature certificate."""
+
+    @abc.abstractmethod
+    def Upload(
+        self,
+        request: yandex.cloud.organizationmanager.v1.idp.application.saml.signature_certificate_service_pb2.UploadSignatureCertificateRequest,
+        context: _ServicerContext,
+    ) -> typing.Union[yandex.cloud.operation.operation_pb2.Operation, collections.abc.Awaitable[yandex.cloud.operation.operation_pb2.Operation]]:
+        """Uploads a service provider certificate for encrypting SAML responses.
+        For SIGN_RESPONSE, use [SignatureCertificateService.Create].
+        """
 
 def add_SignatureCertificateServiceServicer_to_server(servicer: SignatureCertificateServiceServicer, server: typing.Union[grpc.Server, grpc.aio.Server]) -> None: ...
