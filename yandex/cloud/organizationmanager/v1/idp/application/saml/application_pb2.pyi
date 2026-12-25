@@ -604,19 +604,49 @@ class GroupClaimsSettings(google.protobuf.message.Message):
     GROUP_DISTRIBUTION_TYPE_FIELD_NUMBER: builtins.int
     GROUP_ATTRIBUTE_NAME_FIELD_NUMBER: builtins.int
     GROUP_ATTRIBUTE_VALUE_FIELD_NUMBER: builtins.int
+    MAPPING_FIELD_NUMBER: builtins.int
     group_distribution_type: global___GroupDistributionType.ValueType
     """Distribution type for group claims."""
     group_attribute_name: builtins.str
     """Name of the SAML attribute that contains group information."""
     group_attribute_value: global___GroupAttributeValue.ValueType
     """Source of the group value provided to the application."""
+    @property
+    def mapping(self) -> google.protobuf.internal.containers.RepeatedCompositeFieldContainer[global___GroupMappingEntry]:
+        """Mapping of groups to SAML attribute values."""
+
     def __init__(
         self,
         *,
         group_distribution_type: global___GroupDistributionType.ValueType = ...,
         group_attribute_name: builtins.str = ...,
         group_attribute_value: global___GroupAttributeValue.ValueType = ...,
+        mapping: collections.abc.Iterable[global___GroupMappingEntry] | None = ...,
     ) -> None: ...
-    def ClearField(self, field_name: typing.Literal["group_attribute_name", b"group_attribute_name", "group_attribute_value", b"group_attribute_value", "group_distribution_type", b"group_distribution_type"]) -> None: ...
+    def ClearField(self, field_name: typing.Literal["group_attribute_name", b"group_attribute_name", "group_attribute_value", b"group_attribute_value", "group_distribution_type", b"group_distribution_type", "mapping", b"mapping"]) -> None: ...
 
 global___GroupClaimsSettings = GroupClaimsSettings
+
+@typing.final
+class GroupMappingEntry(google.protobuf.message.Message):
+    """Mapping of a group to SAML attribute values."""
+
+    DESCRIPTOR: google.protobuf.descriptor.Descriptor
+
+    GROUP_ID_FIELD_NUMBER: builtins.int
+    OUTPUT_VALUES_FIELD_NUMBER: builtins.int
+    group_id: builtins.str
+    """ID of the group. Subject IDs cannot contain whitespace or colons."""
+    @property
+    def output_values(self) -> google.protobuf.internal.containers.RepeatedScalarFieldContainer[builtins.str]:
+        """Values provided to the application for the group."""
+
+    def __init__(
+        self,
+        *,
+        group_id: builtins.str = ...,
+        output_values: collections.abc.Iterable[builtins.str] | None = ...,
+    ) -> None: ...
+    def ClearField(self, field_name: typing.Literal["group_id", b"group_id", "output_values", b"output_values"]) -> None: ...
+
+global___GroupMappingEntry = GroupMappingEntry
