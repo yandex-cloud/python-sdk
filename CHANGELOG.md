@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v0.422.0 (2026-12-29)
+
+### Feature
+
+* feat: regenerate proto ([`a5f56a3`](https://github.com/yandex-cloud/python-sdk/commit/a5f56a3e70448d0abcf0bbeb2cbfdcf93b0fa4e5))
+
+* feat: regenerate proto ([`bd297c8`](https://github.com/yandex-cloud/python-sdk/commit/bd297c8a2a82e836d1a7dae3d5da2824bccc8719))
+
+* feat: regenerate proto ([`20df70d`](https://github.com/yandex-cloud/python-sdk/commit/20df70dd807cc56b1881b933a63291c67f559a0d))
+
 ## v0.421.0 (2026-12-21)
 
 ### Feature
